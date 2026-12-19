@@ -7,6 +7,9 @@
      theme  "system"|"light"|"dark"
      remind {on,time}         daily reminder (native app only)
      lastch {b,c}             last chapter read
+     hl     {"<USFM>.<chapter>:<verse>": {c,n,r,t,tr,d}}  verse highlights and notes (c = "sage"|"gold"|"sky"|"", n = note)
+     dl     {kjv,web: {n,at}}  offline download progress (n = books saved, of 66). The books themselves live in the
+            "bc-bible-v1" Cache Storage as /bible/<tr>/<USFM>.json, never in localStorage.
 */
 "use strict";
 
@@ -446,12 +449,13 @@ function rBible() {
     }).join("") + '</div></div>' +
     '<div id="chapview"></div>' +
     '<div class="sec"><h2><em>Search</em></h2></div><label class="sr" for="q">Search</label><input id="q" placeholder="Search a word, a book, or a passage like John 3:16" autocomplete="off"><div id="res" aria-live="polite"></div>' +
+    '<div class="sec"><h2>Read <em>offline</em></h2></div><div class="card" id="dlbox"></div>' +
     '<footer class="note">KJV and WEB are public domain. Chapters you have read are saved on this device for offline reading.</footer>';
   $("#book").value = cur.b; $("#tr").value = trPref();
   $("#book").onchange = function () { cur.b = +$("#book").value; chaps(); $("#chapview").innerHTML = ""; };
-  $("#tr").onchange = function () { sv("tr", $("#tr").value); if (cur.c) open_(cur.b, cur.c); };
+  $("#tr").onchange = function () { sv("tr", $("#tr").value); dlRender(); if (cur.c) open_(cur.b, cur.c); };
   $("#q").oninput = search;
-  chaps();
+  chaps(); dlRender();
 }
 function chaps() {
   var b = BK[+$("#book").value], h = "";
@@ -484,12 +488,166 @@ function step(d) { var b = cur.b, c = cur.c + d; if (c < 1) { if (b === 0) retur
 function putText(o, label, verse) {
   var el = $("#ctext"); if (!el) return;
   el.className = "ctext"; el.removeAttribute("aria-busy");
-  if (o.verses && o.verses.length) el.innerHTML = o.verses.map(function (v) { return '<span id="v' + v[0] + '"><sup>' + v[0] + '</sup>' + esc(v[1]) + '</span>'; }).join(" ");
+  CURV = o.verses && o.verses.length ? o.verses : null; HLBOOK = cur.b; HLCH = cur.c;
+  if (CURV) { var H = ld("hl", {}); el.innerHTML = CURV.map(function (v) { return verseSpan(v, H); }).join(" "); }
   else el.textContent = o.text;
   el.dataset.plain = o.verses && o.verses.length ? o.verses.map(function (v) { return v[1]; }).join(" ") : o.text;
   var a = document.createElement("p"); a.className = "copy"; a.textContent = o.copy || CFG.ATTRIBUTION; el.appendChild(a);
   $("#cver").textContent = label;
-  if (verse && $("#v" + verse)) { var s = $("#v" + verse); s.style.background = "var(--mint)"; s.style.borderRadius = "6px"; s.scrollIntoView({ block: "center" }); }
+  if (verse && $("#v" + verse)) { var s = $("#v" + verse); if (!s.className.match(/hl-/)) { s.style.background = "var(--mint)"; s.style.borderRadius = "6px"; } s.scrollIntoView({ block: "center" }); }
+  if (HLPEND && CURV) { var pv = HLPEND; HLPEND = 0; hlOpen(pv); }
+  el.onclick = function (e) { if (e.target.closest(".hlbox")) return; var vs = e.target.closest(".vs"); if (vs) hlToggle(+vs.dataset.v); };
+  el.onkeydown = function (e) {
+    if (e.target.closest && e.target.closest(".hlbox")) { if (e.key === "Escape") hlClose(true); return; }
+    var vs = e.target.closest && e.target.closest(".vs"); if (!vs) return;
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); hlToggle(+vs.dataset.v); }
+  };
+}
+
+/* ---------- Download a whole translation for offline reading ----------
+   Books come from this site (/bible/<tr>/<USFM>.json, the same public-domain KJV and WEB text bible-api.com serves),
+   one book at a time, and are kept in their own Cache Storage ("bc-bible-v1") so localStorage stays free for the
+   journal, saved verses and highlights. Progress is the "dl" key, so a paused or interrupted download resumes. */
+var BIBLE_CACHE = "bc-bible-v1", DLSIZE = { kjv: "4.4 MB", web: "4.3 MB" }, TRN = { kjv: "King James Version", web: "World English Bible" };
+var DL = { tr: null, stop: false, ctl: null, msg: "" }, DLMEMO = { k: "", d: null };
+function dlSupported() { return "caches" in window && window.isSecureContext !== false && location.protocol.indexOf("http") === 0; }
+function dlState(tr) { var d = ld("dl", {}); return d[tr] || { n: 0 }; }
+function dlUrl(tr, code) { return "/bible/" + tr + "/" + code + ".json"; }
+function dlRender() {
+  var box = $("#dlbox"); if (!box) return;
+  if (!dlSupported()) { box.innerHTML = '<p class="small" style="margin:0">Downloading a whole translation isn\u2019t available in this browser. Chapters you read are still saved for offline reading.</p>'; return; }
+  var tr = trPref(), T = tr.toUpperCase(), n = Math.min(dlState(tr).n || 0, BK.length), busy = DL.tr === tr, other = DL.tr && DL.tr !== tr;
+  var pct = Math.round(n / BK.length * 100), h = '<p class="vref">' + esc(TRN[tr]) + ' (' + T + ')</p>';
+  if (n >= BK.length && !busy) {
+    h += '<h3 style="margin:4px 0 6px">Saved for <em>offline</em></h3><p class="small" style="margin:0 0 12px">Every chapter of the ' + T + ' opens without a connection.</p>' +
+      '<div class="row"><button class="mini" data-dldel>' + ic("x") + 'Remove download</button></div>';
+  } else {
+    var msg = busy ? "Saving " + n + " of " + BK.length + " books\u2026" : DL.msg && n < BK.length ? DL.msg : n ? n + " of " + BK.length + " books saved. Resume anytime." : "Save every chapter on this device to read without a connection.";
+    h += '<h3 style="margin:4px 0 6px">' + (busy ? "Downloading the " + T : n ? "Download paused" : "Download the whole " + T) + '</h3>' +
+      '<p class="small" id="dlmsg" style="margin:0" aria-live="polite">' + esc(msg) + '</p>' +
+      (n || busy ? '<div class="prog" id="dlprog" role="progressbar" aria-label="' + T + ' download" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div>' : '') +
+      '<div class="row mt">' + (busy ? '<button class="mini" data-dlpause>Pause</button>' :
+        '<button class="mini" data-dlget' + (other ? " disabled" : "") + '>' + ic("dl") + (n ? "Resume" : "Download " + T) + '</button>' + (n ? '<button class="mini" data-dldel>Remove download</button>' : '')) + '</div>' +
+      (other ? '<p class="small" style="margin:10px 0 0">The ' + DL.tr.toUpperCase() + ' is downloading now. You can download this version when it finishes.</p>' : '');
+  }
+  h += '<p class="small" style="margin:14px 0 0">Uses about ' + DLSIZE[tr] + ' of storage on this device, kept by your browser. Free, no account. Your journal, saved verses and highlights are stored separately and are not affected.</p>';
+  box.innerHTML = h;
+}
+function dlProgress(tr, n, name) {
+  if (trPref() !== tr) return;
+  var pct = Math.round(n / BK.length * 100), m = $("#dlmsg"), pr = $("#dlprog");
+  if (m) m.textContent = "Saving " + name + " (" + n + " of " + BK.length + " books done)\u2026";
+  if (pr) { pr.setAttribute("aria-valuenow", pct); $("i", pr).style.width = pct + "%"; }
+}
+async function dlStart() {
+  if (DL.tr || !dlSupported()) return;
+  var tr = trPref(), T = tr.toUpperCase(), err = "", cache;
+  DL.tr = tr; DL.stop = false; DL.msg = "";
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); } catch (e) {}
+  dlRender(); var pb = $("[data-dlpause]"); if (pb) pb.focus({ preventScroll: true });
+  try { cache = await caches.open(BIBLE_CACHE); } catch (e) { err = "This browser could not open storage for the download."; }
+  for (var i = dlState(tr).n || 0; !err && !DL.stop && i < BK.length; i++) {
+    dlProgress(tr, i, BK[i].n);
+    var url = dlUrl(tr, BK[i].c), txt = null;
+    /* Sequential and gentle: one book at a time, with backoff when the server asks us to slow down. */
+    for (var a = 0; a < 5 && !DL.stop && !err; a++) {
+      try {
+        DL.ctl = window.AbortController ? new AbortController() : null;
+        var r = await fetch(url, { cache: "no-cache", signal: DL.ctl ? DL.ctl.signal : undefined });
+        if (r.ok) { var t = await r.text(), j = JSON.parse(t); if (!j || !j.chapters || j.chapters.length !== BK[i].ch) throw 0; txt = t; break; }
+        if (r.status !== 429 && r.status < 500) { err = "The download could not continue (error " + r.status + "). Tap Resume to try again."; break; }
+        var ra = parseInt(r.headers.get("retry-after"), 10); await wait((ra > 0 ? Math.min(ra, 60) : Math.pow(2, a + 1)) * 1000);
+      } catch (e) {
+        if (DL.stop) break;
+        if (!navigator.onLine) { err = "You are offline. Tap Resume when you are connected."; break; }
+        await wait(Math.pow(2, a + 1) * 1000);
+      }
+    }
+    if (!txt) { if (!DL.stop && !err) err = "The connection dropped, so the download paused. Tap Resume to continue."; break; }
+    try { await cache.put(url, new Response(txt, { headers: { "Content-Type": "application/json" } })); }
+    catch (e) { err = "This device is out of storage space. Free up some space, then tap Resume."; break; }
+    var d = ld("dl", {}); d[tr] = { n: i + 1, at: Date.now() }; sv("dl", d);
+    await wait(150);
+  }
+  DL.tr = null; DL.ctl = null; DL.msg = err;
+  var done = dlState(tr).n >= BK.length;
+  dlRender();
+  var f = $("[data-dldel]") || $("[data-dlget]"); if (f && document.activeElement === document.body) f.focus({ preventScroll: true });
+  toast(done ? T + " saved for offline reading" : err ? "Download paused" : "Download paused. Resume anytime.");
+}
+function dlPause() { DL.stop = true; if (DL.ctl) try { DL.ctl.abort(); } catch (e) {} }
+async function dlRemove() {
+  var tr = trPref(), T = tr.toUpperCase();
+  if (!confirm("Remove the downloaded " + T + " from this device? Chapters you have already read stay saved.")) return;
+  if (DL.tr === tr) { dlPause(); while (DL.tr) await wait(100); }
+  try { var c = await caches.open(BIBLE_CACHE); await Promise.all(BK.map(function (b) { return c.delete(dlUrl(tr, b.c)); })); } catch (e) {}
+  DLMEMO = { k: "", d: null };
+  var d = ld("dl", {}); delete d[tr]; sv("dl", d); DL.msg = "";
+  dlRender(); var g = $("[data-dlget]"); if (g) g.focus({ preventScroll: true });
+  toast(T + " download removed");
+}
+/* Reader lookup: one chapter from a downloaded book, or null. */
+async function dlChapter(tr, code, c) {
+  if (!dlSupported()) return null;
+  try {
+    var url = dlUrl(tr, code), d = DLMEMO.k === url ? DLMEMO.d : null;
+    if (!d) { var m = await (await caches.open(BIBLE_CACHE)).match(url); if (!m) return null; d = await m.json(); DLMEMO = { k: url, d: d }; }
+    var v = d.chapters && d.chapters[c - 1]; if (!v || !v.length) return null;
+    return { verses: v, copy: TRN[tr] + ", public domain. Downloaded for offline reading." };
+  } catch (e) { return null; }
+}
+
+/* ---------- Verse highlights and notes ---------- */
+var CURV = null, HLBOOK = 0, HLCH = 0, HLPEND = 0;
+var HLC = [["sage", "Sage"], ["gold", "Gold"], ["sky", "Sky"]];
+function hlKey(v) { return BK[HLBOOK].c + "." + HLCH + ":" + v; }
+function hlRef(k) { var m = /^([1-3A-Z]{3})\.(\d+):(\d+)$/.exec(k), bi = m ? BK.findIndex(function (b) { return b.c === m[1]; }) : -1; return bi < 0 ? null : { b: bi, c: +m[2], v: +m[3] }; }
+function hlName(c) { var x = HLC.find(function (h) { return h[0] === c; }); return x ? x[1] : ""; }
+function verseSpan(v, H) {
+  var h = H[hlKey(v[0])] || null, cls = "vs" + (h && h.c ? " hl-" + h.c : "") + (h && h.n ? " hasnote" : "");
+  var sr = h ? '<span class="sr">' + (h.c ? ", " + hlName(h.c) + " highlight" : "") + (h.n ? ", has a note" : "") + '</span>' : "";
+  return '<span id="v' + v[0] + '" class="' + cls + '" data-v="' + v[0] + '" role="button" tabindex="0" aria-expanded="false"><sup>' + v[0] + '</sup>' + esc(v[1]) +
+    (h && h.n ? '<span class="nmark" aria-hidden="true">' + ic("pen") + '</span>' : "") + sr + '</span>';
+}
+function hlVerse(v) { var x = (CURV || []).find(function (y) { return +y[0] === +v; }); return x ? x[1] : ""; }
+function hlLabel() { var t = $("#cver"); return t && /\((KJV|WEB)\)/.test(t.textContent) ? RegExp.$1 : "KJV"; }
+function hlToggle(v) { var box = $("#hlbox"); if (box && +box.dataset.v === v) { hlClose(true); return; } hlOpen(v); }
+function hlOpen(v) {
+  var sp = $("#v" + v); if (!sp) return;
+  hlClose(false);
+  var h = ld("hl", {})[hlKey(v)] || {}, ref = BK[HLBOOK].n + " " + HLCH + ":" + v;
+  sp.setAttribute("aria-expanded", "true"); sp.setAttribute("aria-controls", "hlbox");
+  sp.insertAdjacentHTML("afterend", '<span class="hlbox" id="hlbox" role="group" aria-label="Highlight and note for ' + esc(ref) + '" data-v="' + v + '">' +
+    '<span class="vref" style="display:block">' + esc(ref) + '</span>' +
+    '<span class="row" role="group" aria-label="Highlight color">' + HLC.map(function (c) {
+      return '<button class="hlsw hl-' + c[0] + '" data-hlc="' + c[0] + '" aria-pressed="' + (h.c === c[0]) + '" aria-label="' + c[1] + ' highlight">' + ic("check") + '</button>';
+    }).join("") + '<button class="mini" data-hlc="" aria-pressed="false"' + (h.c ? "" : " disabled") + '>' + ic("x") + 'No color</button></span>' +
+    '<label class="f" for="hlnote">Note</label><textarea id="hlnote" maxlength="500" placeholder="A short note. It stays on this device.">' + esc(h.n || "") + '</textarea>' +
+    '<span class="row mt"><button class="mini" data-hlsave>' + ic("pen") + 'Save note</button>' + (h.n ? '<button class="mini" data-hldel>Delete note</button>' : "") +
+    '<button class="mini" data-hlclose>Close</button></span></span>');
+  var f = $(".hlsw[aria-pressed=\"true\"]", $("#hlbox")) || $(".hlsw", $("#hlbox")); if (f) f.focus({ preventScroll: true });
+  $("#hlbox").scrollIntoView({ block: "nearest" });
+}
+function hlClose(refocus) {
+  var box = $("#hlbox"); if (!box) return;
+  var v = box.dataset.v; box.remove();
+  var sp = $("#v" + v); if (sp) { sp.setAttribute("aria-expanded", "false"); sp.removeAttribute("aria-controls"); if (refocus) sp.focus({ preventScroll: true }); }
+}
+/* Saves one verse's color and note. An entry with neither is removed. */
+function hlSet(v, patch) {
+  var H = ld("hl", {}), k = hlKey(v), h = H[k] || {};
+  if ("c" in patch) h.c = patch.c; if ("n" in patch) h.n = patch.n;
+  if (!h.c && !h.n) delete H[k];
+  else { h.r = BK[HLBOOK].n + " " + HLCH + ":" + v; h.t = hlVerse(v) || h.t || ""; h.tr = hlLabel(); h.d = Date.now(); H[k] = h; }
+  if (!sv("hl", H)) return false;
+  var sp = $("#v" + v);
+  if (sp) { var ns = document.createElement("span"); ns.innerHTML = verseSpan([v, hlVerse(v)], H); sp.replaceWith(ns.firstChild); }
+  return true;
+}
+function hlRemove(k) {
+  var H = ld("hl", {}); if (!H[k]) return;
+  if (H[k].n && !confirm("Remove this highlight and its note?")) return;
+  delete H[k]; sv("hl", H); draw(); toast("Removed");
 }
 async function loadText(b, c, verse) {
   var id = b.c + "." + c, yvKey = "ch:" + CFG.BIBLE_ID + ":" + id, want = id;
@@ -518,6 +676,9 @@ async function loadText(b, c, verse) {
   var label = NAMES[tr] + " (" + tr.toUpperCase() + ")";
   var cached = ld(fk, null);
   if (cached && (cached.text || cached.verses)) { if (stillHere()) putText(cached, label, verse); return; }
+  /* 3b) A whole translation downloaded for offline reading (Cache Storage) */
+  var off = await dlChapter(tr, b.c, c);
+  if (off) { if (stillHere()) putText(off, label, verse); return; }
   try {
     var q = (b.n + " " + c).toLowerCase().replace(/ /g, "+");
     var res = await fetch("https://bible-api.com/" + q + "?translation=" + tr);
@@ -556,6 +717,7 @@ function rMore() {
   $("#more").innerHTML = topbar() +
     '<p class="eyebrow">Your space</p><h1>Kept <em>close</em></h1><p class="lead">Everything here stays on this device. No account needed.</p>' +
     '<div class="sec"><h2>Saved <em>verses</em></h2></div><div id="favs"></div>' +
+    '<div class="sec"><h2>Highlights &amp; <em>notes</em></h2></div><div id="hls"></div>' +
     '<div class="sec"><h2>Journal</h2></div>' +
     '<div class="card mint"><p class="lbl" style="margin-top:0">Today\u2019s prompt</p><p class="enc" style="margin:4px 0 12px">' + esc(TODAY.q) + '</p>' +
     '<label class="sr" for="note">Journal entry</label><textarea id="note" placeholder="Write freely. Only you can see this."></textarea><div class="row mt"><button class="btn" id="addNote">' + ic("pen") + 'Save entry</button></div></div><div id="notes"></div>' +
@@ -610,6 +772,15 @@ function draw() {
   $("#favs").innerHTML = f.length ? f.map(function (x) {
     return '<div class="card"><p class="vref">' + esc(x.r) + '</p><p class="verse">\u201C' + esc(x.t) + '\u201D</p><div class="row"><button class="mini" data-share="' + esc(x.r) + '" data-text="' + esc(x.t) + '">' + ic("share") + 'Share</button><button class="mini" data-rm="' + esc(x.r) + '">Remove</button></div></div>';
   }).join("") : '<div class="card"><p class="small" style="margin:0">No saved verses yet. Tap Save on any verse to keep it here.</p></div>';
+  var H = ld("hl", {}), ks = Object.keys(H).filter(function (k) { return hlRef(k); }).sort(function (a, b) { return (H[b].d || 0) - (H[a].d || 0); });
+  $("#hls").innerHTML = ks.length ? ks.map(function (k) {
+    var h = H[k], o = hlRef(k);
+    return '<div class="card hlcard"><p class="vref">' + (h.c ? '<span class="dotc hl-' + h.c + '" role="img" aria-label="' + hlName(h.c) + ' highlight"></span>' : '') + esc(h.r) + (h.tr ? ' (' + esc(h.tr) + ')' : '') + '</p>' +
+      (h.t ? '<p class="verse">\u201C' + esc(h.t) + '\u201D</p>' : '') + (h.n ? '<p class="hnote"><span class="sr">Your note: </span>' + esc(h.n) + '</p>' : '') +
+      '<div class="row"><button class="mini" data-hledit="' + o.b + ',' + o.c + ',' + o.v + '" aria-label="Open ' + esc(h.r) + ' to edit">' + ic("pen") + 'Open</button>' +
+      (h.t ? '<button class="mini" data-share="' + esc(h.r) + '" data-text="' + esc(h.t) + '">' + ic("share") + 'Share</button>' : '') +
+      '<button class="mini" data-hlrm="' + esc(k) + '" aria-label="Remove ' + esc(h.r) + ' highlight">Remove</button></div></div>';
+  }).join("") : '<div class="card"><p class="small" style="margin:0">No highlights yet. In the Bible tab, tap any verse to highlight it or add a note.</p></div>';
   var n = ld("notes", []);
   $("#notes").innerHTML = n.map(function (x, i) {
     return '<div class="card"><p class="vref">' + esc(x.d) + '</p><p style="white-space:pre-wrap;margin:8px 0 12px">' + esc(x.t) + '</p><button class="mini" data-dn="' + i + '">Delete</button></div>';
@@ -832,6 +1003,15 @@ document.addEventListener("click", function (e) {
     playLines(sleepLines(), { loop: sleepMins > 0, mins: sleepMins, gap: 2200, title: "Bedtime wind-down", nobar: true });
     b.innerHTML = ic("stop"); b.setAttribute("aria-label", "Stop"); return;
   }
+  if (D.hlc !== undefined) { var hb = $("#hlbox"); if (!hb) return; var hv = +hb.dataset.v; if (hlSet(hv, { c: D.hlc })) { haptic(); toast(D.hlc ? hlName(D.hlc) + " highlight" : "Color removed"); hlOpen(hv); var fb = $('[data-hlc="' + D.hlc + '"]', $("#hlbox")); if (fb && !fb.disabled) fb.focus({ preventScroll: true }); } return; }
+  if (D.hlsave !== undefined) { var hb2 = $("#hlbox"); if (!hb2) return; var hv2 = +hb2.dataset.v, nt2 = ($("#hlnote").value || "").trim().slice(0, 500); if (hlSet(hv2, { n: nt2 })) { toast(nt2 ? "Note saved" : "Note cleared"); hlClose(true); } return; }
+  if (D.hldel !== undefined) { var hb3 = $("#hlbox"); if (!hb3) return; if (hlSet(+hb3.dataset.v, { n: "" })) { toast("Note deleted"); hlClose(true); } return; }
+  if (D.dlget !== undefined) { dlStart(); return; }
+  if (D.dlpause !== undefined) { dlPause(); return; }
+  if (D.dldel !== undefined) { dlRemove(); return; }
+  if (D.hlclose !== undefined) { hlClose(true); return; }
+  if (D.hlrm) { hlRemove(D.hlrm); return; }
+  if (D.hledit) { var he = D.hledit.split(","); HLPEND = +he[2]; show("bible"); open_(+he[0], +he[1], +he[2]); return; }
   if (D.open) { var o = D.open.split(","); if (curTab !== "bible") show("bible"); open_(+o[0], +o[1], o[2] ? +o[2] : 0); return; }
   if (D.theme) { setTheme(D.theme); return; }
   if (D.music !== undefined) { setMusic(!MU.s.on); haptic(); toast(MU.s.on ? "Music on" : "Music off"); return; }

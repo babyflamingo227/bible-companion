@@ -1,21 +1,23 @@
 /* The Bible Companion service worker. Bump V on every release. */
-const V = "bc-v6-2026-12-14";
+const V = "bc-v7-2026-12-19";
 /* Media cache survives app updates: voice clips and music are cached the first time they play. */
 const MEDIA = "bc-media-v1";
+/* Whole translations downloaded from the Bible tab live in their own cache, written by the page; it also survives updates. */
+const BIBLE = "bc-bible-v1";
 const FILES = [
   "/", "/index.html", "/privacy.html", "/404.html", "/manifest.json",
-  "/css/app.css?v=6", "/js/theme.js?v=6", "/js/data.js?v=6", "/js/devotionals.js?v=6", "/js/lines.js?v=6", "/js/premium.js?v=6", "/js/app.js?v=6",
+  "/css/app.css?v=7", "/js/theme.js?v=7", "/js/data.js?v=7", "/js/devotionals.js?v=7", "/js/lines.js?v=7", "/js/premium.js?v=7", "/js/app.js?v=7",
   "/fonts/fraunces.woff2", "/fonts/fraunces-italic.woff2",
   "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-512.png", "/icons/apple-touch-icon.png",
   "/img/hero-sunrise.webp", "/img/bible-light.webp", "/img/calm-water.webp", "/img/forest-path.webp",
-  "/img/grief-tree.webp", "/img/hope-field.webp", "/img/peace-shore.webp", "/img/pray-candle.webp", "/img/sleep-night.webp",
+  "/img/og-share.jpg", "/img/grief-tree.webp", "/img/hope-field.webp", "/img/peace-shore.webp", "/img/pray-candle.webp", "/img/sleep-night.webp",
   "/audio/manifest.json", "/music/twilight.m4a"
 ];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V && x !== MEDIA).map(x => caches.delete(x)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V && x !== MEDIA && x !== BIBLE).map(x => caches.delete(x)))).then(() => self.clients.claim()));
 });
 /* Media elements ask for byte ranges; answer them from the cached file. */
 async function ranged(req, res) {
@@ -32,6 +34,8 @@ self.addEventListener("fetch", e => {
   const r = e.request, u = new URL(r.url);
   /* Never touch the API routes (they include no audio; voices are pre-recorded files). */
   if (r.method !== "GET" || u.origin !== location.origin || u.pathname.startsWith("/api/")) return;
+  /* Offline Bible books are fetched once by the download and stored in BIBLE by the page; don't copy them into V too. */
+  if (u.pathname.startsWith("/bible/")) return;
   if (r.mode === "navigate") {
     e.respondWith(fetch(r).then(n => {
       if (n.ok) { const c = n.clone(); caches.open(V).then(x => x.put(r, c)); }

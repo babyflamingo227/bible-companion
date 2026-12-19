@@ -5,6 +5,23 @@
 <title>The Bible Companion</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="A quiet, free place for when life feels heavy. Verse of the day, daily devotional, Scripture for how you feel, sleep verses, guided prayers and the Bible. No ads, no account.">
+<link rel="canonical" href="https://bible-companion-dev.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Bible Companion">
+<meta property="og:title" content="The Bible Companion">
+<meta property="og:description" content="A quiet, free place for when life feels heavy. Verse of the day, daily devotional, Scripture for how you feel, sleep verses, guided prayers and the Bible. No ads, no account.">
+<meta property="og:url" content="https://bible-companion-dev.pages.dev/">
+<meta property="og:image" content="https://bible-companion-dev.pages.dev/img/og-share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A misty sunrise over green hills with the words The Bible Companion">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Bible Companion">
+<meta name="twitter:description" content="A quiet, free place for when life feels heavy. Verse of the day, daily devotional, Scripture for how you feel, sleep verses, guided prayers and the Bible. No ads, no account.">
+<meta name="twitter:image" content="https://bible-companion-dev.pages.dev/img/og-share.jpg">
+<meta name="twitter:image:alt" content="A misty sunrise over green hills with the words The Bible Companion">
 <meta name="theme-color" content="#e6efe7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17231d" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
@@ -17,8 +34,8 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/img/hero-sunrise.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="/css/app.css?v=6">
-<script src="/js/theme.js?v=6"></script>
+<link rel="stylesheet" href="/css/app.css?v=7">
+<script src="/js/theme.js?v=7"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -33,17 +50,31 @@
   <section class="tab" id="pray" aria-label="Pray" hidden></section>
   <section class="tab" id="bible" aria-label="Bible" hidden></section>
   <section class="tab" id="more" aria-label="More" hidden></section>
-  <noscript><p>The Bible Companion needs JavaScript turned on.</p></noscript>
+  <!-- Static welcome: shown when JavaScript is off and readable by crawlers. theme.js adds the "js" class, which hides it. -->
+  <section class="static" id="static" aria-labelledby="st-title">
+    <p class="eyebrow">Welcome</p>
+    <h1 id="st-title">The Bible <em>Companion</em></h1>
+    <p class="lead">A quiet, free place for when life feels heavy: a verse for each day, a daily devotional, Scripture for how you feel, sleep verses, guided prayers and the whole Bible. No ads, no account.</p>
+    <figure class="card">
+      <p class="vref">Psalm 34:18 (KJV)</p>
+      <blockquote class="verse">“The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.”</blockquote>
+    </figure>
+    <noscript><p class="card small">The app’s features (reading the Bible, saving verses, prayers, sleep audio and your journal) need JavaScript. Please turn it on in your browser settings and reload this page.</p></noscript>
+    <div class="card help">
+      <p style="margin-top:0"><b>If you need someone now:</b> call or text <a href="tel:988">988</a>, the Suicide &amp; Crisis Lifeline in the US, free and open 24 hours a day. For an emergency, call <a href="tel:911">911</a>.</p>
+    </div>
+    <p class="small"><a href="/privacy.html">Privacy &amp; terms</a> · © 2026 Gwynn LLC</p>
+  </section>
 </main>
 <div class="np" id="np" role="region" aria-label="Now playing"><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span><span class="t"><b></b><span></span></span>
   <button class="nbtn" data-music aria-label="Turn music off" aria-pressed="true"></button>
   <button class="nbtn" data-npstop aria-label="Stop reading"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></svg></button></div>
 <nav class="tabbar" aria-label="Main"><ul id="tabs"></ul></nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="/js/data.js?v=6"></script>
-<script src="/js/devotionals.js?v=6"></script>
-<script src="/js/lines.js?v=6"></script>
-<script src="/js/premium.js?v=6"></script>
-<script src="/js/app.js?v=6"></script>
+<script src="/js/data.js?v=7"></script>
+<script src="/js/devotionals.js?v=7"></script>
+<script src="/js/lines.js?v=7"></script>
+<script src="/js/premium.js?v=7"></script>
+<script src="/js/app.js?v=7"></script>
 </body>
 </html>
