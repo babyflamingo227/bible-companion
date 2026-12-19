@@ -1,12 +1,12 @@
 /* The Bible Companion service worker. Bump V on every release. */
-const V = "bc-v7-2026-12-19";
+const V = "bc-v8-2026-12-19";
 /* Media cache survives app updates: voice clips and music are cached the first time they play. */
 const MEDIA = "bc-media-v1";
 /* Whole translations downloaded from the Bible tab live in their own cache, written by the page; it also survives updates. */
 const BIBLE = "bc-bible-v1";
 const FILES = [
-  "/", "/index.html", "/privacy.html", "/404.html", "/manifest.json",
-  "/css/app.css?v=7", "/js/theme.js?v=7", "/js/data.js?v=7", "/js/devotionals.js?v=7", "/js/lines.js?v=7", "/js/premium.js?v=7", "/js/app.js?v=7",
+  "/", "/index.html", "/privacy.html", "/about.html", "/404.html", "/manifest.json",
+  "/css/app.css?v=8", "/js/theme.js?v=8", "/js/data.js?v=8", "/js/devotionals.js?v=8", "/js/lines.js?v=8", "/js/premium.js?v=8", "/js/app.js?v=8", "/css/about.css?v=8",
   "/fonts/fraunces.woff2", "/fonts/fraunces-italic.woff2",
   "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-512.png", "/icons/apple-touch-icon.png",
   "/img/hero-sunrise.webp", "/img/bible-light.webp", "/img/calm-water.webp", "/img/forest-path.webp",

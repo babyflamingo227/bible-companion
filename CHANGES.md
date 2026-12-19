@@ -1,3 +1,13 @@
+# The Bible Companion: v8 (2026-12-19), About page
+
+Nothing has been deployed.
+
+- New `/about.html` + `/css/about.css`: landing page in a light twilight look (pastel dusk sky with soft stars, frosted glass cards, glossy buttons, the app's 8 s sheen). Dark mode uses the app's night sky. Honors the app's saved theme through `theme.js`. No inline scripts, all assets self-hosted.
+- Six screenshots in `/img/landing/*.webp` (540×1169), converted from the repo's `review/*.png`.
+- More tab → About section: new "About The Bible Companion" row linking to `/about.html`. The no-JS static welcome in index.html now links "About".
+- New deep link `/?journey=<key>` (pic, anx, grf, hop) opens that journey; the about page's journey cards use it. `?tab=peace` still works.
+- `?v=7` → `?v=8` in index.html and sw.js; sw `V` = `"bc-v8-2026-12-19"`; `/about.html` and `/css/about.css?v=8` added to `FILES` (the landing webp images are not precached).
+
 # The Bible Companion: v7 (2026-12-19)
 
 The build is a complete mirror of the live site (https://bible-companion-dev.pages.dev/) with four additions. Nothing has been deployed.

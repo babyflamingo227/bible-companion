@@ -755,6 +755,7 @@ function rMore() {
     '<p class="small" style="margin-bottom:0">988 is the Suicide &amp; Crisis Lifeline in the US, free and open 24 hours a day. For an emergency, call 911. Outside the US, contact your local emergency number or crisis line.</p></div>' +
 
     '<div class="sec"><h2>About</h2></div><div class="list">' +
+    '<a class="li" href="/about.html"><span class="ic" style="background:#86a08a">' + ic("sparkle") + '</span><span class="t"><b>About The Bible Companion</b><span>What it is and who makes it</span></span>' + ic("chev").replace("<svg", '<svg class="chev"') + '</a>' +
     '<a class="li" href="privacy.html"><span class="ic" style="background:#34c759">' + ic("shield") + '</span><span class="t"><b>Privacy &amp; terms</b><span>No account, no ads, no tracking</span></span>' + ic("chev").replace("<svg", '<svg class="chev"') + '</a>' +
     '<a class="li" href="mailto:gwynnllc@proton.me?subject=The%20Bible%20Companion"><span class="ic" style="background:#007aff">' + ic("mail") + '</span><span class="t"><b>Contact support</b><span>gwynnllc@proton.me</span></span>' + ic("chev").replace("<svg", '<svg class="chev"') + '</a></div>' +
     '<p class="small" style="text-align:center;margin-top:18px">The Bible Companion is always free, with no ads and no account. It offers Scripture and encouragement, and is not medical, mental health, or professional counseling. Featured verses are King James Version (public domain).<br>\u00A9 2026 Gwynn LLC</p>';
@@ -1039,7 +1040,9 @@ document.addEventListener("click", function (e) {
   if (window.matchMedia) { var mq = matchMedia("(prefers-color-scheme: dark)"); var f = function () { themeColor(); }; if (mq.addEventListener) mq.addEventListener("change", f); else if (mq.addListener) mq.addListener(f); }
   welcome();
   var q0 = new URLSearchParams(location.search).get("tab") || location.hash.replace("#", "");
-  if (q0 === "peace") { show("home"); rJ("pic"); } else show(TABS.indexOf(q0) > -1 ? q0 : "home");
+  /* ?journey=<key> opens that journey (linked from about.html); ?tab=peace is the older Peace in Chaos link. */
+  var jq = new URLSearchParams(location.search).get("journey");
+  if (q0 === "peace") { show("home"); rJ("pic"); } else if (jq && Object.prototype.hasOwnProperty.call(J, jq)) { show("home"); rJ(jq); } else show(TABS.indexOf(q0) > -1 ? q0 : "home");
   if ("serviceWorker" in navigator && location.protocol === "https:" || location.hostname === "localhost") {
     if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
   }
