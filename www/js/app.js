@@ -212,7 +212,7 @@ function rJ(k, n) {
       only after the user downloads it in More. Files are cached by the browser for next time.
    3) The recording in the default voice, then the device's speechSynthesis, when neither is available. */
 var VOICES = [
-  { id: "af_heart", n: "Heart", d: "Warm, female, calm. The gentlest bedtime reader.", c: "#5e7c65" },
+  { id: "af_heart", n: "Heart", d: "Warm, female, calm. The gentlest bedtime reader.", c: "#8a6a3a" },
   { id: "af_bella", n: "Bella", d: "Bright, female, expressive", c: "#e0559b" },
   { id: "af_nicole", n: "Nicole", d: "Soft, female, hushed. Lovely with headphones", c: "#8c6d34" },
   { id: "af_sarah", n: "Sarah", d: "Gentle, female, steady", c: "#0ea5a4" },
@@ -599,7 +599,7 @@ async function dlChapter(tr, code, c) {
 
 /* ---------- Verse highlights and notes ---------- */
 var CURV = null, HLBOOK = 0, HLCH = 0, HLPEND = 0;
-var HLC = [["sage", "Sage"], ["gold", "Gold"], ["sky", "Sky"]];
+var HLC = [["sage", "Amber"], ["gold", "Gold"], ["sky", "Stone"]]; /* keys unchanged for saved highlights; labels follow the gold theme */
 function hlKey(v) { return BK[HLBOOK].c + "." + HLCH + ":" + v; }
 function hlRef(k) { var m = /^([1-3A-Z]{3})\.(\d+):(\d+)$/.exec(k), bi = m ? BK.findIndex(function (b) { return b.c === m[1]; }) : -1; return bi < 0 ? null : { b: bi, c: +m[2], v: +m[3] }; }
 function hlName(c) { var x = HLC.find(function (h) { return h[0] === c; }); return x ? x[1] : ""; }
@@ -740,7 +740,7 @@ function rMore() {
     '<p class="hdr">Music</p><div class="list">' +
     '<div class="li static"><span class="ic" style="background:#ff2d55">' + ic("note") + '</span><span class="t"><b id="mulbl">Background music</b></span><label class="switch"><input type="checkbox" id="muOn" aria-labelledby="mulbl"' + (musicOn() ? " checked" : "") + '><span></span></label></div>' +
     '<div class="li static wrap"><span class="ic" style="background:#8e8e93">' + ic("spk") + '</span><span class="t"><b><label for="muVol">Volume</label></b></span><input type="range" id="muVol" class="full" min="0" max="100" step="1" value="' + Math.round(MU.s.vol * 100) + '" style="--p:' + Math.round(MU.s.vol * 100) + '%"></div>' +
-    '<div class="li static wrap"><span class="ic" style="background:#86a08a">' + ic("sparkle") + '</span><span class="t"><b id="trlbl">Soundscape</b></span><div class="tracks full" role="group" aria-labelledby="trlbl">' +
+    '<div class="li static wrap"><span class="ic" style="background:#c4a265">' + ic("sparkle") + '</span><span class="t"><b id="trlbl">Soundscape</b></span><div class="tracks full" role="group" aria-labelledby="trlbl">' +
     MUSIC.map(function (t) { return '<button class="chip" data-track="' + t.id + '" aria-pressed="' + (MU.s.track === t.id) + '">' + esc(t.n) + '</button>'; }).join("") + '</div></div></div>' +
     '<p class="foot">Original ambient music by Gwynn LLC. It plays softly under the voice and pauses when you leave the app.</p>' +
 
@@ -755,7 +755,7 @@ function rMore() {
     '<p class="small" style="margin-bottom:0">988 is the Suicide &amp; Crisis Lifeline in the US, free and open 24 hours a day. For an emergency, call 911. Outside the US, contact your local emergency number or crisis line.</p></div>' +
 
     '<div class="sec"><h2>About</h2></div><div class="list">' +
-    '<a class="li" href="/about.html"><span class="ic" style="background:#86a08a">' + ic("sparkle") + '</span><span class="t"><b>About The Bible Companion</b><span>What it is and who makes it</span></span>' + ic("chev").replace("<svg", '<svg class="chev"') + '</a>' +
+    '<a class="li" href="/about.html"><span class="ic" style="background:#c4a265">' + ic("sparkle") + '</span><span class="t"><b>About The Bible Companion</b><span>What it is and who makes it</span></span>' + ic("chev").replace("<svg", '<svg class="chev"') + '</a>' +
     '<a class="li" href="privacy.html"><span class="ic" style="background:#34c759">' + ic("shield") + '</span><span class="t"><b>Privacy &amp; terms</b><span>No account, no ads, no tracking</span></span>' + ic("chev").replace("<svg", '<svg class="chev"') + '</a>' +
     '<a class="li" href="mailto:gwynnllc@proton.me?subject=The%20Bible%20Companion"><span class="ic" style="background:#007aff">' + ic("mail") + '</span><span class="t"><b>Contact support</b><span>gwynnllc@proton.me</span></span>' + ic("chev").replace("<svg", '<svg class="chev"') + '</a></div>' +
     '<p class="small" style="text-align:center;margin-top:18px">The Bible Companion is always free, with no ads and no account. It offers Scripture and encouragement, and is not medical, mental health, or professional counseling. Featured verses are King James Version (public domain).<br>\u00A9 2026 Gwynn LLC</p>';
@@ -803,7 +803,7 @@ async function remind(on) {
 function isDark() { var t = ld("theme", "system"); return t === "dark" || (t !== "light" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches); }
 function themeColor() {
   var meta = $('meta[name="theme-color"]'); if (!meta) return;
-  meta.setAttribute("content", curTab === "sleep" ? "#0c0a26" : isDark() ? "#17231d" : "#e6efe7");
+  meta.setAttribute("content", curTab === "sleep" ? "#070707" : isDark() ? "#070707" : "#f4efe6");
 }
 function setTheme(t) {
   sv("theme", t);
@@ -888,7 +888,7 @@ function koSupported() { return typeof WebAssembly === "object" && "caches" in w
 function koRow() {
   if (!koSupported()) return '<span class="ic" style="background:#8e8e93">' + ic("dl") + '</span><span class="t"><b>Not available here</b><span>This device can\u2019t run the voice model. Chapters use the device voice.</span></span>';
   if (kokoroWanted()) return '<span class="ic" style="background:#34c759">' + ic("check") + '</span><span class="t"><b>Downloaded</b><span>Chapters read in your chosen voice.</span></span><button class="mini" data-kodel>Remove</button>';
-  return '<span class="ic" style="background:#86a08a">' + ic("dl") + '</span><span class="t"><b>Download natural voice</b><span>One time, ' + KOKORO.SIZE + '. Best on Wi\u2011Fi.</span></span><button class="mini" data-koget>' + ic("dl") + '<span>Get</span></button>';
+  return '<span class="ic" style="background:#c4a265">' + ic("dl") + '</span><span class="t"><b>Download natural voice</b><span>One time, ' + KOKORO.SIZE + '. Best on Wi\u2011Fi.</span></span><button class="mini" data-koget>' + ic("dl") + '<span>Get</span></button>';
 }
 function koDownload(btn) {
   var box = $("#kobox"); if (!box) return;
