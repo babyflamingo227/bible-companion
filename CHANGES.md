@@ -1,3 +1,10 @@
+# The Bible Companion: v11 (2026-12-19), day/night switch
+
+- Top bar: new one-tap moon/sun button (`data-themeflip`) beside music; flips Light/Dark, saves to the same "theme" setting as More → Appearance, follows System changes. `flipUi()` in app.js.
+- Night mode: two shooting stars drift across the starry sky (CSS `.shoot`, hidden in light mode and with reduced motion), matching Selah.
+- `?v=10` → `?v=11` in index.html, about/404/privacy pages and sw.js; sw `V` = "bc-v11-2026-12-19".
+- Deployed as https://bible-companion.everyday-studio.workers.dev/ (Worker on the bachelor5383 Cloudflare account; serves the changed files and passes everything else through to bible-companion-dev.pages.dev). The Vercel and bible-companion-dev Pages copies are unchanged.
+
 # The Bible Companion: v8 (2026-12-19), About page
 
 Nothing has been deployed.

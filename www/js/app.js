@@ -1073,7 +1073,12 @@ function setTheme(t) {
   sv("theme", t);
   if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); else document.documentElement.removeAttribute("data-theme");
   $$("[data-theme]").forEach(function (b) { if (b.tagName === "BUTTON") b.setAttribute("aria-pressed", String(b.dataset.theme === t)); });
-  themeColor();
+  themeColor(); flipUi();
+}
+/* One-tap day/night switch in the top bar (matches Selah). */
+function flipUi() {
+  var d = isDark();
+  $$("[data-themeflip]").forEach(function (b) { b.innerHTML = ic(d ? "sun" : "moon"); b.setAttribute("aria-label", d ? "Switch to day mode" : "Switch to night mode"); b.setAttribute("aria-pressed", String(d)); });
 }
 
 /* ---------- MUSIC: original ambient loops (Gwynn LLC), Web Audio for gapless looping, volume and ducking ----------
@@ -1226,7 +1231,7 @@ function show(t, focus) {
   $$(".tabbar button").forEach(function (n) { if (n.dataset.t === t) n.setAttribute("aria-current", "page"); else n.removeAttribute("aria-current"); });
   document.body.classList.toggle("night", t === "sleep");
   R[t]();
-  themeColor(); navSync();
+  themeColor(); flipUi(); navSync();
   try { history.replaceState(null, "", t === "home" ? location.pathname : location.pathname + "?tab=" + t); } catch (e) {}
   if (focus && $("#" + focus)) { var f = $("#" + focus); f.scrollIntoView({ block: "center" }); if (f.focus) f.focus({ preventScroll: true }); }
   else scrollTo(0, 0);
@@ -1280,6 +1285,7 @@ document.addEventListener("click", function (e) {
   if (D.hlrm) { hlRemove(D.hlrm); return; }
   if (D.hledit) { var he = D.hledit.split(","); HLPEND = +he[2]; show("bible"); open_(+he[0], +he[1], +he[2]); return; }
   if (D.open) { var o = D.open.split(","); if (curTab !== "bible") show("bible"); open_(+o[0], +o[1], o[2] ? +o[2] : 0); return; }
+  if (D.themeflip !== undefined) { setTheme(isDark() ? "light" : "dark"); haptic(); toast(isDark() ? "Night mode" : "Day mode"); return; }
   if (D.theme) { setTheme(D.theme); return; }
   if (D.music !== undefined) { setMusic(!MU.s.on); haptic(); toast(MU.s.on ? "Music on" : "Music off"); return; }
   if (D.track) {
@@ -1303,7 +1309,7 @@ document.addEventListener("click", function (e) {
   if ("speechSynthesis" in window) { try { speechSynthesis.getVoices(); } catch (e) {} }
   loadManifest();
   musicUi();
-  if (window.matchMedia) { var mq = matchMedia("(prefers-color-scheme: dark)"); var f = function () { themeColor(); }; if (mq.addEventListener) mq.addEventListener("change", f); else if (mq.addListener) mq.addListener(f); }
+  if (window.matchMedia) { var mq = matchMedia("(prefers-color-scheme: dark)"); var f = function () { themeColor(); flipUi(); }; if (mq.addEventListener) mq.addEventListener("change", f); else if (mq.addListener) mq.addListener(f); }
   welcome();
   var q0 = new URLSearchParams(location.search).get("tab") || location.hash.replace("#", "");
   /* ?journey=<key> opens that journey (linked from about.html); ?tab=peace is the older Peace in Chaos link. */

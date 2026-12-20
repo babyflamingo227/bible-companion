@@ -595,3 +595,11 @@ svg.map{display:block;width:100%;height:auto}
 @media (prefers-reduced-motion:reduce){.stile::after{display:none}}
 #study [id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + var(--navh) + 16px)}
 @media (min-width:560px){.snav{flex-wrap:wrap;overflow:visible;margin:18px 0 6px;padding:4px 0 8px}}
+
+/* v11: night-mode shooting stars (matches Selah) */
+.shoot{position:absolute;display:none;width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--streak,rgba(255,214,140,.6)),transparent);transform:rotate(-28deg);opacity:0;animation:shoot 14s linear infinite;pointer-events:none}
+.shoot.s1{left:10%;top:14%}.shoot.s2{left:56%;top:30%;animation-delay:6.5s}
+@keyframes shoot{0%{opacity:0;transform:translate(-40px,-20px) rotate(-28deg)}8%{opacity:.75}22%{opacity:0;transform:translate(240px,128px) rotate(-28deg)}100%{opacity:0}}
+:root[data-theme="dark"] .shoot,body.night .shoot{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .shoot{display:block}}
+@media (prefers-reduced-motion:reduce){.shoot{display:none!important}}
