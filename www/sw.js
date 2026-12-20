@@ -1,5 +1,5 @@
 /* The Bible Companion service worker. Bump V on every release. */
-const V = "bc-v11-2026-12-19";
+const V = "bc-v11b-2026-12-19";
 /* Media cache survives app updates: voice clips and music are cached the first time they play. */
 const MEDIA = "bc-media-v1";
 /* Whole translations downloaded from the Bible tab live in their own cache, written by the page; it also survives updates. */
