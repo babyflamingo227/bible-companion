@@ -24,7 +24,7 @@ var CFG = {
 };
 
 var ALL = []; for (var k_ in E) E[k_].v.forEach(function (x) { ALL.push(x); });
-var TABS = ["home", "sleep", "pray", "bible", "more"];
+var TABS = ["home", "sleep", "pray", "bible", "study", "more"];
 
 /* ---------- helpers ---------- */
 var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -65,6 +65,8 @@ var TI = {
         '<g class="f"><path fill="currentColor" d="M11.3 3.7C9.9 5.4 9.2 7.7 9.2 10.2v3.3l2.1 1.7Z"/><path fill="currentColor" d="M12.7 3.7c1.4 1.7 2.1 4 2.1 6.5v3.3l-2.1 1.7Z"/><path d="M9.2 12.3 6.8 14.6a2 2 0 0 0-.4 2.3L8 20.5M14.8 12.3l2.4 2.3a2 2 0 0 1 .4 2.3L16 20.5"/></g>',
   bible: '<g class="o"><path d="M12 6.6C10.2 5.3 7.6 4.6 4.6 4.6a1 1 0 0 0-1 1v11.6a1 1 0 0 0 1 1c3 0 5.6.7 7.4 2 1.8-1.3 4.4-2 7.4-2a1 1 0 0 0 1-1V5.6a1 1 0 0 0-1-1c-3 0-5.6.7-7.4 2Z"/><path d="M12 6.6v13.6"/></g>' +
          '<g class="f" fill="currentColor"><path d="M11.2 6.1C9.4 5.1 7.1 4.6 4.6 4.6a1 1 0 0 0-1 1v11.6a1 1 0 0 0 1 1c2.5 0 4.8.5 6.6 1.5Z"/><path d="M12.8 6.1c1.8-1 4.1-1.5 6.6-1.5a1 1 0 0 1 1 1v11.6a1 1 0 0 1-1 1c-2.5 0-4.8.5-6.6 1.5Z"/></g>',
+  study: '<g class="o"><circle cx="10.4" cy="10.4" r="6.2"/><path d="M15 15l5 5"/><path d="M10.4 7.3v6.2M7.3 10.4h6.2" stroke-width="1.3"/></g>' +
+         '<g class="f"><mask id="tstudy"><rect width="24" height="24" fill="#fff"/><path d="M10.4 7.3v6.2M7.3 10.4h6.2" stroke="#000" stroke-width="1.6" stroke-linecap="round"/></mask><circle cx="10.4" cy="10.4" r="7" fill="currentColor" stroke="none" mask="url(#tstudy)"/><path d="M15.2 15.2l4.8 4.8" stroke-width="2.6"/></g>',
   more: '<g class="o"><circle cx="12" cy="12" r="8.4"/><circle cx="8.2" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="15.8" cy="12" r=".9" fill="currentColor" stroke="none"/></g>' +
         '<g class="f"><mask id="tmore"><rect width="24" height="24" fill="#fff"/><circle cx="8.2" cy="12" r="1.15"/><circle cx="12" cy="12" r="1.15"/><circle cx="15.8" cy="12" r="1.15"/></mask><circle cx="12" cy="12" r="9.2" fill="currentColor" stroke="none" mask="url(#tmore)"/></g>'
 };
@@ -440,6 +442,7 @@ function rBible() {
   var last = ld("lastch", null);
   $("#bible").innerHTML = topbar() +
     '<p class="eyebrow">Read</p><h1>The <em>Bible</em></h1><p class="lead">Choose a book and chapter, or search a word.</p>' +
+    '<div class="list stlink"><button class="li" data-sv="home"><span class="ic">' + sic("compare") + '</span><span class="t"><b>Study tools</b><span>Compare KJV and WEB, people, places, timeline, maps and topics</span></span>' + ic("chev").replace("<svg", '<svg class="chev"') + '</button></div>' +
     (last && BK[last.b] ? '<button class="photo jcard" style="margin-top:20px;min-height:170px;background-image:url(\'img/bible-light.webp\')" data-open="' + last.b + ',' + last.c + '"><span class="in" style="min-height:170px"><span class="tag">Continue reading</span><span style="flex:1"></span><h3>' + esc(BK[last.b].n + " " + last.c) + '</h3></span></button>' : '') +
     '<div class="card" style="margin-top:18px"><div class="two"><div><label class="f" for="book">Book</label><select id="book">' + opts + '</select></div>' +
     '<div><label class="f" for="tr">Version</label><select id="tr"><option value="kjv">KJV</option><option value="web">WEB</option></select></div></div>' +
@@ -597,6 +600,14 @@ async function dlChapter(tr, code, c) {
   } catch (e) { return null; }
 }
 
+/* Reader lookup from this site's /bible/<tr>/<USFM>.json (also kept in "bc-bible-v1" once read), or null. */
+async function siteChapter(tr, code, c) {
+  try {
+    var d = await getBook(tr, code), v = d.chapters && d.chapters[c - 1]; if (!v || !v.length) return null;
+    return { verses: v, text: v.map(function (x) { return x[1]; }).join(" "), copy: TRN[tr] + ", public domain." };
+  } catch (e) { return null; }
+}
+
 /* ---------- Verse highlights and notes ---------- */
 var CURV = null, HLBOOK = 0, HLCH = 0, HLPEND = 0;
 var HLC = [["sage", "Amber"], ["gold", "Gold"], ["sky", "Stone"]]; /* keys unchanged for saved highlights; labels follow the gold theme */
@@ -675,10 +686,15 @@ async function loadText(b, c, verse) {
   var tr = trPref(), fk = "ch:" + tr + ":" + id, NAMES = { kjv: "King James Version", web: "World English Bible" };
   var label = NAMES[tr] + " (" + tr.toUpperCase() + ")";
   var cached = ld(fk, null);
+  /* v10: one-chapter books (Obadiah, Philemon, 2 John, 3 John, Jude) were saved by earlier versions with only verse 1,
+     because bible-api.com reads "jude+1" as Jude verse 1. Such an entry is dropped and the chapter is loaded again. */
+  if (cached && b.ch === 1 && !(cached.verses && cached.verses.length > 1)) { try { localStorage.removeItem(fk); } catch (e) {} cached = null; }
   if (cached && (cached.text || cached.verses)) { if (stillHere()) putText(cached, label, verse); return; }
   /* 3b) A whole translation downloaded for offline reading (Cache Storage) */
   var off = await dlChapter(tr, b.c, c);
   if (off) { if (stillHere()) putText(off, label, verse); return; }
+  /* 3c) One-chapter books come from this site's own copy of the book (the same public-domain text) */
+  if (b.ch === 1) { var own = await siteChapter(tr, b.c, c); if (own) { sv(fk, own); if (stillHere()) putText(own, label, verse); return; } }
   try {
     var q = (b.n + " " + c).toLowerCase().replace(/ /g, "+");
     var res = await fetch("https://bible-api.com/" + q + "?translation=" + tr);
@@ -687,6 +703,9 @@ async function loadText(b, c, verse) {
     var o2 = { text: d.text.trim(), verses: (d.verses || []).map(function (v) { return [v.verse, String(v.text).replace(/\s+/g, " ").trim()]; }), copy: NAMES[tr] + ", public domain. Text via bible-api.com." };
     sv(fk, o2); if (stillHere()) putText(o2, label, verse);
   } catch (e) {
+    /* bible-api.com unavailable: fall back to this site's copy of the book */
+    var own2 = await siteChapter(tr, b.c, c);
+    if (own2) { sv(fk, own2); if (stillHere()) putText(own2, label, verse); return; }
     var el = $("#ctext"); if (!el || !stillHere()) return;
     el.className = "ctext small"; el.textContent = navigator.onLine ? "This chapter could not load right now. Use the Bible.com link below, or try again in a moment." : "You are offline. Chapters you have read before are saved on this device.";
     $("#cver").textContent = "Not available";
@@ -707,6 +726,250 @@ function search() {
   var seen = {}; vs = vs.filter(function (v) { if (seen[v[0]]) return false; seen[v[0]] = 1; return true; });
   h += vs.map(function (v) { return vcard(v); }).join("");
   $("#res").innerHTML = h || '<p class="small">No match yet. Try another word, a book name, or a passage like Psalm 23.</p>';
+}
+
+/* ---------- STUDY (v10) ----------
+   Translation compare (KJV and WEB from this site's /bible/<tr>/<USFM>.json, kept in "bc-bible-v1" once read),
+   people and places, a timeline, simple drawn maps and topic studies. Data lives in study.js; nothing leaves the device. */
+var ST = { v: "home", map: "israel", topic: "", pf: "all", q: "", cmp: null, focus: "" };
+var SVIEWS = [["compare", "Compare"], ["people", "People"], ["places", "Places"], ["timeline", "Timeline"], ["maps", "Maps"], ["topics", "Topics"]];
+var SI = {
+  compare: '<rect x="3.5" y="4.5" width="7.5" height="15" rx="1.5"/><rect x="13" y="4.5" width="7.5" height="15" rx="1.5"/><path d="M5.8 8.5h3M5.8 11.5h3M5.8 14.5h2M15.3 8.5h3M15.3 11.5h3M15.3 14.5h2"/>',
+  people: '<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M15.2 14.6c2.4-.4 4.6 1 5.3 4.4"/>',
+  places: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/>',
+  timeline: '<path d="M12 3v18"/><circle cx="12" cy="6.5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="17.5" r="1.8"/><path d="M14.5 6.5h5M4.5 12h5M14.5 17.5h4"/>',
+  maps: '<path d="M3.5 6.5 9 4.5l6 2 5.5-2v13l-5.5 2-6-2-5.5 2Z"/><path d="M9 4.5v13M15 6.5v13"/>',
+  topics: '<path d="M5 4.5h11l3 3v12H5Z"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4"/>'
+};
+function sic(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SI[n] + '</svg>'; }
+var SDESC = {
+  compare: "KJV and WEB side by side, verse by verse",
+  people: STUDY.people.length + " people of the Bible, with key verses",
+  places: STUDY.places.length + " places, from Ur to Rome",
+  timeline: "The story in order, with approximate dates",
+  maps: "The Exodus, Israel in Jesus\u2019 time, Paul\u2019s journeys",
+  topics: STUDY.topics.length + " topics, from peace to rest"
+};
+function sref(r) {
+  var m = /^(.+?) (\d+)(?::(\d+)(?:-(\d+))?)?$/.exec(r); if (!m) return null;
+  var bi = BK.findIndex(function (b) { return b.n === m[1]; }); if (bi < 0) return null;
+  return { b: bi, c: +m[2], v: m[3] ? +m[3] : 0, label: (m[1] === "Psalms" ? "Psalm" : m[1]) + " " + m[2] + (m[3] ? ":" + m[3] + (m[4] ? "\u2013" + m[4] : "") : "") };
+}
+function srefBtn(r) {
+  var o = sref(r); if (!o) return "";
+  return '<button class="mini sref" data-open="' + o.b + "," + o.c + (o.v ? "," + o.v : "") + '" aria-label="Read ' + esc(o.label) + ' in the Bible">' + esc(o.label) + '</button>';
+}
+function placeById(id) { return STUDY.places.find(function (p) { return p.id === id; }); }
+function openStudy(v, focus, map) {
+  if (v && v !== "home" && !SVIEWS.some(function (x) { return x[0] === v; })) v = "home";
+  ST.v = v || "home"; ST.focus = focus || ""; if (map && STUDY.maps[map]) ST.map = map;
+  if (curTab !== "study") show("study"); else rStudy();
+}
+function rStudy() {
+  var s = $("#study"); if (!s) return;
+  s.innerHTML = '<p class="eyebrow">Learn</p><h1>Study <em>the Bible</em></h1><p class="lead">Compare translations, meet the people and places, and follow the story through time. Free, with no account.</p>' +
+    '<nav class="snav" aria-label="Study sections"><button class="chip" data-sv="home" aria-pressed="' + (ST.v === "home") + '">Overview</button>' +
+    SVIEWS.map(function (x) { return '<button class="chip" data-sv="' + x[0] + '" aria-pressed="' + (ST.v === x[0]) + '">' + x[1] + '</button>'; }).join("") + '</nav>' +
+    '<div id="stbody"></div>';
+  var V = { home: stHome, compare: stCompare, people: stPeople, places: stPlaces, timeline: stTimeline, maps: stMaps, topics: stTopics };
+  (V[ST.v] || stHome)();
+  var on = $('.snav [aria-pressed="true"]'), nv = $(".snav");
+  if (on && nv) { var r1 = on.getBoundingClientRect(), r0 = nv.getBoundingClientRect(); if (r1.right > r0.right - 8 || r1.left < r0.left) nv.scrollLeft += r1.left - r0.left - 16; }
+  if (ST.focus) {
+    var f = document.getElementById(ST.focus); ST.focus = "";
+    if (f) { setTimeout(function () { f.scrollIntoView({ block: "center" }); f.focus({ preventScroll: true }); f.classList.add("flash"); setTimeout(function () { f.classList.remove("flash"); }, 1600); }, 60); }
+  }
+  navSync();
+}
+function stHome() {
+  $("#stbody").innerHTML = '<div class="stiles">' + SVIEWS.map(function (x) {
+    return '<button class="stile" data-sv="' + x[0] + '"><span class="sico">' + sic(x[0]) + '</span><span class="stt">' + x[1] + '</span><span class="sts">' + esc(SDESC[x[0]]) + '</span></button>';
+  }).join("") + '</div>' +
+    '<div class="sec"><h2>Start with a <em>topic</em></h2></div><div class="chips">' + STUDY.topics.map(function (t) { return '<button class="chip" data-sv="topics" data-stopic="' + t.id + '">' + esc(t.n) + '</button>'; }).join("") + '</div>' +
+    '<footer class="note">Descriptions are short summaries with Scripture references, so you can read each passage yourself. Dates are approximate and some are traditional or debated. Verse text is the King James Version and the World English Bible, both public domain.</footer>';
+}
+
+/* Translation compare */
+var SBOOKS = {};
+function bookUrl(tr, code) { return "/bible/" + tr + "/" + code + ".json"; }
+async function getBook(tr, code) {
+  var url = bookUrl(tr, code); if (SBOOKS[url]) return SBOOKS[url];
+  var d = null, c = null;
+  try { if (dlSupported()) { c = await caches.open(BIBLE_CACHE); var m = await c.match(url); if (m) d = await m.json(); } } catch (e) {}
+  if (!d) {
+    var r = await fetch(url); if (!r.ok) throw new Error("book " + r.status);
+    if (c) { try { await c.put(url, r.clone()); } catch (e) {} }
+    d = await r.json();
+  }
+  var ks = Object.keys(SBOOKS); if (ks.length > 5) delete SBOOKS[ks[0]];
+  SBOOKS[url] = d; return d;
+}
+function stCompare() {
+  var c = ST.cmp || { b: cur.b || 18, c: cur.c || 23, v: 0 }; ST.cmp = c;
+  $("#stbody").innerHTML = '<div class="card"><div class="cmpsel"><div><label class="f" for="cbk">Book</label><select id="cbk">' +
+    BK.map(function (b, i) { return '<option value="' + i + '">' + esc(b.n) + '</option>'; }).join("") + '</select></div>' +
+    '<div><label class="f" for="cch">Chapter</label><select id="cch"></select></div><div><label class="f" for="cvs">Verse</label><select id="cvs"><option value="0">All</option></select></div></div>' +
+    '<p class="small" style="margin:12px 0 0">King James Version (1611, revised 1769) and World English Bible (a modern public-domain update of the 1901 American Standard Version).</p></div>' +
+    '<div id="cmpout" aria-live="polite"></div>';
+  var bk = $("#cbk"), ch = $("#cch"), vs = $("#cvs");
+  var fillCh = function () { var n = BK[c.b].ch, h = ""; for (var i = 1; i <= n; i++) h += '<option value="' + i + '">' + i + '</option>'; ch.innerHTML = h; ch.value = c.c; };
+  bk.value = c.b; fillCh();
+  bk.onchange = function () { c.b = +bk.value; c.c = 1; c.v = 0; fillCh(); cmpLoad(); };
+  ch.onchange = function () { c.c = +ch.value; c.v = 0; cmpLoad(); };
+  vs.onchange = function () { c.v = +vs.value; cmpDraw(); };
+  cmpLoad();
+}
+var CMP = null;
+async function cmpLoad() {
+  var c = ST.cmp, b = BK[c.b], out = $("#cmpout"); if (!out) return;
+  out.innerHTML = '<div class="card calm"><p class="small" style="margin:0">Loading ' + esc(b.n + " " + c.c) + '\u2026</p></div>';
+  var want = b.c + "." + c.c;
+  try {
+    var r = await Promise.all([getBook("kjv", b.c), getBook("web", b.c)]);
+    if (!ST.cmp || BK[ST.cmp.b].c + "." + ST.cmp.c !== want) return;
+    CMP = { k: r[0].chapters[c.c - 1] || [], w: r[1].chapters[c.c - 1] || [] };
+    var nums = {}; CMP.k.concat(CMP.w).forEach(function (v) { nums[v[0]] = 1; });
+    var vs = $("#cvs"); if (vs) { vs.innerHTML = '<option value="0">All</option>' + Object.keys(nums).map(Number).sort(function (a, z) { return a - z; }).map(function (n) { return '<option value="' + n + '">' + n + '</option>'; }).join(""); vs.value = c.v || 0; }
+    cmpDraw();
+  } catch (e) {
+    out.innerHTML = '<div class="card calm"><p class="small" style="margin:0">' + (navigator.onLine ? "This chapter could not load right now. Please try again in a moment." : "You are offline. Translations you have downloaded in the Bible tab, and chapters you have compared before, work offline.") + '</p></div>';
+  }
+}
+function cmpDraw() {
+  var c = ST.cmp, b = BK[c.b], out = $("#cmpout"); if (!out || !CMP) return;
+  var K = {}, Wb = {}, nums = {};
+  CMP.k.forEach(function (v) { K[v[0]] = v[1]; nums[v[0]] = 1; }); CMP.w.forEach(function (v) { Wb[v[0]] = v[1]; nums[v[0]] = 1; });
+  var list = Object.keys(nums).map(Number).sort(function (a, z) { return a - z; }).filter(function (n) { return !c.v || n === c.v; });
+  var miss = '<span class="cmiss">Not in this translation\u2019s text.</span>';
+  out.innerHTML = '<article class="card calm cmpcard"><div class="cmphead"><h2>' + esc(b.n + " " + c.c) + (c.v ? '<span>:' + c.v + '</span>' : '') + '</h2>' +
+    '<button class="mini" data-open="' + c.b + "," + c.c + (c.v ? "," + c.v : "") + '">' + ic("bible") + 'Open in reader</button></div>' +
+    '<div class="cmpcols cmplbl" aria-hidden="true"><p class="lbl">KJV</p><p class="lbl">WEB</p></div>' +
+    list.map(function (n) {
+      return '<div class="cmprow"><p class="cvn">Verse ' + n + '</p><div class="cmpcols">' +
+        '<div><p class="lbl cmt">KJV</p><p class="ctv" lang="en">' + (K[n] ? esc(K[n]) : miss) + '</p></div>' +
+        '<div><p class="lbl cmt">WEB</p><p class="ctv" lang="en">' + (Wb[n] ? esc(Wb[n]) : miss) + '</p></div></div></div>';
+    }).join("") +
+    '<p class="copy">King James Version and World English Bible, both public domain.</p></article>';
+}
+
+/* People */
+function stPeople() {
+  $("#stbody").innerHTML = '<div class="card"><label class="f" for="spq">Find a person</label><input id="spq" type="search" placeholder="Name or word, like shepherd" autocomplete="off" value="' + esc(ST.q) + '">' +
+    '<div class="segc full" role="group" aria-label="Testament" style="margin-top:12px">' + [["all", "All"], ["OT", "Old Testament"], ["NT", "New Testament"]].map(function (x) {
+      return '<button data-sfilt="' + x[0] + '" aria-pressed="' + (ST.pf === x[0]) + '">' + x[1] + '</button>'; }).join("") + '</div></div>' +
+    '<p class="small" id="spcount" aria-live="polite" style="margin:4px 6px"></p><div id="splist"></div>';
+  $("#spq").oninput = function () { ST.q = this.value; peopleDraw(); };
+  peopleDraw();
+}
+function peopleDraw() {
+  var q = ST.q.trim().toLowerCase();
+  var L = STUDY.people.filter(function (p) { return (ST.pf === "all" || p.t === ST.pf) && (!q || (p.n + " " + p.g + " " + p.d).toLowerCase().indexOf(q) > -1); });
+  $("#spcount").textContent = L.length === 1 ? "1 person" : L.length + " people";
+  $("#splist").innerHTML = L.length ? L.map(function (p) {
+    return '<article class="card scard" id="pp-' + p.id + '" tabindex="-1" aria-labelledby="pph-' + p.id + '"><p class="vref">' + (p.t === "OT" ? "Old Testament" : "New Testament") + ' \u00B7 ' + esc(p.g) + '</p>' +
+      '<h3 id="pph-' + p.id + '">' + esc(p.n) + '</h3><p class="sdesc">' + esc(p.d) + '</p>' +
+      '<p class="lbl">Key verses</p><div class="row">' + p.r.map(srefBtn).join("") + '</div>' +
+      (p.pl.length ? '<p class="lbl">Places</p><div class="row">' + p.pl.map(function (id) { var pl = placeById(id); return pl ? '<button class="mini splace" data-sv="places" data-splace="' + id + '">' + sic("places") + esc(pl.n) + '</button>' : ""; }).join("") + '</div>' : '') + '</article>';
+  }).join("") : '<div class="card"><p class="small" style="margin:0">No one matches yet. Try another name or word.</p></div>';
+}
+
+/* Places */
+function stPlaces() {
+  $("#stbody").innerHTML = '<p class="small" style="margin:14px 6px 0">Tap a reference to read it, or see the place on a map.</p>' + STUDY.places.map(function (p) {
+    return '<article class="card scard" id="pl-' + p.id + '" tabindex="-1" aria-labelledby="plh-' + p.id + '"><p class="vref">' + esc(p.g) + '</p>' +
+      '<h3 id="plh-' + p.id + '">' + esc(p.n) + '</h3>' + (p.a ? '<p class="aka">Also called ' + esc(p.a) + '</p>' : '') + '<p class="sdesc">' + esc(p.d) + '</p>' +
+      '<p class="lbl">Key verses</p><div class="row">' + p.r.map(srefBtn).join("") + '</div>' +
+      (p.m.length ? '<div class="row mt">' + p.m.map(function (m) { return '<button class="mini" data-sv="maps" data-smap="' + m + '" data-splace="' + p.id + '">' + sic("maps") + 'Map: ' + esc(STUDY.maps[m].n) + '</button>'; }).join("") + '</div>' : '') + '</article>';
+  }).join("");
+}
+
+/* Timeline */
+function stTimeline() {
+  var era = "", h = "";
+  STUDY.timeline.forEach(function (t, i) {
+    if (t.e !== era) { if (era) h += '</ol>'; era = t.e; h += '<h2 class="tlera">' + esc(era) + '</h2><ol class="tl">'; }
+    h += '<li class="tli"><p class="tly">' + esc(t.y) + '</p><h3>' + esc(t.n) + '</h3><p class="sdesc">' + esc(t.d) + '</p><div class="row">' + t.r.map(srefBtn).join("") + '</div></li>';
+  });
+  $("#stbody").innerHTML = '<div class="card mint"><p class="small" style="margin:0">Dates are approximate. Many early dates are traditional, and scholars differ on some (such as the Exodus). The order follows the biblical story.</p></div>' + h + '</ol>';
+}
+
+/* Maps */
+function mapSvg(id) {
+  var m = STUDY.maps[id], fs = { israel: 22, ane: 14, paul: 13 }[id] || 13, r = id === "israel" ? 8 : 4.8;
+  var lab = function (t, x, y, a, cls) {
+    var ln = t.split("\n");
+    return '<text class="' + cls + '" x="' + x + '" y="' + y + '" text-anchor="' + a + '">' + ln.map(function (s, i) { return '<tspan x="' + x + '" dy="' + (i ? "1.15em" : (ln.length > 1 ? "-0.2em" : "0.35em")) + '">' + esc(s) + '</tspan>'; }).join("") + '</text>';
+  };
+  var pos = function (p, side, off) {
+    var o = off;
+    if (side === "l") return [p.x - o, p.y, "end"];
+    if (side === "tl") return [p.x - o * 0.6, p.y - o * 1.5, "end"];
+    if (side === "bl") return [p.x - o * 0.6, p.y + o * 1.6, "end"];
+    if (side === "b") return [p.x, p.y + o * 2, "middle"];
+    return [p.x + o, p.y, "start"];
+  };
+  var h = '<svg class="map map-' + id + '" viewBox="0 0 ' + m.w + ' ' + m.h + '" style="font-size:' + fs + 'px;--pr:' + r + '" role="group" aria-label="Map: ' + esc(m.n) + '">' +
+    '<rect class="sea" width="' + m.w + '" height="' + m.h + '"/>' +
+    '<path class="land" d="' + m.land + '"/>' + (m.lakes ? '<path class="lake" d="' + m.lakes + '"/>' : '') + (m.rivers ? '<path class="river" d="' + m.rivers + '"/>' : '') +
+    m.labels.map(function (l) { return lab(l.t, l.x, l.y, "middle", "ml ml-" + l.c); }).join("") +
+    m.routes.map(function (rt) { return '<path class="route rt-' + rt.id + '" d="' + rt.d + '"><title>' + esc(rt.n) + '</title></path>'; }).join("") +
+    m.dots.map(function (d) { var q = pos(d, d.s || "r", 6); return '<g class="mdot"><circle cx="' + d.x + '" cy="' + d.y + '" r="2.6"><title>' + esc(d.n) + '</title></circle>' + (d.s ? lab(d.n, q[0], q[1], q[2], "ml ml-dot") : "") + '</g>'; }).join("") +
+    m.pins.map(function (p) {
+      var q = pos(p, p.s, r + 4);
+      return '<a class="pin" href="#pl-' + p.id + '" data-splace="' + p.id + '" aria-label="' + esc(p.n) + ', open place details"><circle class="halo" cx="' + p.x + '" cy="' + p.y + '" r="' + (r * 2.6) + '"/><circle class="dotp" cx="' + p.x + '" cy="' + p.y + '" r="' + r + '"/>' + lab(p.n, q[0], q[1], q[2], "ml ml-pin") + '</a>';
+    }).join("") + '</svg>';
+  return h;
+}
+function stMaps() {
+  var id = ST.map, m = STUDY.maps[id];
+  $("#stbody").innerHTML = '<div class="segc full mapseg" role="group" aria-label="Choose a map">' + Object.keys(STUDY.maps).map(function (k) {
+      return '<button data-smap="' + k + '" aria-pressed="' + (k === id) + '">' + esc({ ane: "Exodus", israel: "Jesus\u2019 time", paul: "Paul" }[k] || STUDY.maps[k].n) + '</button>'; }).join("") + '</div>' +
+    '<figure class="card mapcard"><h2>' + esc(m.n) + '</h2><p class="vref" style="margin:2px 0 12px">' + esc(m.sub) + '</p>' +
+    '<div class="mapwrap mw-' + id + '" tabindex="0" role="region" aria-label="' + esc(m.n) + ' map' + (id !== "israel" ? ", scrolls sideways on small screens" : "") + '">' + mapSvg(id) + '</div>' +
+    (m.routes.length ? '<ul class="legend">' + m.routes.map(function (rt) { return '<li><svg viewBox="0 0 34 8" aria-hidden="true"><path class="route rt-' + rt.id + '" d="M2 4h30"/></svg>' + esc(rt.n) + '</li>'; }).join("") + '</ul>' : '') +
+    '<p class="small mhint" id="mhint" hidden>Swipe the map sideways to see all of it. Tap a place for details.</p>' +
+    '<figcaption class="small">' + esc(m.note) + ' Coastlines simplified from Natural Earth.</figcaption></figure>' +
+    '<p class="hdr">Places on this map</p><div class="list">' + m.pins.map(function (p) {
+      return '<button class="li" data-sv="places" data-splace="' + p.id + '"><span class="ic">' + sic("places") + '</span><span class="t"><b>' + esc(p.n) + '</b><span>' + esc(placeById(p.id).g) + '</span></span>' + ic("chev").replace("<svg", '<svg class="chev"') + '</button>';
+    }).join("") + '</div>';
+  var w = $(".mapwrap");
+  w.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("[data-splace]"); if (!a) return; e.preventDefault(); openStudy("places", "pl-" + a.getAttribute("data-splace")); });
+  var tgt = ST.mapFocus; ST.mapFocus = "";
+  requestAnimationFrame(function () {
+    var svg = $("svg.map", w); if (!svg || w.scrollWidth <= w.clientWidth + 2) return;
+    var k = svg.getBoundingClientRect().width / m.w, p = tgt && m.pins.find(function (x) { return x.id === tgt; });
+    var cx = p ? p.x : { ane: 290, paul: 400 }[id] || m.w / 2;
+    w.scrollLeft = Math.max(0, cx * k - w.clientWidth / 2);
+    var hn = $("#mhint"); if (hn) hn.hidden = false;
+    if (p) { var el = $('[data-splace="' + p.id + '"]', svg); if (el) { el.classList.add("hot"); setTimeout(function () { el.classList.remove("hot"); }, 2400); } }
+  });
+}
+
+/* Topics */
+function stTopics() {
+  var t = STUDY.topics.find(function (x) { return x.id === ST.topic; });
+  $("#stbody").innerHTML = '<div class="chips tchips" role="group" aria-label="Topics">' + STUDY.topics.map(function (x) { return '<button class="chip" data-stopic="' + x.id + '" aria-pressed="' + (t && t.id === x.id) + '">' + esc(x.n) + '</button>'; }).join("") + '</div>' +
+    '<div id="sttopic" aria-live="polite">' + (t ? '<div class="sec" id="tp-' + t.id + '" tabindex="-1"><h2>' + esc(t.n) + '</h2></div><p class="small" style="margin:-4px 6px 6px">' + esc(t.s) + ' ' + t.v.length + ' passages.</p>' +
+      t.v.map(function (v) {
+        var o = sref(v[0]), lbl = o ? o.label : v[0];
+        return '<div class="card"><p class="vref">' + esc(lbl) + ' (KJV)</p><p class="verse">\u201C' + esc(v[1]) + '\u201D</p>' +
+          '<div class="row">' + (o ? '<button class="mini" data-open="' + o.b + "," + o.c + (o.v ? "," + o.v : "") + '" aria-label="Read ' + esc(lbl) + ' in context">' + ic("bible") + 'In context</button>' : '') +
+          '<button class="mini" data-save="' + esc(lbl) + '" data-text="' + esc(v[1]) + '">' + ic("heart") + 'Save</button>' +
+          '<button class="mini" data-share="' + esc(lbl) + '" data-text="' + esc(v[1]) + '">' + ic("share") + 'Share</button></div></div>';
+      }).join("") : '<div class="card"><p class="small" style="margin:0">Choose a topic to see what Scripture says about it, with each passage ready to read in context.</p></div>') + '</div>';
+}
+function studyClick(e) {
+  var b = e.target.closest("button"); if (!b) return; var D = b.dataset;
+  if (D.sfilt) { ST.pf = D.sfilt; $$("[data-sfilt]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); peopleDraw(); return true; }
+  if (D.smap && !D.sv) { ST.map = D.smap; stMaps(); var f = $('[data-smap="' + D.smap + '"]'); if (f) f.focus({ preventScroll: true }); return true; }
+  if (D.stopic && !D.sv) { ST.topic = D.stopic; stTopics(); var tp = $("#tp-" + D.stopic); if (tp) { tp.scrollIntoView({ block: "start" }); tp.focus({ preventScroll: true }); } return true; }
+  return false;
+}
+function studyNav(D) {
+  if (D.stopic) ST.topic = D.stopic;
+  if (D.smap) { ST.map = D.smap; ST.mapFocus = D.splace || ""; openStudy("maps"); return; }
+  if (D.sv === "topics" && D.stopic) { openStudy("topics", "tp-" + D.stopic); return; }
+  openStudy(D.sv, D.splace ? "pl-" + D.splace : "");
 }
 
 /* ---------- MORE ---------- */
@@ -754,6 +1017,7 @@ function rMore() {
     '<div class="row"><a class="btn" href="tel:988">' + ic("phone") + 'Call 988</a><a class="btn ghost" href="sms:988">' + ic("msg") + 'Text 988</a><a class="btn ghost" href="tel:911">' + ic("phone") + 'Call 911</a></div>' +
     '<p class="small" style="margin-bottom:0">988 is the Suicide &amp; Crisis Lifeline in the US, free and open 24 hours a day. For an emergency, call 911. Outside the US, contact your local emergency number or crisis line.</p></div>' +
 
+    '<div class="sec"><h2>Study</h2></div><div class="list"><button class="li" data-sv="home"><span class="ic">' + sic("maps") + '</span><span class="t"><b>Study the Bible</b><span>Compare translations, people, places, timeline, maps and topics</span></span>' + ic("chev").replace("<svg", '<svg class="chev"') + '</button></div>' +
     '<div class="sec"><h2>About</h2></div><div class="list">' +
     '<a class="li" href="/about.html"><span class="ic" style="background:#c4a265">' + ic("sparkle") + '</span><span class="t"><b>About The Bible Companion</b><span>What it is and who makes it</span></span>' + ic("chev").replace("<svg", '<svg class="chev"') + '</a>' +
     '<a class="li" href="privacy.html"><span class="ic" style="background:#34c759">' + ic("shield") + '</span><span class="t"><b>Privacy &amp; terms</b><span>No account, no ads, no tracking</span></span>' + ic("chev").replace("<svg", '<svg class="chev"') + '</a>' +
@@ -907,7 +1171,7 @@ function koRemove() {
 }
 
 /* ---------- Navigation bar: large title collapses into it on scroll ---------- */
-var NAMES = { home: "Home", sleep: "Sleep", pray: "Pray", bible: "Bible", more: "More" };
+var NAMES = { home: "Home", sleep: "Sleep", pray: "Pray", bible: "Bible", study: "Study", more: "More" };
 function navSync() {
   var t = $(".nb-title"); if (!t) return;
   var sec = $("#" + curTab), h = sec && $("h1", sec);
@@ -953,7 +1217,7 @@ function welcome() {
 }
 
 /* ---------- ROUTER ---------- */
-var R = { home: rHome, sleep: rSleep, pray: function () { rPray(); }, bible: rBible, more: rMore }, curTab = null;
+var R = { home: rHome, sleep: rSleep, pray: function () { rPray(); }, bible: rBible, study: rStudy, more: rMore }, curTab = null;
 function show(t, focus) {
   if (TABS.indexOf(t) < 0) t = "home";
   if (t !== curTab) stopSpeech(true);
@@ -970,6 +1234,8 @@ function show(t, focus) {
 
 document.addEventListener("click", function (e) {
   var b = e.target.closest("button"); if (!b) return; var D = b.dataset;
+  if (D.sv) { studyNav(D); return; }
+  if (studyClick(e)) return;
   if (D.t && !b.closest(".li")) { show(D.t, D.focus); return; }
   if (D.j) { rJ(D.j); return; }
   if (D.d) { var a = D.d.split(","); rJ(a[0], +a[1]); return; }
@@ -1031,7 +1297,7 @@ document.addEventListener("click", function (e) {
 /* ---------- START ---------- */
 (function init() {
   var nav = $("#tabs");
-  nav.innerHTML = [["home", "Home"], ["sleep", "Sleep"], ["pray", "Pray"], ["bible", "Bible"], ["more", "More"]].map(function (t) {
+  nav.innerHTML = [["home", "Home"], ["sleep", "Sleep"], ["pray", "Pray"], ["bible", "Bible"], ["study", "Study"], ["more", "More"]].map(function (t) {
     return '<li><button data-t="' + t[0] + '">' + tic(t[0]) + '<span>' + t[1] + '</span></button></li>';
   }).join("");
   if ("speechSynthesis" in window) { try { speechSynthesis.getVoices(); } catch (e) {} }
@@ -1042,6 +1308,9 @@ document.addEventListener("click", function (e) {
   var q0 = new URLSearchParams(location.search).get("tab") || location.hash.replace("#", "");
   /* ?journey=<key> opens that journey (linked from about.html); ?tab=peace is the older Peace in Chaos link. */
   var jq = new URLSearchParams(location.search).get("journey");
+  /* ?tab=study&s=<compare|people|places|timeline|maps|topics> opens that Study section (linked from about.html). */
+  var s0 = new URLSearchParams(location.search).get("s");
+  if (q0 === "study" && s0) ST.v = SVIEWS.some(function (x) { return x[0] === s0; }) ? s0 : "home";
   if (q0 === "peace") { show("home"); rJ("pic"); } else if (jq && Object.prototype.hasOwnProperty.call(J, jq)) { show("home"); rJ(jq); } else show(TABS.indexOf(q0) > -1 ? q0 : "home");
   if ("serviceWorker" in navigator && location.protocol === "https:" || location.hostname === "localhost") {
     if ("serviceWorker" in navigator) addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });

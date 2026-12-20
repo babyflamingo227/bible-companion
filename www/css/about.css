@@ -343,3 +343,7 @@ section{position:relative}
 @media (prefers-reduced-transparency:reduce){
   .glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--glass-strong)}
 }
+/* v10: Study feature card spans the grid on wide screens */
+@media (min-width:700px){.grid .card.wide{grid-column:1/-1}}
+.card .more-link{margin-top:12px}
+.card .more-link a{font:500 13px/1.4 "Jost","Avenir Next","Segoe UI",system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-text);text-decoration:none;border-bottom:1px solid currentColor;padding:12px 0 3px;display:inline-block}
