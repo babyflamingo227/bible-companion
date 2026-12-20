@@ -412,14 +412,15 @@ section.tab>.lead{margin:6px 4px 0}
 .cnav .mini{padding:0 12px}
 
 /* ---------- Static welcome (no JavaScript; also what crawlers read) ---------- */
-.js .static{display:none}
+/* v12: scoped to the no-JS section; the bare class also hid the settings rows (.li.static) in More since v7 */
+.js section.static{display:none}
 html:not(.js) .tabbar,html:not(.js) .nb-r,html:not(.js) .np{display:none}
-.static{padding-top:8px}
-.static>.eyebrow{margin:8px 4px 2px}
-.static>.lead{margin:6px 4px 0}
-.static figure{margin:18px 0 12px}
-.static blockquote{margin:6px 0 4px}
-.static .help a{font-weight:700}
+section.static{padding-top:8px}
+section.static>.eyebrow{margin:8px 4px 2px}
+section.static>.lead{margin:6px 4px 0}
+section.static figure{margin:18px 0 12px}
+section.static blockquote{margin:6px 0 4px}
+section.static .help a{font-weight:700}
 
 /* ---------- Verse highlights and notes (Bible reader) ---------- */
 /* Stored color keys stay "sage", "gold", "sky" so saved highlights keep working; they now show as Amber, Gold and Stone. */
@@ -603,3 +604,28 @@ svg.map{display:block;width:100%;height:auto}
 :root[data-theme="dark"] .shoot,body.night .shoot{display:block}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .shoot{display:block}}
 @media (prefers-reduced-motion:reduce){.shoot{display:none!important}}
+
+/* ---------- v12: languages. Globe pill in the top bar, language picker (as in Selah), English-for-now note ---------- */
+.nb-in{grid-template-columns:44px minmax(0,1fr) auto}
+.nb-r{align-items:center}
+.nbtn.lpill{width:auto;height:32px;margin:0 4px 0 2px;padding:0 10px 0 8px;display:inline-flex;align-items:center;gap:5px;border-radius:999px;background:var(--card);box-shadow:0 0 0 1px var(--sep) inset,0 4px 12px -6px rgba(107,85,53,.35);color:var(--accent-text);font:600 12px/1 var(--labelf);letter-spacing:.06em;text-transform:uppercase;position:relative}
+.nbtn.lpill::after{content:"";position:absolute;inset:-6px -2px}
+.nbtn.lpill svg{width:16px;height:16px;color:var(--accent-icon);flex:none}
+body.night .nbtn.lpill{background:rgba(26,22,16,.7);color:#ffe6ad;box-shadow:0 0 0 1px rgba(212,173,106,.35) inset}
+body.night .nbtn.lpill svg{color:#ffe6ad}
+.lmodal{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(10,8,5,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .2s ease}
+.lmodal.on{opacity:1}
+.lm{position:relative;width:100%;max-width:332px;background:var(--elev);border-radius:22px;padding:46px 20px 22px;text-align:center;box-shadow:0 0 0 1px var(--sep),0 26px 56px -14px rgba(0,0,0,.52);transform:scale(.95) translateY(8px);transition:transform .2s ease}
+.lmodal.on .lm{transform:none}
+.lglobe{position:absolute;top:-32px;left:50%;transform:translateX(-50%);width:64px;height:64px;border-radius:50%;background:linear-gradient(145deg,var(--accent) 0%,var(--gold) 100%);color:var(--accent-ink);border:4px solid var(--elev);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px -8px rgba(107,85,53,.55)}
+.lglobe svg{width:28px;height:28px}
+.lm h2{font:600 24px/1.2 var(--serif);color:var(--label);margin:0 0 18px}
+.lopts{display:flex;flex-direction:column;gap:10px}
+.lopt,.lcancel{width:100%;min-height:46px;border:0;border-radius:999px;font:600 15.5px/1 var(--labelf);cursor:pointer;transition:transform .2s var(--spring),background .2s}
+.lopt{background:var(--accent-tint);color:var(--accent-text);box-shadow:0 0 0 1px var(--sep) inset}
+.lopt[aria-pressed="true"]{background:linear-gradient(135deg,var(--accent) 0%,var(--gold) 100%);color:var(--accent-ink);box-shadow:0 8px 20px -10px rgba(154,122,69,.65)}
+.lopt:active,.lcancel:active{transform:scale(.97)}
+.lcancel{margin-top:12px;background:var(--fill);color:var(--label-2);font-size:15px}
+.i18n-note{display:inline-block;margin:12px 0 4px;padding:5px 12px;border-radius:999px;background:var(--fill);color:var(--label-2);font:500 13px/1.3 var(--labelf);letter-spacing:.01em}
+.jhero+.i18n-note{margin-top:14px}
+@media (prefers-reduced-motion:reduce){.lmodal,.lm{transition:none}}

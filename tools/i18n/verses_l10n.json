@@ -1,0 +1,994 @@
+{
+ "es": {
+  "books": [
+   "Génesis",
+   "Éxodo",
+   "Levítico",
+   "Números",
+   "Deuteronomio",
+   "Josué",
+   "Jueces",
+   "Rut",
+   "1 Samuel",
+   "2 Samuel",
+   "1 Reyes",
+   "2 Reyes",
+   "1 Crónicas",
+   "2 Crónicas",
+   "Esdras",
+   "Nehemías",
+   "Ester",
+   "Job",
+   "Salmos",
+   "Proverbios",
+   "Eclesiastés",
+   "Cantares",
+   "Isaías",
+   "Jeremías",
+   "Lamentaciones",
+   "Ezequiel",
+   "Daniel",
+   "Oseas",
+   "Joel",
+   "Amós",
+   "Abdías",
+   "Jonás",
+   "Miqueas",
+   "Nahúm",
+   "Habacuc",
+   "Sofonías",
+   "Hageo",
+   "Zacarías",
+   "Malaquías",
+   "Mateo",
+   "Marcos",
+   "Lucas",
+   "Juan",
+   "Hechos",
+   "Romanos",
+   "1 Corintios",
+   "2 Corintios",
+   "Gálatas",
+   "Efesios",
+   "Filipenses",
+   "Colosenses",
+   "1 Tesalonicenses",
+   "2 Tesalonicenses",
+   "1 Timoteo",
+   "2 Timoteo",
+   "Tito",
+   "Filemón",
+   "Hebreos",
+   "Santiago",
+   "1 Pedro",
+   "2 Pedro",
+   "1 Juan",
+   "2 Juan",
+   "3 Juan",
+   "Judas",
+   "Apocalipsis"
+  ],
+  "verses": {
+   "Philippians 4:6": [
+    "Filipenses 4:6",
+    "Por nada estéis afanosos; sino sean notorias vuestras peticiones delante de Dios en toda oración y ruego, con hacimiento de gracias."
+   ],
+   "1 Peter 5:7": [
+    "1 Pedro 5:7",
+    "Echando toda vuestra solicitud en él, porque él tiene cuidado de vosotros."
+   ],
+   "Matthew 6:34": [
+    "Mateo 6:34",
+    "Así que, no os congojéis por el día de mañana; que el día de mañana traerá su fatiga: basta al día su afán."
+   ],
+   "Psalms 94:19": [
+    "Salmos 94:19",
+    "En la multitud de mis pensamientos dentro de mí, tus consolaciones alegraban mi alma."
+   ],
+   "John 14:27": [
+    "Juan 14:27",
+    "La paz os dejo, mi paz os doy: no como el mundo la da, yo os la doy. No se turbe vuestro corazón, ni tenga miedo."
+   ],
+   "Isaiah 26:3": [
+    "Isaías 26:3",
+    "Tú le guardarás en completa paz, cuyo pensamiento en ti persevera; porque en ti se ha confiado."
+   ],
+   "Psalms 4:8": [
+    "Salmos 4:8",
+    "En paz me acostaré, y asimismo dormiré; porque solo tú, Jehová, me harás estar confiado."
+   ],
+   "Psalms 46:10": [
+    "Salmos 46:10",
+    "Estad quietos, y conoced que yo soy Dios: ensalzado he de ser entre las gentes, ensalzado seré en la tierra."
+   ],
+   "Matthew 11:28": [
+    "Mateo 11:28",
+    "Venid á mí todos los que estáis trabajados y cargados, que yo os haré descansar."
+   ],
+   "Psalms 55:22": [
+    "Salmos 55:22",
+    "Echa sobre Jehová tu carga, y él te sustentará; no dejará para siempre caído al justo."
+   ],
+   "Isaiah 40:31": [
+    "Isaías 40:31",
+    "Mas los que esperan á Jehová tendrán nuevas fuerzas; levantarán las alas como águilas; correrán, y no se cansarán; caminarán, y no se fatigarán."
+   ],
+   "Isaiah 41:10": [
+    "Isaías 41:10",
+    "No temas, que yo soy contigo; no desmayes, que yo soy tu Dios que te esfuerzo: siempre te ayudaré, siempre te sustentaré con la diestra de mi justicia."
+   ],
+   "Psalms 23:4": [
+    "Salmos 23:4",
+    "Aunque ande en valle de sombra de muerte, no temeré mal alguno; porque tú estarás conmigo: tu vara y tu cayado me infundirán aliento."
+   ],
+   "2 Timothy 1:7": [
+    "2 Timoteo 1:7",
+    "Porque no nos ha dado Dios el espíritu de temor, sino el de fortaleza, y de amor, y de templanza."
+   ],
+   "Psalms 56:3": [
+    "Salmos 56:3",
+    "En el día que temo, yo en ti confío."
+   ],
+   "Psalms 34:18": [
+    "Salmos 34:18",
+    "Cercano está Jehová á los quebrantados de corazón; y salvará á los contritos de espíritu."
+   ],
+   "Matthew 5:4": [
+    "Mateo 5:4",
+    "Bienaventurados los que lloran: porque ellos recibirán consolación."
+   ],
+   "Psalms 147:3": [
+    "Salmos 147:3",
+    "El sana á los quebrantados de corazón, y liga sus heridas."
+   ],
+   "Revelation 21:4": [
+    "Apocalipsis 21:4",
+    "Y limpiará Dios toda lágrima de los ojos de ellos; y la muerte no será más; y no habrá más llanto, ni clamor, ni dolor: porque las primeras cosas son pasadas."
+   ],
+   "James 1:19": [
+    "Santiago 1:19",
+    "Por esto, mis amados hermanos, todo hombre sea pronto para oir, tardío para hablar, tardío para airarse:"
+   ],
+   "Proverbs 15:1": [
+    "Proverbios 15:1",
+    "LA blanda respuesta quita la ira: mas la palabra áspera hace subir el furor."
+   ],
+   "Ephesians 4:26": [
+    "Efesios 4:26",
+    "Airaos, y no pequéis; no se ponga el sol sobre vuestro enojo;"
+   ],
+   "Psalms 37:8": [
+    "Salmos 37:8",
+    "Déjate de la ira, y depón el enojo: no te excites en manera alguna á hacer lo malo."
+   ],
+   "Jeremiah 29:11": [
+    "Jeremías 29:11",
+    "Porque yo sé los pensamientos que tengo acerca de vosotros, dice Jehová, pensamientos de paz, y no de mal, para daros el fin que esperáis."
+   ],
+   "Romans 15:13": [
+    "Romanos 15:13",
+    "Y el Dios de esperanza os llene de todo gozo y paz creyendo, para que abundéis en esperanza por la virtud del Espíritu Santo."
+   ],
+   "Lamentations 3:22-23": [
+    "Lamentaciones 3:22-23",
+    "Es por la misericordia de Jehová que no somos consumidos, porque nunca decayeron sus misericordias. Nuevas son cada mañana; grande es tu fidelidad."
+   ],
+   "Psalms 42:11": [
+    "Salmos 42:11",
+    "¿Por qué te abates, oh alma mía, y por qué te conturbas en mí? Espera á Dios; porque aun le tengo de alabar; es él salvamento delante de mí, y el Dios mío."
+   ],
+   "1 Thessalonians 5:18": [
+    "1 Tesalonicenses 5:18",
+    "Dad gracias en todo; porque esta es la voluntad de Dios para con vosotros en Cristo Jesús."
+   ],
+   "Psalms 107:1": [
+    "Salmos 107:1",
+    "ALABAD á Jehová, porque es bueno; porque para siempre es su misericordia."
+   ],
+   "Psalms 100:4": [
+    "Salmos 100:4",
+    "Entrad por sus puertas con reconocimiento, por sus atrios con alabanza: alabadle, bendecid su nombre."
+   ],
+   "Psalms 118:24": [
+    "Salmos 118:24",
+    "Este es el día que hizo Jehová: nos gozaremos y alegraremos en él."
+   ],
+   "Deuteronomy 31:6": [
+    "Deuteronomio 31:6",
+    "Esforzaos y cobrad ánimo; no temáis, ni tengáis miedo de ellos: que Jehová tu Dios es el que va contigo: no te dejará ni te desamparará."
+   ],
+   "Hebrews 13:5": [
+    "Hebreos 13:5",
+    "Sean las costumbres vuestras sin avaricia; contentos de lo presente; porque él dijo: No te desampararé, ni te dejaré."
+   ],
+   "Psalms 68:6": [
+    "Salmos 68:6",
+    "El Dios que hace habitar en familia los solos; que saca á los aprisionados con grillos: mas los rebeldes habitan en sequedad."
+   ],
+   "Matthew 28:20": [
+    "Mateo 28:20",
+    "Enseñándoles que guarden todas las cosas que os he mandado: y he aquí, yo estoy con vosotros todos los días, hasta el fin del mundo. Amén."
+   ],
+   "Psalm 4:8": [
+    "Salmos 4:8",
+    "En paz me acostaré, y asimismo dormiré; porque solo tú, Jehová, me harás estar confiado."
+   ],
+   "Psalm 3:5": [
+    "Salmos 3:5",
+    "Yo me acosté, y dormí, y desperté; porque Jehová me sostuvo."
+   ],
+   "Proverbs 3:24": [
+    "Proverbios 3:24",
+    "Cuando te acostares, no tendrás temor; antes te acostarás, y tu sueño será suave."
+   ],
+   "Psalm 121:3-4": [
+    "Salmos 121:3-4",
+    "No dará tu pie al resbaladero; ni se dormirá el que te guarda. He aquí, no se adormecerá ni dormirá el que guarda á Israel."
+   ],
+   "Psalm 63:6": [
+    "Salmos 63:6",
+    "Cuando me acordaré de ti en mi lecho, cuando meditaré de ti en las velas de la noche."
+   ],
+   "Psalm 127:2": [
+    "Salmos 127:2",
+    "Por demás os es el madrugar á levantaros, el veniros tarde á reposar, el comer pan de dolores: pues que á su amado dará Dios el sueño."
+   ],
+   "Psalm 91:1": [
+    "Salmos 91:1",
+    "EL que habita al abrigo del Altísimo, morará bajo la sombra del Omnipotente."
+   ],
+   "Psalm 34:18": [
+    "Salmos 34:18",
+    "Cercano está Jehová á los quebrantados de corazón; y salvará á los contritos de espíritu."
+   ],
+   "Psalm 107:1": [
+    "Salmos 107:1",
+    "ALABAD á Jehová, porque es bueno; porque para siempre es su misericordia."
+   ]
+  }
+ },
+ "pt": {
+  "books": [
+   "Gênesis",
+   "Êxodo",
+   "Levítico",
+   "Números",
+   "Deuteronômio",
+   "Josué",
+   "Juízes",
+   "Rute",
+   "1 Samuel",
+   "2 Samuel",
+   "1 Reis",
+   "2 Reis",
+   "1 Crônicas",
+   "2 Crônicas",
+   "Esdras",
+   "Neemias",
+   "Ester",
+   "Jó",
+   "Salmos",
+   "Provérbios",
+   "Eclesiastes",
+   "Cântico dos Cânticos",
+   "Isaías",
+   "Jeremias",
+   "Lamentações",
+   "Ezequiel",
+   "Daniel",
+   "Oseias",
+   "Joel",
+   "Amós",
+   "Obadias",
+   "Jonas",
+   "Miquéias",
+   "Naum",
+   "Habacuque",
+   "Sofonias",
+   "Ageu",
+   "Zacarias",
+   "Malaquias",
+   "Mateus",
+   "Marcos",
+   "Lucas",
+   "João",
+   "Atos",
+   "Romanos",
+   "1 Coríntios",
+   "2 Coríntios",
+   "Gálatas",
+   "Efésios",
+   "Filipenses",
+   "Colossenses",
+   "1 Tessalonicenses",
+   "2 Tessalonicenses",
+   "1 Timóteo",
+   "2 Timóteo",
+   "Tito",
+   "Filemom",
+   "Hebreus",
+   "Tiago",
+   "1 Pedro",
+   "2 Pedro",
+   "1 João",
+   "2 João",
+   "3 João",
+   "Judas",
+   "Apocalipse"
+  ],
+  "verses": {
+   "Philippians 4:6": [
+    "Filipenses 4:6",
+    "De nada estejaes solicitos: antes as vossas petições sejam em tudo conhecidas diante de Deus pela oração e supplicas com acção de graças."
+   ],
+   "1 Peter 5:7": [
+    "1 Pedro 5:7",
+    "Lançando sobre elle toda a vossa solicitude, porque elle tem cuidado de vós."
+   ],
+   "Matthew 6:34": [
+    "Mateus 6:34",
+    "Não vos inquieteis pois pelo dia d'ámanhã, porque o dia d'ámanhã cuidará de si mesmo. Basta a cada dia o seu mal."
+   ],
+   "Psalms 94:19": [
+    "Salmos 94:19",
+    "Na multidão dos meus pensamentos dentro de mim, as tuas consolações recrearam a minha alma."
+   ],
+   "John 14:27": [
+    "João 14:27",
+    "Deixo-vos a paz, a minha paz vos dou: não vol-a dou como o mundo a dá. Não se turbe o vosso coração, nem se atemorize."
+   ],
+   "Isaiah 26:3": [
+    "Isaías 26:3",
+    "Tu conservarás em paz aquelle cuja mente está firme em ti, porque confiará em ti"
+   ],
+   "Psalms 4:8": [
+    "Salmos 4:8",
+    "Em paz tambem me deitarei e dormirei, porque só tu, Senhor, me fazes habitar em segurança."
+   ],
+   "Psalms 46:10": [
+    "Salmos 46:10",
+    "Aquietae-vos, e sabei que eu sou Deus; serei exaltado entre as nações; serei exaltado sobre a terra."
+   ],
+   "Matthew 11:28": [
+    "Mateus 11:28",
+    "Vinde a mim, todos os que estaes cançados e opprimidos, e eu vos alliviarei."
+   ],
+   "Psalms 55:22": [
+    "Salmos 55:22",
+    "Lança a tua carga sobre o Senhor, e elle te susterá: não permittirá nunca que o justo seja abalado."
+   ],
+   "Isaiah 40:31": [
+    "Isaías 40:31",
+    "Mas os que esperam no Senhor renovarão as forças, subirão com azas como aguias: correrão, e não se cançarão; caminharão, e não se fatigarão."
+   ],
+   "Isaiah 41:10": [
+    "Isaías 41:10",
+    "Não temas, porque eu estou comtigo; não te assombres, porque eu sou teu Deus: eu te esforço, e te ajudo, e te sustento com a dextra da minha justiça."
+   ],
+   "Psalms 23:4": [
+    "Salmos 23:4",
+    "Ainda que eu andasse pelo valle da sombra da morte, não temeria mal algum, porque tu estás comigo; a tua vara e o teu cajado me consolam."
+   ],
+   "2 Timothy 1:7": [
+    "2 Timóteo 1:7",
+    "Porque Deus não nos deu o espirito de temor, mas de fortaleza, e de amor, e de moderação."
+   ],
+   "Psalms 56:3": [
+    "Salmos 56:3",
+    "Em qualquer tempo que eu temer, me confiarei de ti."
+   ],
+   "Psalms 34:18": [
+    "Salmos 34:18",
+    "Perto está o Senhor dos que teem o coração quebrantado, e salva os contritos de espirito."
+   ],
+   "Matthew 5:4": [
+    "Mateus 5:4",
+    "Bemaventurados os que choram, porque elles serão consolados;"
+   ],
+   "Psalms 147:3": [
+    "Salmos 147:3",
+    "Sara os quebrantados de coração, e lhes ata as suas feridas."
+   ],
+   "Revelation 21:4": [
+    "Apocalipse 21:4",
+    "E Deus alimpará de seus olhos toda a lagrima; e não haverá mais morte, nem pranto, nem clamor, nem dôr; porque já as primeiras coisas são passadas."
+   ],
+   "James 1:19": [
+    "Tiago 1:19",
+    "Assim que, meus amados irmãos, todo o homem seja prompto para ouvir, tardio para fallar, tardio para se irar."
+   ],
+   "Proverbs 15:1": [
+    "Provérbios 15:1",
+    "A resposta branda desvia o furor, mas a palavra de dôr suscita a ira."
+   ],
+   "Ephesians 4:26": [
+    "Efésios 4:26",
+    "Irae-vos, e não pequeis; não se ponha o sol sobre a vossa ira."
+   ],
+   "Psalms 37:8": [
+    "Salmos 37:8",
+    "Deixa a ira, e abandona o furor: não te indignes para fazer sómente o mal."
+   ],
+   "Jeremiah 29:11": [
+    "Jeremias 29:11",
+    "Porque eu bem sei os pensamentos que eu penso de vós, diz o Senhor; pensamentos de paz, e não de mal, para vos dar o fim que esperaes."
+   ],
+   "Romans 15:13": [
+    "Romanos 15:13",
+    "Ora o Deus de esperança vos encha de todo o gozo e paz na fé, para que abundeis em esperança pela virtude do Espirito Sancto."
+   ],
+   "Lamentations 3:22-23": [
+    "Lamentações 3:22-23",
+    "As misericordias do Senhor são a causa de não sermos consumidos; porque as suas misericordias não teem fim. Novas são cada manhã; grande é a tua fidelidade."
+   ],
+   "Psalms 42:11": [
+    "Salmos 42:11",
+    "Porque estás abatida, ó alma minha, e porque te perturbas dentro de mim? espera em Deus, pois ainda o louvarei, o qual é a salvação da minha face, e o meu Deus"
+   ],
+   "1 Thessalonians 5:18": [
+    "1 Tessalonicenses 5:18",
+    "Em tudo dae graças; porque esta é a vontade de Deus em Christo Jesus para comvosco."
+   ],
+   "Psalms 107:1": [
+    "Salmos 107:1",
+    "Louvae ao Senhor, porque elle é bom, porque a sua benignidade dura para sempre."
+   ],
+   "Psalms 100:4": [
+    "Salmos 100:4",
+    "Entrae pelas portas d'elle com louvor, e em seus atrios com hymno: louvae-o, e bemdizei o seu nome."
+   ],
+   "Psalms 118:24": [
+    "Salmos 118:24",
+    "Este é o dia que fez o Senhor: regozijemo-nos, e alegremo-nos n'elle."
+   ],
+   "Deuteronomy 31:6": [
+    "Deuteronômio 31:6",
+    "Esforçae-vos, e animae-vos; não temaes, nem vos espanteis diante d'elles: porque o Senhor teu Deus é o que vae comtigo: não te deixará nem te desamparará."
+   ],
+   "Hebrews 13:5": [
+    "Hebreus 13:5",
+    "Sejam os vossos costumes sem avareza, contentando-vos com o presente; porque elle disse: Não te deixarei, nem te desampararei."
+   ],
+   "Psalms 68:6": [
+    "Salmos 68:6",
+    "Deus faz que o solitario viva em familia: liberta aquelles que estão presos em grilhões; mas os rebeldes habitam em terra secca."
+   ],
+   "Matthew 28:20": [
+    "Mateus 28:20",
+    "Ensinando-as a guardar todas as coisas que eu vos tenho mandado; e eis que eu estou comvosco todos os dias, até á consummação do mundo. Amen."
+   ],
+   "Psalm 4:8": [
+    "Salmos 4:8",
+    "Em paz tambem me deitarei e dormirei, porque só tu, Senhor, me fazes habitar em segurança."
+   ],
+   "Psalm 3:5": [
+    "Salmos 3:5",
+    "Eu me deitei e dormi: acordei; porque o Senhor me sustentou."
+   ],
+   "Proverbs 3:24": [
+    "Provérbios 3:24",
+    "Quando te deitares, não temerás: mas te deitarás e o teu somno será suave."
+   ],
+   "Psalm 121:3-4": [
+    "Salmos 121:3-4",
+    "Não deixará vacillar o teu pé: aquelle que te guarda não tosquenejará. Eis-que não tosquenejará nem dormirá o guarda d'Israel."
+   ],
+   "Psalm 63:6": [
+    "Salmos 63:6",
+    "Quando me lembrar de ti na minha cama, e meditar em ti nas vigilias da noite."
+   ],
+   "Psalm 127:2": [
+    "Salmos 127:2",
+    "Inutil vos será levantar de madrugada, repousar tarde, comer o pão de dôres, pois assim dá elle aos seus amados o somno."
+   ],
+   "Psalm 91:1": [
+    "Salmos 91:1",
+    "Aquelle que habita no esconderijo do Altissimo, á sombra do Omnipotente descançará."
+   ],
+   "Psalm 34:18": [
+    "Salmos 34:18",
+    "Perto está o Senhor dos que teem o coração quebrantado, e salva os contritos de espirito."
+   ],
+   "Psalm 107:1": [
+    "Salmos 107:1",
+    "Louvae ao Senhor, porque elle é bom, porque a sua benignidade dura para sempre."
+   ]
+  }
+ },
+ "ru": {
+  "books": [
+   "Бытие",
+   "Исход",
+   "Левит",
+   "Числа",
+   "Второзаконие",
+   "Иисуса Навина",
+   "Судей",
+   "Руфь",
+   "1-я Царств",
+   "2-я Царств",
+   "3-я Царств",
+   "4-я Царств",
+   "1-я Паралипоменон",
+   "2-я Паралипоменон",
+   "Ездры",
+   "Неемии",
+   "Есфирь",
+   "Иов",
+   "Псалтирь",
+   "Притчи",
+   "Екклесиаст",
+   "Песнь Песней",
+   "Исаия",
+   "Иеремия",
+   "Плач Иеремии",
+   "Иезекииль",
+   "Даниил",
+   "Осия",
+   "Иоиль",
+   "Амос",
+   "Авдий",
+   "Иона",
+   "Михей",
+   "Наум",
+   "Аввакум",
+   "Софония",
+   "Аггей",
+   "Захария",
+   "Малахия",
+   "Матфей",
+   "Марк",
+   "Лука",
+   "Иоанн",
+   "Деяния",
+   "Римлянам",
+   "1-е Коринфянам",
+   "2-е Коринфянам",
+   "Галатам",
+   "Ефесянам",
+   "Филиппийцам",
+   "Колоссянам",
+   "1-е Фессалоникийцам",
+   "2-е Фессалоникийцам",
+   "1-е Тимофею",
+   "2-е Тимофею",
+   "Титу",
+   "Филимону",
+   "Евреям",
+   "Иакову",
+   "1-е Петру",
+   "2-е Петру",
+   "1-е Иоанну",
+   "2-е Иоанну",
+   "3-е Иоанну",
+   "Иуде",
+   "Откровение"
+  ],
+  "verses": {
+   "Philippians 4:6": [
+    "Филиппийцам 4:6",
+    "Не заботьтесь ни о чем, но всегда в молитве и прошении с благодарением открывайте свои желания пред Богом,"
+   ],
+   "1 Peter 5:7": [
+    "1-е Петру 5:7",
+    "Все заботы ваши возложите на Него, ибо Он печется о вас."
+   ],
+   "Matthew 6:34": [
+    "Матфей 6:34",
+    "Итак не заботьтесь о завтрашнем дне, ибо завтрашний сам будет заботиться о своем: довольно для каждого дня своей заботы."
+   ],
+   "Psalms 94:19": [
+    "Псалтирь 93:19",
+    "При умножении скорбей моих в сердце моем, утешения Твои услаждают душу мою."
+   ],
+   "John 14:27": [
+    "Иоанн 14:27",
+    "Мир оставляю вам, мир Мой даю вам; не так, как мир дает, Я даю вам. Да не смущается сердце ваше и да не устрашается."
+   ],
+   "Isaiah 26:3": [
+    "Исаия 26:3",
+    "Твердого духом Ты хранишь в совершенном мире, ибо на Тебя уповает он."
+   ],
+   "Psalms 4:8": [
+    "Псалтирь 4:9",
+    "Спокойно ложусь я и сплю, ибо Ты, Господи, един даешь мне жить в безопасности."
+   ],
+   "Psalms 46:10": [
+    "Псалтирь 45:11",
+    "Остановитесь и познайте, что Я - Бог: буду превознесен в народах, превознесен на земле."
+   ],
+   "Matthew 11:28": [
+    "Матфей 11:28",
+    "Придите ко Мне все труждающиеся и обремененные, и Я успокою вас;"
+   ],
+   "Psalms 55:22": [
+    "Псалтирь 54:23",
+    "Возложи на Господа заботы твои, и Он поддержит тебя. Никогда не даст Он поколебаться праведнику."
+   ],
+   "Isaiah 40:31": [
+    "Исаия 40:31",
+    "а надеющиеся на Господа обновятся в силе: поднимут крылья, как орлы, потекут - и не устанут, пойдут - и не утомятся."
+   ],
+   "Isaiah 41:10": [
+    "Исаия 41:10",
+    "не бойся, ибо Я с тобою; не смущайся, ибо Я Бог твой; Я укреплю тебя, и помогу тебе, и поддержу тебя десницею правды Моей."
+   ],
+   "Psalms 23:4": [
+    "Псалтирь 22:4",
+    "Если я пойду и долиною смертной тени, не убоюсь зла, потому что Ты со мной; Твой жезл и Твой посох - они успокаивают меня."
+   ],
+   "2 Timothy 1:7": [
+    "2-е Тимофею 1:7",
+    "ибо дал нам Бог духа не боязни, но силы и любви и целомудрия."
+   ],
+   "Psalms 56:3": [
+    "Псалтирь 55:4",
+    "Когда я в страхе, на Тебя я уповаю."
+   ],
+   "Psalms 34:18": [
+    "Псалтирь 33:19",
+    "Близок Господь к сокрушенным сердцем и смиренных духом спасет."
+   ],
+   "Matthew 5:4": [
+    "Матфей 5:4",
+    "Блаженны плачущие, ибо они утешатся."
+   ],
+   "Psalms 147:3": [
+    "Псалтирь 146:3",
+    "Он исцеляет сокрушенных сердцем и врачует скорби их;"
+   ],
+   "Revelation 21:4": [
+    "Откровение 21:4",
+    "И отрет Бог всякую слезу с очей их, и смерти не будет уже; ни плача, ни вопля, ни болезни уже не будет, ибо прежнее прошло."
+   ],
+   "James 1:19": [
+    "Иакову 1:19",
+    "Итак, братия мои возлюбленные, всякий человек да будет скор на слышание, медлен на слова, медлен на гнев,"
+   ],
+   "Proverbs 15:1": [
+    "Притчи 15:1",
+    "[Гнев губит и разумных.] Кроткий ответ отвращает гнев, а оскорбительное слово возбуждает ярость."
+   ],
+   "Ephesians 4:26": [
+    "Ефесянам 4:26",
+    "Гневаясь, не согрешайте: солнце да не зайдет во гневе вашем;"
+   ],
+   "Psalms 37:8": [
+    "Псалтирь 36:8",
+    "Перестань гневаться и оставь ярость; не ревнуй до того, чтобы делать зло,"
+   ],
+   "Jeremiah 29:11": [
+    "Иеремия 29:11",
+    "Ибо только Я знаю намерения, какие имею о вас, говорит Господь, намерения во благо, а не на зло, чтобы дать вам будущность и надежду."
+   ],
+   "Romans 15:13": [
+    "Римлянам 15:13",
+    "Бог же надежды да исполнит вас всякой радости и мира в вере, дабы вы, силою Духа Святаго, обогатились надеждою."
+   ],
+   "Lamentations 3:22-23": [
+    "Плач Иеремии 3:22-23",
+    "по милости Господа мы не исчезли, ибо милосердие Его не истощилось. Оно обновляется каждое утро; велика верность Твоя!"
+   ],
+   "Psalms 42:11": [
+    "Псалтирь 41:12",
+    "Что унываешь ты, душа моя, и что смущаешься? Уповай на Бога, ибо я буду еще славить Его, Спасителя моего и Бога моего."
+   ],
+   "1 Thessalonians 5:18": [
+    "1-е Фессалоникийцам 5:18",
+    "За все благодарите: ибо такова о вас воля Божия во Христе Иисусе."
+   ],
+   "Psalms 107:1": [
+    "Псалтирь 106:1",
+    "Славьте Господа, ибо Он благ, ибо вовек милость Его!"
+   ],
+   "Psalms 100:4": [
+    "Псалтирь 99:4",
+    "Входите во врата Его со славословием, во дворы Его - с хвалою. Славьте Его, благословляйте имя Его,"
+   ],
+   "Psalms 118:24": [
+    "Псалтирь 117:24",
+    "Сей день сотворил Господь: возрадуемся и возвеселимся в оный!"
+   ],
+   "Deuteronomy 31:6": [
+    "Второзаконие 31:6",
+    "будьте тверды и мужественны, не бойтесь, [не ужасайтесь] и не страшитесь их, ибо Господь Бог твой Сам пойдет с тобою [и] не отступит от тебя и не оставит тебя."
+   ],
+   "Hebrews 13:5": [
+    "Евреям 13:5",
+    "Имейте нрав несребролюбивый, довольствуясь тем, что есть. Ибо Сам сказал: не оставлю тебя и не покину тебя,"
+   ],
+   "Psalms 68:6": [
+    "Псалтирь 67:7",
+    "Бог одиноких вводит в дом, освобождает узников от оков, а непокорные остаются в знойной пустыне."
+   ],
+   "Matthew 28:20": [
+    "Матфей 28:20",
+    "уча их соблюдать все, что Я повелел вам; и се, Я с вами во все дни до скончания века. Аминь."
+   ],
+   "Psalm 4:8": [
+    "Псалтирь 4:9",
+    "Спокойно ложусь я и сплю, ибо Ты, Господи, един даешь мне жить в безопасности."
+   ],
+   "Psalm 3:5": [
+    "Псалтирь 3:6",
+    "Ложусь я, сплю и встаю, ибо Господь защищает меня."
+   ],
+   "Proverbs 3:24": [
+    "Притчи 3:24",
+    "Когда ляжешь спать, - не будешь бояться; и когда уснешь, - сон твой приятен будет."
+   ],
+   "Psalm 121:3-4": [
+    "Псалтирь 120:3-4",
+    "Не даст Он поколебаться ноге твоей, не воздремлет хранящий тебя; не дремлет и не спит хранящий Израиля."
+   ],
+   "Psalm 63:6": [
+    "Псалтирь 62:7",
+    "когда я вспоминаю о Тебе на постели моей, размышляю о Тебе в ночные стражи,"
+   ],
+   "Psalm 127:2": [
+    "Псалтирь 126:2",
+    "Напрасно вы рано встаете, поздно просиживаете, едите хлеб печали, тогда как возлюбленному Своему Он дает сон."
+   ],
+   "Psalm 91:1": [
+    "Псалтирь 90:1",
+    "Живущий под кровом Всевышнего под сенью Всемогущего покоится,"
+   ],
+   "Psalm 34:18": [
+    "Псалтирь 33:19",
+    "Близок Господь к сокрушенным сердцем и смиренных духом спасет."
+   ],
+   "Psalm 107:1": [
+    "Псалтирь 106:1",
+    "Славьте Господа, ибо Он благ, ибо вовек милость Его!"
+   ]
+  }
+ },
+ "fr": {
+  "books": [
+   "Genèse",
+   "Exode",
+   "Lévitique",
+   "Nombres",
+   "Deutéronome",
+   "Josué",
+   "Juges",
+   "Ruth",
+   "1 Samuel",
+   "2 Samuel",
+   "1 Rois",
+   "2 Rois",
+   "1 Chroniques",
+   "2 Chroniques",
+   "Esdras",
+   "Néhémie",
+   "Esther",
+   "Job",
+   "Psaumes",
+   "Proverbes",
+   "Ecclésiaste",
+   "Cantique des Cantiques",
+   "Ésaïe",
+   "Jérémie",
+   "Lamentations",
+   "Ézéchiel",
+   "Daniel",
+   "Osée",
+   "Joël",
+   "Amos",
+   "Abdias",
+   "Jonas",
+   "Michée",
+   "Nahum",
+   "Habacuc",
+   "Sophonie",
+   "Aggée",
+   "Zacharie",
+   "Malachie",
+   "Matthieu",
+   "Marc",
+   "Luc",
+   "Jean",
+   "Actes des Apôtres",
+   "Romains",
+   "1 Corinthiens",
+   "2 Corinthiens",
+   "Galates",
+   "Éphésiens",
+   "Philippiens",
+   "Colossiens",
+   "1 Thessaloniciens",
+   "2 Thessaloniciens",
+   "1 Timothée",
+   "2 Timothée",
+   "Tite",
+   "Philémon",
+   "Hébreux",
+   "Jacques",
+   "1 Pierre",
+   "2 Pierre",
+   "1 Jean",
+   "2 Jean",
+   "3 Jean",
+   "Jude",
+   "Apocalypse"
+  ],
+  "verses": {
+   "Philippians 4:6": [
+    "Philippiens 4:6",
+    "Ne vous inquiétez de rien ; mais en toute chose faites connaître vos besoins à Dieu par des prières et des supplications, avec des actions de grâces."
+   ],
+   "1 Peter 5:7": [
+    "1 Pierre 5:7",
+    "et déchargez-vous sur lui de tous vos soucis, car lui-même prend soin de vous."
+   ],
+   "Matthew 6:34": [
+    "Matthieu 6:34",
+    "Ne vous inquiétez donc pas du lendemain ; car le lendemain aura soin de lui-même. À chaque jour suffit sa peine."
+   ],
+   "Psalms 94:19": [
+    "Psaumes 94:19",
+    "Quand les pensées s’agitent en foule au dedans de moi, Tes consolations réjouissent mon âme."
+   ],
+   "John 14:27": [
+    "Jean 14:27",
+    "Je vous laisse la paix, je vous donne ma paix. Je ne vous donne pas comme le monde donne. Que votre cœur ne se trouble point, et ne s’alarme point."
+   ],
+   "Isaiah 26:3": [
+    "Ésaïe 26:3",
+    "À celui qui est ferme dans ses sentiments Tu assures la paix, la paix, Parce qu’il se confie en toi."
+   ],
+   "Psalms 4:8": [
+    "Psaumes 4:9",
+    "Je me couche et je m’endors en paix, Car toi seul, ô Éternel ! tu me donnes la sécurité dans ma demeure."
+   ],
+   "Psalms 46:10": [
+    "Psaumes 46:11",
+    "Arrêtez, et sachez que je suis Dieu : Je domine sur les nations, je domine sur la terre. -"
+   ],
+   "Matthew 11:28": [
+    "Matthieu 11:28",
+    "Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos."
+   ],
+   "Psalms 55:22": [
+    "Psaumes 55:23",
+    "Remets ton sort à l’Éternel, et il te soutiendra, Il ne laissera jamais chanceler le juste."
+   ],
+   "Isaiah 40:31": [
+    "Ésaïe 40:31",
+    "Mais ceux qui se confient en l’Éternel renouvellent leur force. Ils prennent le vol comme les aigles ; Ils courent, et ne se lassent point, Ils marchent, et ne se fatiguent point."
+   ],
+   "Isaiah 41:10": [
+    "Ésaïe 41:10",
+    "Ne crains rien, car je suis avec toi ; Ne promène pas des regards inquiets, car je suis ton Dieu ; Je te fortifie, je viens à ton secours, Je te soutiens de ma droite triomphante."
+   ],
+   "Psalms 23:4": [
+    "Psaumes 23:4",
+    "Quand je marche dans la vallée de l’ombre de la mort, Je ne crains aucun mal, car tu es avec moi : Ta houlette et ton bâton me rassurent."
+   ],
+   "2 Timothy 1:7": [
+    "2 Timothée 1:7",
+    "Car ce n’est pas un esprit de timidité que Dieu nous a donné, mais un esprit de force, d’amour et de sagesse."
+   ],
+   "Psalms 56:3": [
+    "Psaumes 56:4",
+    "Quand je suis dans la crainte, En toi je me confie."
+   ],
+   "Psalms 34:18": [
+    "Psaumes 34:19",
+    "L’Éternel est près de ceux qui ont le cœur brisé, Et il sauve ceux qui ont l’esprit dans l’abattement."
+   ],
+   "Matthew 5:4": [
+    "Matthieu 5:4",
+    "Heureux les affligés, car ils seront consolés !"
+   ],
+   "Psalms 147:3": [
+    "Psaumes 147:3",
+    "Il guérit ceux qui ont le cœur brisé, Et il panse leurs blessures."
+   ],
+   "Revelation 21:4": [
+    "Apocalypse 21:4",
+    "Il essuiera toute larme de leurs yeux, et la mort ne sera plus, et il n’y aura plus ni deuil, ni cri, ni douleur, car les premières choses ont disparu."
+   ],
+   "James 1:19": [
+    "Jacques 1:19",
+    "Sachez-le, mes frères bien-aimés. Ainsi, que tout homme soit prompt à écouter, lent à parler, lent à se mettre en colère ;"
+   ],
+   "Proverbs 15:1": [
+    "Proverbes 15:1",
+    "Une réponse douce calme la fureur, Mais une parole dure excite la colère."
+   ],
+   "Ephesians 4:26": [
+    "Éphésiens 4:26",
+    "Si vous vous mettez en colère, ne péchez point ; que le soleil ne se couche pas sur votre colère,"
+   ],
+   "Psalms 37:8": [
+    "Psaumes 37:8",
+    "Laisse la colère, abandonne la fureur ; Ne t’irrite pas, ce serait mal faire."
+   ],
+   "Jeremiah 29:11": [
+    "Jérémie 29:11",
+    "Car je connais les projets que j’ai formés sur vous, dit l’Éternel, projets de paix et non de malheur, afin de vous donner un avenir et de l’espérance."
+   ],
+   "Romans 15:13": [
+    "Romains 15:13",
+    "Que le Dieu de l’espérance vous remplisse de toute joie et de toute paix dans la foi, pour que vous abondiez en espérance, par la puissance du Saint-Esprit !"
+   ],
+   "Lamentations 3:22-23": [
+    "Lamentations 3:22-23",
+    "Les bontés de l’Éternel ne sont pas épuisées, Ses compassions ne sont pas à leur terme ; Elles se renouvellent chaque matin. Oh ! que ta fidélité est grande !"
+   ],
+   "Psalms 42:11": [
+    "Psaumes 42:12",
+    "Pourquoi t’abats-tu, mon âme, et gémis-tu au dedans de moi ? Espère en Dieu, car je le louerai encore ; Il est mon salut et mon Dieu."
+   ],
+   "1 Thessalonians 5:18": [
+    "1 Thessaloniciens 5:18",
+    "Rendez grâces en toutes choses, car c’est à votre égard la volonté de Dieu en Jésus-Christ."
+   ],
+   "Psalms 107:1": [
+    "Psaumes 107:1",
+    "Louez l’Éternel, car il est bon, Car sa miséricorde dure à toujours !"
+   ],
+   "Psalms 100:4": [
+    "Psaumes 100:4",
+    "Entrez dans ses portes avec des louanges, Dans ses parvis avec des cantiques ! Célébrez-le, bénissez son nom !"
+   ],
+   "Psalms 118:24": [
+    "Psaumes 118:24",
+    "C’est ici la journée que l’Éternel a faite : Qu’elle soit pour nous un sujet d’allégresse et de joie !"
+   ],
+   "Deuteronomy 31:6": [
+    "Deutéronome 31:6",
+    "Fortifiez-vous et ayez du courage ! Ne craignez point et ne soyez point effrayés devant eux ; car l’Éternel, ton Dieu, marchera lui-même avec toi, il ne te délaissera point, il ne t’abandonnera point."
+   ],
+   "Hebrews 13:5": [
+    "Hébreux 13:5",
+    "Ne vous livrez pas à l’amour de l’argent ; contentez-vous de ce que vous avez ; car Dieu lui-même a dit : Je ne te délaisserai point, et je ne t’abandonnerai point."
+   ],
+   "Psalms 68:6": [
+    "Psaumes 68:7",
+    "Dieu donne une famille à ceux qui étaient abandonnés, Il délivre les captifs et les rend heureux ; Les rebelles seuls habitent des lieux arides."
+   ],
+   "Matthew 28:20": [
+    "Matthieu 28:20",
+    "et enseignez-leur à observer tout ce que je vous ai prescrit. Et voici, je suis avec vous tous les jours, jusqu’à la fin du monde."
+   ],
+   "Psalm 4:8": [
+    "Psaumes 4:9",
+    "Je me couche et je m’endors en paix, Car toi seul, ô Éternel ! tu me donnes la sécurité dans ma demeure."
+   ],
+   "Psalm 3:5": [
+    "Psaumes 3:6",
+    "Je me couche, et je m’endors ; Je me réveille, car l’Éternel est mon soutien."
+   ],
+   "Proverbs 3:24": [
+    "Proverbes 3:24",
+    "Si tu te couches, tu seras sans crainte ; Et quand tu seras couché, ton sommeil sera doux."
+   ],
+   "Psalm 121:3-4": [
+    "Psaumes 121:3-4",
+    "Il ne permettra point que ton pied chancelle ; Celui qui te garde ne sommeillera point. Voici, il ne sommeille ni ne dort, Celui qui garde Israël."
+   ],
+   "Psalm 63:6": [
+    "Psaumes 63:7",
+    "Lorsque je pense à toi sur ma couche, Je médite sur toi pendant les veilles de la nuit."
+   ],
+   "Psalm 127:2": [
+    "Psaumes 127:2",
+    "En vain vous levez-vous matin, vous couchez-vous tard, Et mangez-vous le pain de douleur ; Il en donne autant à ses bien-aimés pendant leur sommeil."
+   ],
+   "Psalm 91:1": [
+    "Psaumes 91:1",
+    "Celui qui demeure sous l’abri du Très-Haut Repose à l’ombre du Tout Puissant."
+   ],
+   "Psalm 34:18": [
+    "Psaumes 34:19",
+    "L’Éternel est près de ceux qui ont le cœur brisé, Et il sauve ceux qui ont l’esprit dans l’abattement."
+   ],
+   "Psalm 107:1": [
+    "Psaumes 107:1",
+    "Louez l’Éternel, car il est bon, Car sa miséricorde dure à toujours !"
+   ]
+  }
+ }
+}

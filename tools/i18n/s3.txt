@@ -1,0 +1,545 @@
+en: Your space
+es: Tu espacio
+pt: Seu espaço
+ru: Ваше место
+fr: Votre espace
+
+en: Everything here stays on this device. No account needed.
+es: Todo lo de aquí se queda en este dispositivo. No necesitas cuenta.
+pt: Tudo aqui fica neste dispositivo. Não precisa de conta.
+ru: Всё здесь остаётся на этом устройстве. Учётная запись не нужна.
+fr: Tout ce qui est ici reste sur cet appareil. Aucun compte nécessaire.
+
+en: Today’s prompt
+es: La pregunta de hoy
+pt: A pergunta de hoje
+ru: Вопрос дня
+fr: La question du jour
+
+en: Journal entry
+es: Entrada del diario
+pt: Entrada do diário
+ru: Запись в дневнике
+fr: Entrée du journal
+
+en: Write freely. Only you can see this.
+es: Escribe con libertad. Solo tú puedes verlo.
+pt: Escreva à vontade. Só você pode ver isto.
+ru: Пишите свободно. Это видите только вы.
+fr: Écrivez librement. Vous seul pouvez le voir.
+
+en: Save entry
+es: Guardar entrada
+pt: Salvar entrada
+ru: Сохранить запись
+fr: Enregistrer
+
+en: Entry saved
+es: Entrada guardada
+pt: Entrada salva
+ru: Запись сохранена
+fr: Entrée enregistrée
+
+en: Appearance
+es: Apariencia
+pt: Aparência
+ru: Оформление
+fr: Apparence
+
+en: Light
+es: Claro
+pt: Claro
+ru: Светлое
+fr: Clair
+
+en: Dark
+es: Oscuro
+pt: Escuro
+ru: Тёмное
+fr: Sombre
+
+en: System
+es: Sistema
+pt: Sistema
+ru: Авто
+fr: Système
+
+en: System follows your phone’s Light or Dark setting.
+es: Sistema sigue el ajuste Claro u Oscuro de tu teléfono.
+pt: Sistema segue a configuração Claro ou Escuro do seu celular.
+ru: «Авто» следует светлой или тёмной теме телефона.
+fr: Système suit le réglage Clair ou Sombre de votre téléphone.
+
+en: Voice
+es: Voz
+pt: Voz
+ru: Голос
+fr: Voix
+
+en: Default
+es: Predeterminada
+pt: Padrão
+ru: По умолчанию
+fr: Par défaut
+
+en: · Default
+es: · Predeterminada
+pt: · Padrão
+ru: · По умолчанию
+fr: · Par défaut
+
+en: Preview
+es: Escuchar
+pt: Ouvir
+ru: Прослушать
+fr: Écouter
+
+en: Warm, female, calm. The gentlest bedtime reader.
+es: Cálida, femenina, serena. La lectora más suave para dormir. Lee en inglés.
+pt: Calorosa, feminina, serena. A leitora mais suave para dormir. Lê em inglês.
+ru: Тёплый, женский, спокойный. Самый мягкий голос перед сном. Читает по-английски.
+fr: Chaleureuse, féminine, calme. La lectrice la plus douce pour le coucher. Lit en anglais.
+
+en: Bright, female, expressive
+es: Luminosa, femenina, expresiva. En inglés
+pt: Luminosa, feminina, expressiva. Em inglês
+ru: Яркий, женский, выразительный. На английском
+fr: Lumineuse, féminine, expressive. En anglais
+
+en: Soft, female, hushed. Lovely with headphones
+es: Suave, femenina, susurrante. Ideal con auriculares. En inglés
+pt: Suave, feminina, sussurrada. Ótima com fones. Em inglês
+ru: Мягкий, женский, приглушённый. Хорош в наушниках. На английском
+fr: Douce, féminine, feutrée. Idéale au casque. En anglais
+
+en: Gentle, female, steady
+es: Dulce, femenina, constante. En inglés
+pt: Gentil, feminina, constante. Em inglês
+ru: Нежный, женский, ровный. На английском
+fr: Douce, féminine, posée. En anglais
+
+en: Warm, male, reassuring
+es: Cálida, masculina, tranquilizadora. En inglés
+pt: Calorosa, masculina, tranquilizadora. Em inglês
+ru: Тёплый, мужской, ободряющий. На английском
+fr: Chaleureuse, masculine, rassurante. En anglais
+
+en: Friendly, male, conversational
+es: Amable, masculina, conversacional. En inglés
+pt: Amigável, masculina, de conversa. Em inglês
+ru: Дружелюбный, мужской, разговорный. На английском
+fr: Amicale, masculine, naturelle. En anglais
+
+en: Calm, female, British
+es: Serena, femenina, británica. En inglés
+pt: Serena, feminina, britânica. Em inglês
+ru: Спокойный, женский, британский. На английском
+fr: Calme, féminine, britannique. En anglais
+
+en: Deep, male, British storyteller
+es: Grave, masculina, narrador británico. En inglés
+pt: Grave, masculina, narrador britânico. Em inglês
+ru: Глубокий, мужской, британский рассказчик. На английском
+fr: Grave, masculine, conteur britannique. En anglais
+
+en: Your phone’s built-in voice. Works offline, no download
+es: La voz integrada de tu teléfono. Funciona sin conexión y sin descargas
+pt: A voz integrada do seu celular. Funciona offline, sem download
+ru: Встроенный голос телефона. Работает без интернета и загрузок
+fr: La voix intégrée de votre téléphone. Fonctionne hors ligne, sans téléchargement
+
+en: Natural voices are open-source Kokoro voices, recorded ahead of time and free to use. Heart reads everything. The other voices read Sleep and guided prayers, and use the on-device voice below for anything else, or Heart until it is downloaded. Voices are AI-generated.
+es: Las voces naturales son voces Kokoro de código abierto, grabadas con antelación y de uso gratuito. Leen en inglés. Heart lo lee todo. Las demás voces leen Dormir y las oraciones guiadas, y para lo demás usan la voz en el dispositivo de abajo, o Heart hasta que se descargue. Las voces están generadas por IA.
+pt: As vozes naturais são vozes Kokoro de código aberto, gravadas com antecedência e de uso gratuito. Elas leem em inglês. Heart lê tudo. As outras vozes leem Dormir e as orações guiadas, e usam a voz no dispositivo abaixo para o resto, ou Heart até ela ser baixada. As vozes são geradas por IA.
+ru: Естественные голоса — это открытые голоса Kokoro, записанные заранее и бесплатные. Они читают по-английски. Heart читает всё. Остальные голоса читают раздел «Сон» и молитвы, а для остального используют голос на устройстве ниже или Heart, пока он не скачан. Голоса созданы ИИ.
+fr: Les voix naturelles sont des voix Kokoro open source, enregistrées à l’avance et gratuites. Elles lisent en anglais. Heart lit tout. Les autres voix lisent Sommeil et les prières guidées, et utilisent la voix sur l’appareil ci-dessous pour le reste, ou Heart tant qu’elle n’est pas téléchargée. Les voix sont générées par IA.
+
+en: Natural voice for Bible chapters
+es: Voz natural para capítulos de la Biblia (inglés)
+pt: Voz natural para capítulos da Bíblia (inglês)
+ru: Естественный голос для глав Библии (английский)
+fr: Voix naturelle pour les chapitres (anglais)
+
+en: Runs on this device (no account, no cost). Downloaded once from Hugging Face and saved by your browser. Without it, chapters use your device voice.
+es: Funciona en este dispositivo (sin cuenta, sin costo). Se descarga una vez desde Hugging Face y tu navegador la guarda. Sin ella, los capítulos usan la voz de tu dispositivo.
+pt: Funciona neste dispositivo (sem conta, sem custo). É baixada uma vez do Hugging Face e salva pelo navegador. Sem ela, os capítulos usam a voz do seu dispositivo.
+ru: Работает на этом устройстве (без учётной записи и бесплатно). Скачивается один раз с Hugging Face и хранится в браузере. Без неё главы читает голос устройства.
+fr: Fonctionne sur cet appareil (sans compte, sans frais). Téléchargée une fois depuis Hugging Face et gardée par votre navigateur. Sans elle, les chapitres utilisent la voix de votre appareil.
+
+en: Not available here
+es: No disponible aquí
+pt: Indisponível aqui
+ru: Здесь недоступно
+fr: Indisponible ici
+
+en: This device can’t run the voice model. Chapters use the device voice.
+es: Este dispositivo no puede ejecutar el modelo de voz. Los capítulos usan la voz del dispositivo.
+pt: Este dispositivo não consegue rodar o modelo de voz. Os capítulos usam a voz do dispositivo.
+ru: Это устройство не может запустить голосовую модель. Главы читает голос устройства.
+fr: Cet appareil ne peut pas faire tourner le modèle de voix. Les chapitres utilisent la voix de l’appareil.
+
+en: Downloaded
+es: Descargada
+pt: Baixada
+ru: Скачано
+fr: Téléchargée
+
+en: Chapters read in your chosen voice.
+es: Los capítulos se leen con la voz que elegiste.
+pt: Os capítulos são lidos com a voz escolhida.
+ru: Главы читаются выбранным голосом.
+fr: Les chapitres sont lus avec la voix choisie.
+
+en: Remove
+es: Quitar
+pt: Remover
+ru: Удалить
+fr: Retirer
+
+en: Download natural voice
+es: Descargar voz natural
+pt: Baixar voz natural
+ru: Скачать естественный голос
+fr: Télécharger la voix naturelle
+
+en: Get
+es: Obtener
+pt: Baixar
+ru: Скачать
+fr: Obtenir
+
+en: Voice download
+es: Descarga de voz
+pt: Download da voz
+ru: Загрузка голоса
+fr: Téléchargement de la voix
+
+en: Natural voice ready
+es: Voz natural lista
+pt: Voz natural pronta
+ru: Естественный голос готов
+fr: Voix naturelle prête
+
+en: Download didn’t finish. Check your connection.
+es: La descarga no terminó. Revisa tu conexión.
+pt: O download não terminou. Verifique sua conexão.
+ru: Загрузка не завершилась. Проверьте подключение.
+fr: Le téléchargement n’a pas abouti. Vérifiez votre connexion.
+
+en: Voice removed from this device
+es: Voz quitada de este dispositivo
+pt: Voz removida deste dispositivo
+ru: Голос удалён с этого устройства
+fr: Voix retirée de cet appareil
+
+en: Music
+es: Música
+pt: Música
+ru: Музыка
+fr: Musique
+
+en: Volume
+es: Volumen
+pt: Volume
+ru: Громкость
+fr: Volume
+
+en: Soundscape
+es: Ambiente sonoro
+pt: Ambiente sonoro
+ru: Звуковой фон
+fr: Ambiance sonore
+
+en: Twilight
+es: Crepúsculo
+pt: Crepúsculo
+ru: Сумерки
+fr: Crépuscule
+
+en: Still Waters
+es: Aguas tranquilas
+pt: Águas tranquilas
+ru: Тихие воды
+fr: Eaux paisibles
+
+en: Gentle Rain
+es: Lluvia suave
+pt: Chuva suave
+ru: Тихий дождь
+fr: Pluie douce
+
+en: Morning Light
+es: Luz de la mañana
+pt: Luz da manhã
+ru: Утренний свет
+fr: Lumière du matin
+
+en: Original ambient music by Gwynn LLC. It plays softly under the voice and pauses when you leave the app.
+es: Música ambiental original de Gwynn LLC. Suena suave bajo la voz y se pausa cuando sales de la app.
+pt: Música ambiente original da Gwynn LLC. Toca baixinho sob a voz e pausa quando você sai do app.
+ru: Оригинальная фоновая музыка от Gwynn LLC. Тихо звучит под голосом и ставится на паузу, когда вы выходите из приложения.
+fr: Musique d’ambiance originale de Gwynn LLC. Elle joue doucement sous la voix et se met en pause quand vous quittez l’app.
+
+en: Reminders
+es: Recordatorios
+pt: Lembretes
+ru: Напоминания
+fr: Rappels
+
+en: Daily verse reminder
+es: Recordatorio diario del versículo
+pt: Lembrete diário do versículo
+ru: Ежедневное напоминание о стихе
+fr: Rappel quotidien du verset
+
+en: A gentle reminder each day.
+es: Un recordatorio suave cada día.
+pt: Um lembrete suave todo dia.
+ru: Мягкое напоминание каждый день.
+fr: Un doux rappel chaque jour.
+
+en: Available in the iPhone and Android app.
+es: Disponible en la app para iPhone y Android.
+pt: Disponível no app para iPhone e Android.
+ru: Доступно в приложении для iPhone и Android.
+fr: Disponible dans l’app iPhone et Android.
+
+en: Reminder time
+es: Hora del recordatorio
+pt: Horário do lembrete
+ru: Время напоминания
+fr: Heure du rappel
+
+en: If you are thinking about harming yourself, or you are in danger, please reach out right away. You deserve support.
+es: Si estás pensando en hacerte daño o estás en peligro, busca ayuda ahora mismo. Mereces apoyo.
+pt: Se você está pensando em se machucar ou está em perigo, procure ajuda agora mesmo. Você merece apoio.
+ru: Если вы думаете о том, чтобы причинить себе вред, или вам грозит опасность, пожалуйста, сразу обратитесь за помощью. Вы заслуживаете поддержки.
+fr: Si vous pensez à vous faire du mal, ou si vous êtes en danger, demandez de l’aide tout de suite. Vous méritez d’être soutenu.
+
+en: 988 is the Suicide & Crisis Lifeline in the US, free and open 24 hours a day. For an emergency, call 911. Outside the US, contact your local emergency number or crisis line.
+es: El 988 es la Línea de Prevención del Suicidio y Crisis de EE. UU., gratuita y disponible las 24 horas. Para una emergencia, llama al 911. Fuera de EE. UU., contacta con el número de emergencias o la línea de crisis de tu país.
+pt: O 988 é a Linha de Prevenção ao Suicídio e Crise dos EUA, gratuita e aberta 24 horas por dia. Em uma emergência, ligue 911. Fora dos EUA, procure o número de emergência ou a linha de apoio do seu país (no Brasil, CVV 188).
+ru: 988 — бесплатная круглосуточная линия помощи при суицидальных мыслях и кризисах в США. В экстренной ситуации звоните 911. За пределами США обратитесь в местную службу экстренной помощи или на линию психологической поддержки (в России — 112).
+fr: Le 988 est la ligne d’écoute Suicide & Crise des États-Unis, gratuite et ouverte 24 h/24. En cas d’urgence, appelez le 911. Hors des États-Unis, contactez le numéro d’urgence ou la ligne d’écoute de votre pays (en France, le 3114 ou le 112).
+
+en: Study the Bible
+es: Estudiar la Biblia
+pt: Estudar a Bíblia
+ru: Изучать Библию
+fr: Étudier la Bible
+
+en: Compare translations, people, places, timeline, maps and topics
+es: Comparar traducciones, personas, lugares, cronología, mapas y temas
+pt: Comparar traduções, pessoas, lugares, linha do tempo, mapas e temas
+ru: Сравнение переводов, люди, места, хронология, карты и темы
+fr: Comparer les traductions, personnages, lieux, chronologie, cartes et thèmes
+
+en: About
+es: Acerca de
+pt: Sobre
+ru: О приложении
+fr: À propos
+
+en: About The Bible Companion
+es: Acerca de The Bible Companion
+pt: Sobre o The Bible Companion
+ru: О The Bible Companion
+fr: À propos de The Bible Companion
+
+en: What it is and who makes it
+es: Qué es y quién la hace
+pt: O que é e quem faz
+ru: Что это и кто его делает
+fr: Ce que c’est et qui la fait
+
+en: Privacy & terms
+es: Privacidad y condiciones
+pt: Privacidade e termos
+ru: Конфиденциальность и условия
+fr: Confidentialité et conditions
+
+en: No account, no ads, no tracking
+es: Sin cuenta, sin anuncios, sin rastreo
+pt: Sem conta, sem anúncios, sem rastreamento
+ru: Без учётной записи, рекламы и слежки
+fr: Sans compte, sans pub, sans pistage
+
+en: Contact support
+es: Contactar con soporte
+pt: Falar com o suporte
+ru: Написать в поддержку
+fr: Contacter le support
+
+en: The Bible Companion is always free, with no ads and no account. It offers Scripture and encouragement, and is not medical, mental health, or professional counseling. Featured verses are King James Version (public domain).
+es: The Bible Companion es siempre gratis, sin anuncios y sin cuenta. Ofrece la Escritura y ánimo, y no es consejería médica, de salud mental ni profesional. Los versículos destacados son de la Reina-Valera 1909 y la King James Version (dominio público).
+pt: O The Bible Companion é sempre grátis, sem anúncios e sem conta. Ele oferece a Escritura e encorajamento, e não é aconselhamento médico, de saúde mental ou profissional. Os versículos em destaque são da Almeida 1911 e da King James Version (domínio público).
+ru: The Bible Companion всегда бесплатен, без рекламы и учётной записи. Здесь — Писание и ободрение, а не медицинская, психологическая или профессиональная консультация. Избранные стихи — из Синодального перевода и King James Version (общественное достояние).
+fr: The Bible Companion est toujours gratuit, sans publicité ni compte. Il offre l’Écriture et des encouragements, et ne remplace pas un conseil médical, psychologique ou professionnel. Les versets mis en avant viennent de la Louis Segond 1910 et de la King James Version (domaine public).
+
+en: No saved verses yet. Tap Save on any verse to keep it here.
+es: Aún no hay versículos guardados. Toca Guardar en cualquier versículo para tenerlo aquí.
+pt: Nenhum versículo salvo ainda. Toque em Salvar em qualquer versículo para guardá-lo aqui.
+ru: Сохранённых стихов пока нет. Нажмите «Сохранить» у любого стиха, чтобы он появился здесь.
+fr: Aucun verset gardé pour l’instant. Touchez Garder sur un verset pour le retrouver ici.
+
+en: No highlights yet. In the Bible tab, tap any verse to highlight it or add a note.
+es: Aún no hay resaltados. En la pestaña Biblia, toca un versículo para resaltarlo o añadir una nota.
+pt: Nenhum destaque ainda. Na aba Bíblia, toque em um versículo para destacá-lo ou adicionar uma nota.
+ru: Выделений пока нет. Во вкладке «Библия» нажмите на стих, чтобы выделить его или добавить заметку.
+fr: Aucun surlignage pour l’instant. Dans l’onglet Bible, touchez un verset pour le surligner ou ajouter une note.
+
+en: Open
+es: Abrir
+pt: Abrir
+ru: Открыть
+fr: Ouvrir
+
+en: Delete
+es: Borrar
+pt: Excluir
+ru: Удалить
+fr: Supprimer
+
+en: Your note:
+es: Tu nota:
+pt: Sua nota:
+ru: Ваша заметка:
+fr: Votre note :
+
+en: Delete this journal entry?
+es: ¿Borrar esta entrada del diario?
+pt: Excluir esta entrada do diário?
+ru: Удалить эту запись из дневника?
+fr: Supprimer cette entrée du journal ?
+
+en: Copied
+es: Copiado
+pt: Copiado
+ru: Скопировано
+fr: Copié
+
+en: Could not copy
+es: No se pudo copiar
+pt: Não foi possível copiar
+ru: Не удалось скопировать
+fr: Copie impossible
+
+en: Saved to your verses
+es: Guardado en tus versículos
+pt: Salvo nos seus versículos
+ru: Сохранено в ваши стихи
+fr: Ajouté à vos versets
+
+en: Could not save on this device.
+es: No se pudo guardar en este dispositivo.
+pt: Não foi possível salvar neste dispositivo.
+ru: Не удалось сохранить на этом устройстве.
+fr: Impossible d’enregistrer sur cet appareil.
+
+en: Daily reminders work in the app version.
+es: Los recordatorios diarios funcionan en la versión de app.
+pt: Os lembretes diários funcionam na versão de app.
+ru: Ежедневные напоминания работают в приложении.
+fr: Les rappels quotidiens fonctionnent dans la version app.
+
+en: Reminder turned off
+es: Recordatorio desactivado
+pt: Lembrete desligado
+ru: Напоминание выключено
+fr: Rappel désactivé
+
+en: Notifications are turned off in Settings.
+es: Las notificaciones están desactivadas en Ajustes.
+pt: As notificações estão desativadas nos Ajustes.
+ru: Уведомления отключены в настройках.
+fr: Les notifications sont désactivées dans Réglages.
+
+en: Could not set the reminder.
+es: No se pudo configurar el recordatorio.
+pt: Não foi possível definir o lembrete.
+ru: Не удалось установить напоминание.
+fr: Impossible de programmer le rappel.
+
+en: Night mode
+es: Modo noche
+pt: Modo noite
+ru: Ночной режим
+fr: Mode nuit
+
+en: Day mode
+es: Modo día
+pt: Modo dia
+ru: Дневной режим
+fr: Mode jour
+
+en: Music on
+es: Música activada
+pt: Música ligada
+ru: Музыка включена
+fr: Musique activée
+
+en: Music off
+es: Música apagada
+pt: Música desligada
+ru: Музыка выключена
+fr: Musique coupée
+
+en: Welcome
+es: Bienvenido
+pt: Bem-vindo
+ru: Добро пожаловать
+fr: Bienvenue
+
+en: A quiet place for Scripture, prayer and rest.
+es: Un lugar tranquilo para la Escritura, la oración y el descanso.
+pt: Um lugar tranquilo para a Escritura, a oração e o descanso.
+ru: Тихое место для Писания, молитвы и отдыха.
+fr: Un lieu paisible pour l’Écriture, la prière et le repos.
+
+en: Tap to begin
+es: Toca para comenzar
+pt: Toque para começar
+ru: Нажмите, чтобы начать
+fr: Touchez pour commencer
+
+en: Soft music will play. Turn it off anytime with the note button.
+es: Sonará música suave. Apágala cuando quieras con el botón de la nota.
+pt: Uma música suave vai tocar. Desligue quando quiser no botão da nota.
+ru: Будет звучать тихая музыка. Её можно выключить кнопкой с нотой.
+fr: Une musique douce va jouer. Coupez-la quand vous voulez avec le bouton en forme de note.
+
+en: Natural voice unavailable right now, using your device voice.
+es: La voz natural no está disponible ahora; se usa la voz de tu dispositivo.
+pt: A voz natural não está disponível agora; usando a voz do seu dispositivo.
+ru: Естественный голос сейчас недоступен, используется голос устройства.
+fr: Voix naturelle indisponible pour l’instant, utilisation de la voix de l’appareil.
+
+en: Read-aloud isn’t available on this device.
+es: La lectura en voz alta no está disponible en este dispositivo.
+pt: A leitura em voz alta não está disponível neste dispositivo.
+ru: Чтение вслух недоступно на этом устройстве.
+fr: La lecture à voix haute n’est pas disponible sur cet appareil.
+
+en: Shared from The Bible Companion
+es: Compartido desde The Bible Companion
+pt: Compartilhado do The Bible Companion
+ru: Отправлено из The Bible Companion
+fr: Partagé depuis The Bible Companion
+
+en: Tip: download the natural voice in More to hear chapters in your voice.
+es: Consejo: descarga la voz natural en Más para escuchar los capítulos con tu voz.
+pt: Dica: baixe a voz natural em Mais para ouvir os capítulos com a sua voz.
+ru: Совет: скачайте естественный голос во вкладке «Ещё», чтобы слушать главы выбранным голосом.
+fr: Astuce : téléchargez la voix naturelle dans Plus pour écouter les chapitres avec votre voix.
+
+en: King James Version (KJV)
+es: King James Version (KJV)
+pt: King James Version (KJV)
+ru: King James Version (KJV)
+fr: King James Version (KJV)
+
+en: Search Bible
+es: Buscar en la Biblia
+pt: Pesquisar na Bíblia
+ru: Поиск по Библии
+fr: Rechercher dans la Bible

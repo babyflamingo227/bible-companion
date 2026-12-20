@@ -8,6 +8,9 @@
      remind {on,time}         daily reminder (native app only)
      lastch {b,c}             last chapter read
      hl     {"<USFM>.<chapter>:<verse>": {c,n,r,t,tr,d}}  verse highlights and notes (c = "sage"|"gold"|"sky"|"", n = note)
+     lang   "en"|"es"|"pt"|"ru"|"fr"  interface language (js/i18n.js; v12)
+     trl    "loc"|"kjv"|"web"  Bible version while a language other than English is on
+     ch:<valera|almeida|synodal|ls1910>:<USFM>.<chapter>  chapters in that language from api.getbible.net
      dl     {kjv,web: {n,at}}  offline download progress (n = books saved, of 66). The books themselves live in the
             "bc-bible-v1" Cache Storage as /bible/<tr>/<USFM>.json, never in localStorage.
 */
@@ -33,7 +36,7 @@ function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function
 function ld(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
 function sv(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { toast("Could not save on this device."); return false; } }
 var toastT;
-function toast(m) { var t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove("on"); }, 2000); }
+function toast(m) { var t = $("#toast"); t.textContent = _t(m); t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove("on"); }, 2000); }
 function cap() { return window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() ? window.Capacitor : null; }
 function haptic() { try { var c = cap(); if (c && c.Plugins.Haptics) c.Plugins.Haptics.impact({ style: "LIGHT" }); } catch (e) {} }
 
@@ -48,6 +51,8 @@ function doy365(d) {
   return n;
 }
 function devFor(d) {
+  /* v12: a per-language devotional file (js/devotionals.<lang>.js, see js/i18n.js) is used when present. */
+  var DL_ = DEV365_I18N[I18N.lang]; if (DL_ && DL_.length === 365) return DL_[doy365(d)];
   if (typeof DEV365 !== "undefined" && DEV365 && DEV365.length === 365) return DEV365[doy365(d)];
   var dn = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 0)) / 864e5);
   return DEV[dn % DEV.length];
@@ -107,18 +112,23 @@ function ic(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentCol
 function bg(img) { return 'style="background-image:url(\'' + img + '\')"'; }
 
 /* verse actions */
-function acts(r, t, light) {
+function acts(r, t, light, lg) {
   var cls = light ? "btn light" : "mini", cls2 = light ? "btn clear" : "mini";
   return '<div class="row' + (light ? " mt" : "") + '">' +
     '<button class="' + cls + '" data-save="' + esc(r) + '" data-text="' + esc(t) + '">' + ic("heart") + 'Save</button>' +
     '<button class="' + cls2 + '" data-share="' + esc(r) + '" data-text="' + esc(t) + '">' + ic("share") + 'Share</button>' +
-    '<button class="' + cls2 + '" data-say="' + esc(t + " " + r) + '" data-title="' + esc(r) + '" aria-pressed="false">' + ic("listen") + '<span>Listen</span></button></div>';
+    '<button class="' + cls2 + '" data-say="' + esc(t + " " + r) + '" data-title="' + esc(r) + '"' + (lg && lg !== "en" ? ' data-lang="' + lg + '"' : '') + ' aria-pressed="false">' + ic("listen") + '<span>Listen</span></button></div>';
 }
+/* v12: small note on screens whose long-form text is still English in other languages. */
+function enNote() { return I18N.lang === "en" ? "" : '<p class="i18n-note">Available in English for now</p>'; }
+function enAttr() { return I18N.lang === "en" ? "" : ' lang="en"'; }
 function vcard(v, ver) {
-  return '<div class="card"><p class="vref">' + esc(v[0]) + ' (' + (ver || "KJV") + ')</p><p class="verse">\u201C' + esc(v[1]) + '\u201D</p>' + acts(v[0], v[1]) + '</div>';
+  /* v12: featured verses show in the chosen language when the pack has them (English KJV otherwise). */
+  var x = ver ? [v[0], v[1], ver, false] : I18N.verse(v);
+  return '<div class="card"><p class="vref">' + esc(x[0]) + ' (' + x[2] + ')</p><p class="verse"' + (x[3] ? "" : enAttr()) + '>\u201C' + esc(x[1]) + '\u201D</p>' + acts(x[0], x[1], false, x[3] ? I18N.lang : "") + '</div>';
 }
 function greetWord() { return HR < 5 ? "evening" : HR < 12 ? "morning" : HR < 18 ? "afternoon" : "evening"; }
-function dateLine() { return now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }); }
+function dateLine() { return now.toLocaleDateString(I18N.lang === "en" ? undefined : I18N.locale, { weekday: "long", month: "long", day: "numeric" }); }
 function topbar() { return ""; }
 function topbarOld() {
   return '<div class="top"><div class="brand"><img src="icons/icon-192.png" alt="" width="34" height="34"><span>The Bible Companion</span></div>' +
@@ -128,15 +138,16 @@ function jprog(k) { var p = ld("prog", {}); return (p[k] || []).filter(function 
 
 /* ---------- HOME ---------- */
 function rHome() {
+  var VX = I18N.verse(VOTD);
   var h = topbar() +
     '<p class="eyebrow">' + esc(dateLine()) + '</p><h1>Good <em>' + greetWord() + '</em></h1><p class="lead">You are not alone today. Take a quiet moment here.</p>' +
     '<div class="photo hero sun shine" style="margin-top:20px"><span class="ph" style="background-image:url(\'img/hero-sunrise.webp\')" aria-hidden="true"></span><div class="in">' +
     '<span class="tag">' + ic("sun").replace('aria-hidden="true"', 'aria-hidden="true" width="14" height="14"') + 'Verse of the day</span>' +
-    '<blockquote>\u201C' + esc(VOTD[1]) + '\u201D</blockquote><div class="ref">' + esc(VOTD[0]) + ' \u00B7 KJV</div><span class="grow"></span>' + acts(VOTD[0], VOTD[1], true) + '</div></div>' +
+    '<blockquote' + (VX[3] ? "" : enAttr()) + '>\u201C' + esc(VX[1]) + '\u201D</blockquote><div class="ref">' + esc(VX[0]) + ' \u00B7 ' + VX[2] + '</div><span class="grow"></span>' + acts(VX[0], VX[1], true, VX[3] ? I18N.lang : "") + '</div></div>' +
 
     '<div class="sec"><h2>Today\u2019s <em>devotional</em></h2></div>' +
     '<article class="card devo"><div class="pic" ' + bg("img/bible-light.webp") + ' role="img" aria-label="An open Bible in morning light"></div><div class="body">' +
-    '<p class="vref">One minute \u00B7 ' + esc(TODAY.r) + '</p><h3 style="margin-top:6px">' + esc(TODAY.t) + '</h3>' +
+    '<p class="vref">One minute \u00B7 ' + esc(TODAY.r) + '</p>' + (DEV365_I18N[I18N.lang] ? "" : enNote()) + '<h3 style="margin-top:6px"' + (DEV365_I18N[I18N.lang] ? "" : enAttr()) + '>' + esc(TODAY.t) + '</h3>' +
     '<p class="verse">\u201C' + esc(TODAY.v) + '\u201D</p>' +
     '<p class="lbl">Reflection</p><p style="margin:0">' + esc(TODAY.x) + '</p>' +
     '<p class="lbl">Prayer</p><p class="enc" style="margin:4px 0 0">' + esc(TODAY.p) + '</p>' +
@@ -163,7 +174,7 @@ function rHome() {
 
     '<div class="card help" style="margin-top:26px"><h3>Need someone <em>now</em>?</h3><p class="small" style="margin:6px 0 12px">You can call or text 988 any time in the US to reach the Suicide &amp; Crisis Lifeline.</p>' +
     '<div class="row"><a class="btn" href="tel:988">' + ic("phone") + 'Call 988</a><a class="btn ghost" href="sms:988">' + ic("msg") + 'Text 988</a></div></div>' +
-    '<footer class="note">Featured verses are King James Version (public domain). Chapter text comes from YouVersion when available, with each translation\u2019s copyright shown, or from the public-domain KJV and WEB. This app does not sell Scripture or charge anyone.</footer>';
+    '<footer class="note">' + (I18N.lang === "en" ? 'Featured verses are King James Version (public domain). Chapter text comes from YouVersion when available, with each translation\u2019s copyright shown, or from the public-domain KJV and WEB. This app does not sell Scripture or charge anyone.' : esc(_t("@homeNote"))) + '</footer>';
   $("#home").innerHTML = h;
   $("#go").onclick = respond;
 }
@@ -172,14 +183,16 @@ function respond() {
   var t = $("#feel").value.toLowerCase().trim();
   if (!t) { $("#out").innerHTML = '<p class="small">Write a few words or choose a feeling above.</p>'; return; }
   var sc = [];
-  for (var n in E) { var s = 0; E[n].k.split(" ").forEach(function (w) { if (t.indexOf(w) > -1) s++; }); if (t.indexOf(n.toLowerCase()) > -1) s += 2; sc.push([n, s]); }
+  var PK = I18N.pack(), FK = PK && PK.feelK || {};
+  for (var n in E) { var s = 0; (E[n].k + " " + (FK[n] || "")).split(" ").forEach(function (w) { if (w && t.indexOf(w) > -1) s++; }); if (t.indexOf(n.toLowerCase()) > -1 || t.indexOf(_t(n).toLowerCase()) > -1) s += 2; sc.push([n, s]); }
   sc.sort(function (a, b) { return b[1] - a[1]; });
   var top = sc[0][1] > 0 ? sc[0][0] : "Peace", e = E[top], lead = sc[0][1] > 0 ? "" : "I hold your words gently. Here is some Scripture for a heavy day.";
   var extra = sc[0][1] > 0 && sc[1][1] > 0 ? E[sc[1][0]].v[0] : null;
   var vs = e.v.slice(); if (extra && vs.length < 5) vs.push(extra); if (!extra && sc[0][1] === 0) vs.push(E.Hope.v[2]);
   $$("#chips .chip").forEach(function (c) { c.setAttribute("aria-pressed", String(c.dataset.mood === top && sc[0][1] > 0)); });
-  $("#out").innerHTML = '<h3 style="margin-top:22px">For when you feel <em>' + esc(top.toLowerCase()) + '</em></h3>' + (lead ? '<p class="small">' + lead + '</p>' : '') +
-    vs.map(function (v) { return vcard(v); }).join("") + '<div class="card mint"><p style="margin:0">' + esc(e.r) + '</p></div><p class="enc">' + esc(e.e) + '</p>';
+  var FX = PK && PK.feel && PK.feel[top];
+  $("#out").innerHTML = '<h3 style="margin-top:22px">' + esc(_t("For when you feel")) + ' <em>' + esc(_t(top).toLowerCase()) + '</em></h3>' + (lead ? '<p class="small">' + lead + '</p>' : '') +
+    vs.map(function (v) { return vcard(v); }).join("") + '<div class="card mint"><p style="margin:0">' + esc(FX ? FX[0] : e.r) + '</p></div><p class="enc">' + esc(FX ? FX[1] : e.e) + '</p>';
   $("#out").scrollIntoView({ block: "start" });
 }
 
@@ -191,7 +204,7 @@ function rJ(k, n) {
   $("#home").innerHTML = '<button class="back" data-back>' + ic("back") + 'Home</button>' +
     '<div class="photo jhero" ' + bg(j.img) + '><div class="in"><span class="tag">' + L + '-day journey</span><span style="flex:1"></span><h1 style="color:#fff;font-size:32px">' + esc(j.n) + '</h1>' +
     '<p style="margin:6px 0 0">' + esc(j.s) + '</p><div class="bar" role="progressbar" aria-label="Journey progress" aria-valuemin="0" aria-valuemax="' + L + '" aria-valuenow="' + pr.length + '"><i style="width:' + Math.round(pr.length / L * 100) + '%"></i></div>' +
-    '<p class="small" style="color:#f1ede3;margin:8px 0 0">' + pr.length + ' of ' + L + ' days complete</p></div></div>' +
+    '<p class="small" style="color:#f1ede3;margin:8px 0 0">' + pr.length + ' of ' + L + ' days complete</p></div></div>' + enNote() +
     '<div class="dots" role="list">' + j.d.map(function (d, i) {
       var c = pr.indexOf(i) > -1;
       return '<button role="listitem" class="dot' + (c ? " done" : "") + '" data-d="' + k + ',' + i + '" aria-label="Day ' + (i + 1) + (c ? ", complete" : "") + '"' + (i === s ? ' aria-current="step"' : '') + '>' + (c && i !== s ? "\u2713" : i + 1) + '</button>';
@@ -246,14 +259,17 @@ function oneTimeNote() {
 }
 function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 /* Device voice */
-function sayOne(text) {
+function sayOne(text, lg) {
   return new Promise(function (res) {
     var done = false, fin = function () { if (!done) { done = true; res(); } };
     if (!("speechSynthesis" in window)) return fin();
     try {
-      var u = new SpeechSynthesisUtterance(LINES.speakable(text)); u.lang = "en-US"; u.rate = .85; u.pitch = .95;
-      var vs = speechSynthesis.getVoices().filter(function (v) { return /^en/i.test(v.lang); });
-      var pick = vs.find(function (v) { return /Samantha|Ava|Allison|Serena|Google UK English Female|Karen|Moira/i.test(v.name); }) || vs[0];
+      /* v12: other languages read with the device voice for that language. */
+      var loc = lg && lg !== "en", L2 = loc ? { es: "es-ES", pt: "pt-BR", ru: "ru-RU", fr: "fr-FR" }[lg] || lg : "en-US";
+      var u = new SpeechSynthesisUtterance(loc ? String(text).replace(/[\u201C\u201D\u00AB\u00BB"]/g, "").replace(/\s+/g, " ").trim() : LINES.speakable(text)); u.lang = L2; u.rate = .85; u.pitch = .95;
+      var vs = speechSynthesis.getVoices().filter(function (v) { return (v.lang || "").toLowerCase().replace("_", "-").indexOf(loc ? lg : "en") === 0; });
+      var pick = loc ? (vs.find(function (v) { return v.lang.replace("_", "-") === L2 && /natural|neural|premium|enhanced|google|siri/i.test(v.name); }) || vs.find(function (v) { return v.lang.replace("_", "-") === L2; }) || vs[0])
+        : vs.find(function (v) { return /Samantha|Ava|Allison|Serena|Google UK English Female|Karen|Moira/i.test(v.name); }) || vs[0];
       if (pick) u.voice = pick;
       u.onend = fin; u.onerror = fin; speechSynthesis.speak(u);
     } catch (e) { fin(); }
@@ -318,6 +334,7 @@ function playLines(lines, opt, btn) {
   stopSpeech(true);
   var id = ++SP.id, v = opt.voice || voiceId();
   if (btn) { btn.setAttribute("aria-pressed", "true"); var sp = $("span", btn); if (sp) sp.textContent = "Stop"; }
+  var lgx = opt.lang && opt.lang !== "en" ? opt.lang : "";
   if (opt.mins) {
     SP.end = Date.now() + opt.mins * 6e4;
     SP.timer = setTimeout(function () { SP.sleepEnd = true; stopSpeech(); toast("Sleep well."); }, opt.mins * 6e4);
@@ -327,8 +344,8 @@ function playLines(lines, opt, btn) {
   } else SP.end = 0;
   mediaSession(opt.title);
   if (MU.s.on) MU.start(2);
-  if (!opt.nobar) npShow(opt.title, v);
-  var srcs = lines.map(function (l) { return sourceFor(l, v, opt.model); });
+  if (!opt.nobar) npShow(opt.title, lgx ? "device" : v);
+  var srcs = lines.map(function (l) { return lgx ? { kind: "device" } : sourceFor(l, v, opt.model); });
   if (srcs.some(function (s) { return s.kind === "device"; }) && !("speechSynthesis" in window) && !srcs.some(function (s) { return s.kind !== "device"; })) {
     toast("Read-aloud isn\u2019t available on this device."); stopSpeech(); return;
   }
@@ -356,7 +373,7 @@ function playLines(lines, opt, btn) {
           if (u) { ok = await playUrl(u, id); setTimeout(function (x) { URL.revokeObjectURL(x); }.bind(null, u), 1000); }
         }
         if (id !== SP.id) return;
-        if (!ok) { if (s.kind !== "device") oneTimeNote(); await sayOne(lines[i]); }
+        if (!ok) { if (s.kind !== "device") oneTimeNote(); await sayOne(lines[i], lgx); }
         if (id !== SP.id) return;
         MU.duck(false);
         await wait(opt.gap || 900);
@@ -378,7 +395,7 @@ function stopSpeech(quiet) {
   try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) {}
   try { if (AUD) { AUD.pause(); AUD.removeAttribute("src"); AUD.load(); } } catch (e) {}
   $$('[aria-pressed="true"][data-say],[aria-pressed="true"][data-speak],[aria-pressed="true"][data-preview],#cl[aria-pressed="true"]').forEach(function (b) { b.setAttribute("aria-pressed", "false"); var sp = $("span", b); if (sp) sp.textContent = b.dataset.label || (b.dataset.preview ? "Preview" : "Listen"); });
-  var p = $("#sleepPlay"); if (p) { p.innerHTML = ic("play"); p.setAttribute("aria-label", "Play bedtime wind-down"); }
+  var p = $("#sleepPlay"); if (p) { p.innerHTML = ic("play"); p.setAttribute("aria-label", "Play bedtime wind-down"); delete p.dataset.on; }
   var el = $("#tleft"); if (el) el.textContent = "";
 }
 
@@ -397,7 +414,7 @@ function rSleep() {
       return '<button class="btn clear" data-mins="' + o[0] + '" aria-pressed="' + (o[0] === sleepMins) + '">' + o[1] + '</button>';
     }).join("") + '</div>' +
     '<div class="player"><button class="play shine" id="sleepPlay" aria-label="Play bedtime wind-down">' + ic("play") + '</button>' +
-    '<div style="flex:1;min-width:0"><div class="timer" id="tleft" aria-live="off"></div><div class="small" id="vlabel">Voice: ' + esc(voiceName(voiceId())) + '</div></div>' +
+    '<div style="flex:1;min-width:0"><div class="timer" id="tleft" aria-live="off"></div><div class="small" id="vlabel">Voice: ' + esc(I18N.lang === "en" ? voiceName(voiceId()) : "Device voice") + '</div></div>' +
     '<button class="roundbtn" data-music aria-pressed="' + mu + '" aria-label="Background music">' + ic(mu ? "note" : "mute") + '</button></div>' +
     '</div></div>' +
     '<div class="sec"><h2>Verses for the night</h2></div>' +
@@ -406,7 +423,15 @@ function rSleep() {
   styleSeg();
 }
 function styleSeg() { $$("[data-mins]").forEach(function (b) { var on = +b.dataset.mins === sleepMins; b.setAttribute("aria-pressed", String(on)); b.className = on ? "btn light" : "btn clear"; b.style.minHeight = "44px"; b.style.padding = "0 15px"; }); }
-function sleepLines() { return LINES.sleep(WIND, SL); }
+function sleepLines() {
+  if (I18N.lang === "en") return LINES.sleep(WIND, SL);
+  return WIND.map(_t).concat(SL.map(function (v) { var x = I18N.verse(v); return x[1] + " " + x[0] + "."; }), [_t("Goodnight. Rest well.")]);
+}
+/* v12: a guided prayer in the current language (translated in the language pack), or the English one. */
+function prL(i) {
+  var pk = I18N.pack(), x = pk && pk.prayers && pk.prayers[i], p = P[i];
+  return x ? { n: x.n, d: x.d, s: x.s, img: p.img, r: p.r, v: p.v, loc: true } : p;
+}
 
 /* ---------- PRAY ---------- */
 function rPray(i) {
@@ -417,26 +442,33 @@ function rPray(i) {
       '<h2>When everything feels <em style="color:#f3e2bf">unsettled</em></h2><span style="display:block;margin-top:6px;color:#f4f1ea">Breathe, read one verse, and receive peace.</span>' +
       '<span class="row mt"><span class="btn light">' + ic("play") + 'Begin</span></span></span></button>' +
       '<div class="sec"><h2>Prayers for <em>today</em></h2></div><div class="list">' +
-      P.map(function (p, k) { return '<button class="li" data-p="' + k + '"><span class="thumb" ' + bg(p.img) + '></span><span class="t"><b>' + esc(p.n) + '</b><span>' + esc(p.d) + '</span></span>' + ic("chev").replace("<svg", '<svg class="chev"') + '</button>'; }).join("") + '</div>' +
+      P.map(function (_, k) { var p = prL(k); return '<button class="li" data-p="' + k + '"><span class="thumb" ' + bg(p.img) + '></span><span class="t"><b>' + esc(p.n) + '</b><span>' + esc(p.d) + '</span></span>' + ic("chev").replace("<svg", '<svg class="chev"') + '</button>'; }).join("") + '</div>' +
       '<div class="card"><h3>Your own <em>prayer</em></h3><p class="small" style="margin:6px 0 10px">Write to God in your own words. It is saved to your journal on this device.</p>' +
       '<label class="sr" for="myprayer">Your prayer</label><textarea id="myprayer" placeholder="Dear God\u2026"></textarea><div class="row mt"><button class="btn" id="savePrayer">' + ic("pen") + 'Save prayer</button></div></div>';
-    $("#savePrayer").onclick = function () { var v = $("#myprayer").value.trim(); if (!v) return toast("Write something first."); addNote("Prayer\n\n" + v); $("#myprayer").value = ""; toast("Prayer saved to your journal"); };
+    $("#savePrayer").onclick = function () { var v = $("#myprayer").value.trim(); if (!v) return toast("Write something first."); addNote(_t("Prayer") + "\n\n" + v); $("#myprayer").value = ""; toast("Prayer saved to your journal"); };
     return;
   }
-  var p = P[i];
+  var p = prL(i);
   $("#pray").innerHTML = '<button class="back" data-pback>' + ic("back") + 'Prayers</button>' +
     '<div class="photo jhero" ' + bg(p.img) + '><div class="in"><span class="tag">Guided prayer \u00B7 2 min</span><span style="flex:1"></span><h1 style="color:#fff;font-size:32px">' + esc(p.n) + '</h1><p style="margin:6px 0 0">' + esc(p.d) + '</p>' +
     '<div class="row mt"><button class="btn light" data-speak="' + i + '" data-label="Listen" aria-pressed="false">' + ic("listen") + '<span>Listen</span></button></div></div></div>' +
-    '<article class="card"><ol style="margin:0;padding-left:22px;display:grid;gap:14px">' + p.s.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ol></article>' +
+    '<article class="card"><ol style="margin:0;padding-left:22px;display:grid;gap:14px"' + (p.loc ? "" : enAttr()) + '>' + p.s.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ol></article>' +
     vcard([p.r, p.v]) +
     '<div class="row"><button class="mini" data-t="more" data-focus="note">' + ic("pen") + 'Write in my journal</button></div>';
   scrollTo(0, 0);
 }
-function prayerSpeech(p) { return LINES.prayer(p); }
+function prayerSpeech(p) {
+  if (!p.loc) return LINES.prayer(p);
+  return p.s.map(function (x, k) { x = x.replace(/[\u201C\u201D\u00AB\u00BB]/g, ""); return k === 1 ? x + " " + I18N.refL(p.r) + "." : x; });
+}
 
 /* ---------- BIBLE ---------- */
 var cur = { b: ld("lastch", { b: 42, c: 1 }).b, c: 0 };
-function trPref() { var t = ld("tr", "kjv"); return t === "web" ? "web" : "kjv"; }
+function trPref() {
+  /* v12: in other languages the version defaults to that language's Bible ("loc"), kept apart from the English choice. */
+  if (I18N.lang !== "en" && I18N.bibleId()) { var l = ld("trl", "loc"); return l === "kjv" || l === "web" ? l : "loc"; }
+  var t = ld("tr", "kjv"); return t === "web" ? "web" : "kjv";
+}
 function rBible() {
   var opts = BK.map(function (b, i) { return '<option value="' + i + '">' + (i < 39 ? "OT \u2013 " : "NT \u2013 ") + esc(b.n) + '</option>'; }).join("");
   var last = ld("lastch", null);
@@ -445,7 +477,7 @@ function rBible() {
     '<div class="list stlink"><button class="li" data-sv="home"><span class="ic">' + sic("compare") + '</span><span class="t"><b>Study tools</b><span>Compare KJV and WEB, people, places, timeline, maps and topics</span></span>' + ic("chev").replace("<svg", '<svg class="chev"') + '</button></div>' +
     (last && BK[last.b] ? '<button class="photo jcard" style="margin-top:20px;min-height:170px;background-image:url(\'img/bible-light.webp\')" data-open="' + last.b + ',' + last.c + '"><span class="in" style="min-height:170px"><span class="tag">Continue reading</span><span style="flex:1"></span><h3>' + esc(BK[last.b].n + " " + last.c) + '</h3></span></button>' : '') +
     '<div class="card" style="margin-top:18px"><div class="two"><div><label class="f" for="book">Book</label><select id="book">' + opts + '</select></div>' +
-    '<div><label class="f" for="tr">Version</label><select id="tr"><option value="kjv">KJV</option><option value="web">WEB</option></select></div></div>' +
+    '<div><label class="f" for="tr">Version</label><select id="tr">' + (I18N.lang !== "en" && I18N.pack() ? '<option value="loc">' + esc(I18N.pack().bible.ab) + '</option>' : '') + '<option value="kjv">KJV</option><option value="web">WEB</option></select></div></div>' +
     '<div class="grid" id="chaps" aria-label="Chapters"></div>' +
     '<div class="row">' + [["Psalms", 23], ["Psalms", 91], ["John", 3], ["Romans", 8], ["Matthew", 5], ["1 Corinthians", 13]].map(function (x) {
       var bi = BK.findIndex(function (b) { return b.n === x[0]; }); return '<button class="mini" data-open="' + bi + ',' + x[1] + '">' + (x[0] === "Psalms" ? "Psalm" : x[0]) + ' ' + x[1] + '</button>';
@@ -456,7 +488,7 @@ function rBible() {
     '<footer class="note">KJV and WEB are public domain. Chapters you have read are saved on this device for offline reading.</footer>';
   $("#book").value = cur.b; $("#tr").value = trPref();
   $("#book").onchange = function () { cur.b = +$("#book").value; chaps(); $("#chapview").innerHTML = ""; };
-  $("#tr").onchange = function () { sv("tr", $("#tr").value); dlRender(); if (cur.c) open_(cur.b, cur.c); };
+  $("#tr").onchange = function () { sv(I18N.lang !== "en" && I18N.bibleId() ? "trl" : "tr", $("#tr").value); dlRender(); if (cur.c) open_(cur.b, cur.c); };
   $("#q").oninput = search;
   chaps(); dlRender();
 }
@@ -479,18 +511,20 @@ function open_(bi, c, verse) {
   $("#cl").onclick = function () {
     if (this.getAttribute("aria-pressed") === "true") return stopSpeech();
     var t = ($("#ctext").dataset.plain || "").trim(); if (!t) return toast("The chapter is still loading.");
+    var lg = $("#ctext").dataset.lang || "en";
     var parts = t.match(/[^.;:!?]+[.;:!?]+["\u201D\u2019']?|[^.;:!?]+$/g) || [t];
-    if (voiceId() !== "device" && !kokoroWanted() && !ld("kohint", 0)) { sv("kohint", 1); toast("Tip: download the natural voice in More to hear chapters in your voice."); }
-    playLines([b.n + ", chapter " + c + "."].concat(parts), { gap: 250, model: true, title: b.n + " " + c }, this);
+    if (lg === "en" && voiceId() !== "device" && !kokoroWanted() && !ld("kohint", 0)) { sv("kohint", 1); toast("Tip: download the natural voice in More to hear chapters in your voice."); }
+    playLines([lg === "en" ? b.n + ", chapter " + c + "." : I18N.bn(bi) + " " + c + "."].concat(parts), { gap: 250, model: true, title: b.n + " " + c, lang: lg }, this);
   };
   loadText(b, c, verse);
   $("#chapview").scrollIntoView({ block: "start" });
 }
 function step(d) { var b = cur.b, c = cur.c + d; if (c < 1) { if (b === 0) return; b--; c = BK[b].ch; } else if (c > BK[b].ch) { if (b === 65) return; b++; c = 1; } open_(b, c); }
 
-function putText(o, label, verse) {
+function putText(o, label, verse, lg) {
   var el = $("#ctext"); if (!el) return;
   el.className = "ctext"; el.removeAttribute("aria-busy");
+  el.dataset.lang = lg || "en"; el.setAttribute("lang", lg || "en");
   CURV = o.verses && o.verses.length ? o.verses : null; HLBOOK = cur.b; HLCH = cur.c;
   if (CURV) { var H = ld("hl", {}); el.innerHTML = CURV.map(function (v) { return verseSpan(v, H); }).join(" "); }
   else el.textContent = o.text;
@@ -518,6 +552,7 @@ function dlState(tr) { var d = ld("dl", {}); return d[tr] || { n: 0 }; }
 function dlUrl(tr, code) { return "/bible/" + tr + "/" + code + ".json"; }
 function dlRender() {
   var box = $("#dlbox"); if (!box) return;
+  if (trPref() === "loc") { var bb = I18N.pack().bible; box.innerHTML = '<p class="vref">' + esc(bb.n + " (" + bb.ab + ")") + '</p><p class="small" style="margin:0">' + esc(_t("@dlLoc")) + '</p>'; return; }
   if (!dlSupported()) { box.innerHTML = '<p class="small" style="margin:0">Downloading a whole translation isn\u2019t available in this browser. Chapters you read are still saved for offline reading.</p>'; return; }
   var tr = trPref(), T = tr.toUpperCase(), n = Math.min(dlState(tr).n || 0, BK.length), busy = DL.tr === tr, other = DL.tr && DL.tr !== tr;
   var pct = Math.round(n / BK.length * 100), h = '<p class="vref">' + esc(TRN[tr]) + ' (' + T + ')</p>';
@@ -581,7 +616,7 @@ async function dlStart() {
 function dlPause() { DL.stop = true; if (DL.ctl) try { DL.ctl.abort(); } catch (e) {} }
 async function dlRemove() {
   var tr = trPref(), T = tr.toUpperCase();
-  if (!confirm("Remove the downloaded " + T + " from this device? Chapters you have already read stay saved.")) return;
+  if (!confirm(_t("Remove the downloaded " + T + " from this device? Chapters you have already read stay saved."))) return;
   if (DL.tr === tr) { dlPause(); while (DL.tr) await wait(100); }
   try { var c = await caches.open(BIBLE_CACHE); await Promise.all(BK.map(function (b) { return c.delete(dlUrl(tr, b.c)); })); } catch (e) {}
   DLMEMO = { k: "", d: null };
@@ -621,7 +656,7 @@ function verseSpan(v, H) {
     (h && h.n ? '<span class="nmark" aria-hidden="true">' + ic("pen") + '</span>' : "") + sr + '</span>';
 }
 function hlVerse(v) { var x = (CURV || []).find(function (y) { return +y[0] === +v; }); return x ? x[1] : ""; }
-function hlLabel() { var t = $("#cver"); return t && /\((KJV|WEB)\)/.test(t.textContent) ? RegExp.$1 : "KJV"; }
+function hlLabel() { var t = $("#cver"), m = t && /\(([^()]+)\)\s*$/.exec(t.textContent); return m ? m[1] : "KJV"; }
 function hlToggle(v) { var box = $("#hlbox"); if (box && +box.dataset.v === v) { hlClose(true); return; } hlOpen(v); }
 function hlOpen(v) {
   var sp = $("#v" + v); if (!sp) return;
@@ -657,10 +692,40 @@ function hlSet(v, patch) {
 }
 function hlRemove(k) {
   var H = ld("hl", {}); if (!H[k]) return;
-  if (H[k].n && !confirm("Remove this highlight and its note?")) return;
+  if (H[k].n && !confirm(_t("Remove this highlight and its note?"))) return;
   delete H[k]; sv("hl", H); draw(); toast("Removed");
 }
-async function loadText(b, c, verse) {
+/* v12: a chapter in the current language from api.getbible.net (public-domain texts), saved like the others.
+   The Russian Synodal numbers most Psalms one lower (Psalm 23 is its 22); synPs maps the KJV number. */
+function synPs(c) { return c <= 8 || c >= 148 ? c : c <= 10 ? 9 : c <= 113 ? c - 1 : c <= 115 ? 113 : c === 116 ? 114 : c <= 146 ? c - 1 : 147; }
+function locClean(s) { return String(s || "").replace(/[\[\]]/g, "").replace(/\s+/g, " ").replace(/\s+([,.])/g, "$1").trim(); }
+async function locChapter(bi, c) {
+  var id = I18N.bibleId(), cc = id === "synodal" && bi === 18 ? synPs(c) : c, key = "ch:" + id + ":" + BK[bi].c + "." + cc, o = ld(key, null);
+  if (o && o.verses && o.verses.length) return { o: o, cc: cc };
+  var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 9000);
+  try {
+    var r = await fetch("https://api.getbible.net/v2/" + id + "/" + (bi + 1) + "/" + cc + ".json", { signal: ctl ? ctl.signal : undefined });
+    if (!r.ok) throw 0;
+    var d = await r.json(), vs = (d.verses || []).map(function (v) { return [v.verse, locClean(v.text)]; }).filter(function (v) { return v[1]; });
+    if (!vs.length) throw 0;
+    var bb = I18N.pack().bible;
+    o = { text: vs.map(function (v) { return v[1]; }).join(" "), verses: vs, copy: bb.n + ". " + _t("Public domain. Text via api.getbible.net.") };
+    sv(key, o); return { o: o, cc: cc };
+  } catch (e) { return null; } finally { clearTimeout(tm); }
+}
+async function loadText(b, c, verse, force) {
+  var bi0 = BK.indexOf(b);
+  if (!force && trPref() === "loc") {
+    var lg = I18N.lang, got = await locChapter(bi0, c);
+    if (!(cur.c === c && BK[cur.b] === b)) return;
+    if (got && lg === I18N.lang) {
+      var bb = I18N.pack().bible; putText(got.o, bb.n + " (" + bb.ab + ")", verse, lg);
+      if (got.cc !== c) { var h2 = $("#chapcard h2"); if (h2) h2.textContent = I18N.bn(bi0) + " " + c + " (" + got.cc + ")"; }
+      return;
+    }
+    /* Not reachable: fall back to the English KJV below. */
+    return loadText(b, c, verse, "kjv");
+  }
   var id = b.c + "." + c, yvKey = "ch:" + CFG.BIBLE_ID + ":" + id, want = id;
   var stillHere = function () { return cur.c === c && BK[cur.b] === b && want === id; };
   /* 1) YouVersion text saved by this or the earlier site */
@@ -683,7 +748,8 @@ async function loadText(b, c, verse) {
     } catch (e) { try { sessionStorage.setItem("yv", "off"); } catch (e2) {} }
   }
   /* 3) Public-domain fallback: KJV or WEB from bible-api.com */
-  var tr = trPref(), fk = "ch:" + tr + ":" + id, NAMES = { kjv: "King James Version", web: "World English Bible" };
+  var tr = force || trPref(); if (tr === "loc") tr = "kjv";
+  var fk = "ch:" + tr + ":" + id, NAMES = { kjv: "King James Version", web: "World English Bible" };
   var label = NAMES[tr] + " (" + tr.toUpperCase() + ")";
   var cached = ld(fk, null);
   /* v10: one-chapter books (Obadiah, Philemon, 2 John, 3 John, Jude) were saved by earlier versions with only verse 1,
@@ -714,15 +780,18 @@ async function loadText(b, c, verse) {
 function search() {
   var raw = $("#q").value.trim(), q = raw.toLowerCase(), h = "";
   if (q.length < 2) { $("#res").innerHTML = ""; return; }
-  var m = raw.match(/^((?:[1-3]\s*)?[A-Za-z][A-Za-z ]*?)\s+(\d{1,3})(?::(\d{1,3}))?/);
+  /* v12: book names also match in the current language ("Juan 3:16", "Псалтирь 23"). */
+  var bnl = function (i) { return I18N.bn(i).toLowerCase(); };
+  var m = raw.match(/^((?:[1-3][\s-]*)?[^\d\s:][^\d:]*?)\s+(\d{1,3})(?::(\d{1,3}))?/);
   if (m) {
     var nm = m[1].toLowerCase().replace(/\s+/g, " ").replace(/^psalm$/, "psalms");
-    var bi = BK.findIndex(function (b) { return b.n.toLowerCase() === nm || b.n.toLowerCase().indexOf(nm) === 0; });
+    var bi = BK.findIndex(function (b, i) { return b.n.toLowerCase() === nm || bnl(i) === nm; });
+    if (bi < 0) bi = BK.findIndex(function (b, i) { return b.n.toLowerCase().indexOf(nm) === 0 || bnl(i).indexOf(nm) === 0; });
     if (bi > -1 && +m[2] >= 1 && +m[2] <= BK[bi].ch) h += '<div class="row" style="margin:12px 0"><button class="btn" data-open="' + bi + ',' + m[2] + (m[3] ? "," + m[3] : "") + '">Read ' + esc(BK[bi].n + " " + m[2] + (m[3] ? ":" + m[3] : "")) + '</button></div>';
   }
-  var books = BK.map(function (b, i) { return b.n.toLowerCase().indexOf(q) > -1 ? '<button class="mini" style="margin:4px 4px 0 0" data-open="' + i + ',1">' + esc(b.n) + '</button>' : ""; }).join("");
+  var books = BK.map(function (b, i) { return b.n.toLowerCase().indexOf(q) > -1 || bnl(i).indexOf(q) > -1 ? '<button class="mini" style="margin:4px 4px 0 0" data-open="' + i + ',1">' + esc(b.n) + '</button>' : ""; }).join("");
   if (books) h += '<div style="margin:12px 0">' + books + '</div>';
-  var vs = ALL.concat(SL.map(function (v) { return [v[0], v[1]]; })).filter(function (v) { return v[1].toLowerCase().indexOf(q) > -1 || v[0].toLowerCase().indexOf(q) > -1; });
+  var vs = ALL.concat(SL.map(function (v) { return [v[0], v[1]]; })).filter(function (v) { var x = I18N.verse(v); return v[1].toLowerCase().indexOf(q) > -1 || v[0].toLowerCase().indexOf(q) > -1 || (x[3] && (x[1].toLowerCase().indexOf(q) > -1 || x[0].toLowerCase().indexOf(q) > -1)); });
   var seen = {}; vs = vs.filter(function (v) { if (seen[v[0]]) return false; seen[v[0]] = 1; return true; });
   h += vs.map(function (v) { return vcard(v); }).join("");
   $("#res").innerHTML = h || '<p class="small">No match yet. Try another word, a book name, or a passage like Psalm 23.</p>';
@@ -770,7 +839,7 @@ function rStudy() {
   s.innerHTML = '<p class="eyebrow">Learn</p><h1>Study <em>the Bible</em></h1><p class="lead">Compare translations, meet the people and places, and follow the story through time. Free, with no account.</p>' +
     '<nav class="snav" aria-label="Study sections"><button class="chip" data-sv="home" aria-pressed="' + (ST.v === "home") + '">Overview</button>' +
     SVIEWS.map(function (x) { return '<button class="chip" data-sv="' + x[0] + '" aria-pressed="' + (ST.v === x[0]) + '">' + x[1] + '</button>'; }).join("") + '</nav>' +
-    '<div id="stbody"></div>';
+    (ST.v !== "home" && ST.v !== "compare" ? enNote() : "") + '<div id="stbody"' + (ST.v !== "home" && ST.v !== "compare" ? enAttr() : "") + '></div>';
   var V = { home: stHome, compare: stCompare, people: stPeople, places: stPlaces, timeline: stTimeline, maps: stMaps, topics: stTopics };
   (V[ST.v] || stHome)();
   var on = $('.snav [aria-pressed="true"]'), nv = $(".snav");
@@ -984,11 +1053,12 @@ function rMore() {
     '<div class="sec"><h2>Journal</h2></div>' +
     '<div class="card mint"><p class="lbl" style="margin-top:0">Today\u2019s prompt</p><p class="enc" style="margin:4px 0 12px">' + esc(TODAY.q) + '</p>' +
     '<label class="sr" for="note">Journal entry</label><textarea id="note" placeholder="Write freely. Only you can see this."></textarea><div class="row mt"><button class="btn" id="addNote">' + ic("pen") + 'Save entry</button></div></div><div id="notes"></div>' +
+    '<p class="hdr" id="langhdr">Language</p><div class="list"><button class="li" data-lang-open aria-labelledby="langhdr langcur"><span class="ic" style="background:#5856d6">' + GLOBE + '</span><span class="t"><b id="langcur" data-noi18n>' + esc(langName(I18N.lang)) + '</b><span data-noi18n>English \u00B7 Espa\u00F1ol \u00B7 Portugu\u00EAs \u00B7 \u0420\u0443\u0441\u0441\u043A\u0438\u0439 \u00B7 Fran\u00E7ais</span></span>' + ic("chev").replace("<svg", '<svg class="chev"') + '</button></div>' +
     '<p class="hdr">Appearance</p><div class="list"><div class="li static wrap"><div class="segc full" role="group" aria-label="Appearance">' +
     [["light", "Light", "sun"], ["dark", "Dark", "moon"], ["system", "System", "half"]].map(function (o) { return '<button data-theme="' + o[0] + '" aria-pressed="' + (th === o[0]) + '">' + ic(o[2]) + o[1] + '</button>'; }).join("") + '</div></div></div>' +
     '<p class="foot">System follows your phone\u2019s Light or Dark setting.</p>' +
 
-    '<p class="hdr" id="vhdr">Voice</p><div class="list" role="radiogroup" aria-labelledby="vhdr">' + VOICES.map(function (v) {
+    '<p class="hdr" id="vhdr">Voice</p>' + (I18N.lang === "en" ? "" : '<p class="foot" style="margin:-2px 16px 10px">Read-aloud in this language uses your device\u2019s voice.</p>') + '<div class="list" role="radiogroup" aria-labelledby="vhdr">' + VOICES.map(function (v) {
       var on = v.id === vid;
       return '<div class="li static vrow"><label><input type="radio" name="voice" value="' + v.id + '"' + (on ? " checked" : "") + '>' +
         '<span class="avatar" style="background:' + v.c + '" aria-hidden="true">' + (v.id === "device" ? ic("wave").replace("<svg", '<svg width="16" height="16"') : v.n[0]) + '</span>' +
@@ -1027,7 +1097,7 @@ function rMore() {
   $("#remOn").onchange = function () { remind(this.checked); };
   $("#muOn").onchange = function () { setMusic(this.checked); };
   $("#muVol").oninput = function () { this.style.setProperty("--p", this.value + "%"); MU.setVol(this.value / 100); };
-  $$('input[name="voice"]').forEach(function (r) { r.onchange = function () { if (!PREMIUM.voiceAllowed(this.value)) { PREMIUM.showPaywall("voices.extra"); var c = $('input[name="voice"][value="' + voiceId() + '"]'); if (c) c.checked = true; return; } sv("voice", this.value); var l = $("#vlabel"); if (l) l.textContent = "Voice: " + voiceName(this.value); toast("Voice: " + voiceName(this.value)); }; });
+  $$('input[name="voice"]').forEach(function (r) { r.onchange = function () { if (!PREMIUM.voiceAllowed(this.value)) { PREMIUM.showPaywall("voices.extra"); var c = $('input[name="voice"][value="' + voiceId() + '"]'); if (c) c.checked = true; return; } sv("voice", this.value); var l = $("#vlabel"); if (l && I18N.lang === "en") l.textContent = "Voice: " + voiceName(this.value); toast("Voice: " + voiceName(this.value)); }; });
   $("#remTime").onchange = function () { var r = ld("remind", { on: false, time: "08:00" }); r.time = this.value || "08:00"; sv("remind", r); if (r.on) remind(true); };
   draw();
 }
@@ -1035,12 +1105,12 @@ function draw() {
   if (!$("#favs")) return;
   var f = ld("favs", []);
   $("#favs").innerHTML = f.length ? f.map(function (x) {
-    return '<div class="card"><p class="vref">' + esc(x.r) + '</p><p class="verse">\u201C' + esc(x.t) + '\u201D</p><div class="row"><button class="mini" data-share="' + esc(x.r) + '" data-text="' + esc(x.t) + '">' + ic("share") + 'Share</button><button class="mini" data-rm="' + esc(x.r) + '">Remove</button></div></div>';
+    return '<div class="card"><p class="vref">' + esc(I18N.refL(x.r)) + '</p><p class="verse">\u201C' + esc(x.t) + '\u201D</p><div class="row"><button class="mini" data-share="' + esc(x.r) + '" data-text="' + esc(x.t) + '">' + ic("share") + 'Share</button><button class="mini" data-rm="' + esc(x.r) + '">Remove</button></div></div>';
   }).join("") : '<div class="card"><p class="small" style="margin:0">No saved verses yet. Tap Save on any verse to keep it here.</p></div>';
   var H = ld("hl", {}), ks = Object.keys(H).filter(function (k) { return hlRef(k); }).sort(function (a, b) { return (H[b].d || 0) - (H[a].d || 0); });
   $("#hls").innerHTML = ks.length ? ks.map(function (k) {
     var h = H[k], o = hlRef(k);
-    return '<div class="card hlcard"><p class="vref">' + (h.c ? '<span class="dotc hl-' + h.c + '" role="img" aria-label="' + hlName(h.c) + ' highlight"></span>' : '') + esc(h.r) + (h.tr ? ' (' + esc(h.tr) + ')' : '') + '</p>' +
+    return '<div class="card hlcard"><p class="vref">' + (h.c ? '<span class="dotc hl-' + h.c + '" role="img" aria-label="' + hlName(h.c) + ' highlight"></span>' : '') + esc(I18N.refL(h.r)) + (h.tr ? ' (' + esc(h.tr) + ')' : '') + '</p>' +
       (h.t ? '<p class="verse">\u201C' + esc(h.t) + '\u201D</p>' : '') + (h.n ? '<p class="hnote"><span class="sr">Your note: </span>' + esc(h.n) + '</p>' : '') +
       '<div class="row"><button class="mini" data-hledit="' + o.b + ',' + o.c + ',' + o.v + '" aria-label="Open ' + esc(h.r) + ' to edit">' + ic("pen") + 'Open</button>' +
       (h.t ? '<button class="mini" data-share="' + esc(h.r) + '" data-text="' + esc(h.t) + '">' + ic("share") + 'Share</button>' : '') +
@@ -1060,7 +1130,7 @@ async function remind(on) {
     var p = await LN.requestPermissions();
     if (p.display !== "granted") { toast("Notifications are turned off in Settings."); $("#remOn").checked = false; return; }
     var hm = (r.time || "08:00").split(":"), v = devFor(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
-    await LN.schedule({ notifications: [{ id: 1, title: "A quiet minute", body: "\u201C" + v.v.slice(0, 90) + (v.v.length > 90 ? "\u2026" : "") + "\u201D " + v.r, schedule: { on: { hour: +hm[0], minute: +hm[1] }, repeats: true, allowWhileIdle: true } }] });
+    await LN.schedule({ notifications: [{ id: 1, title: _t("A quiet minute"), body: "\u201C" + v.v.slice(0, 90) + (v.v.length > 90 ? "\u2026" : "") + "\u201D " + v.r, schedule: { on: { hour: +hm[0], minute: +hm[1] }, repeats: true, allowWhileIdle: true } }] });
     r.on = true; sv("remind", r); toast("Reminder set for " + r.time);
   } catch (e) { toast("Could not set the reminder."); }
 }
@@ -1180,6 +1250,7 @@ var NAMES = { home: "Home", sleep: "Sleep", pray: "Pray", bible: "Bible", study:
 function navSync() {
   var t = $(".nb-title"); if (!t) return;
   var sec = $("#" + curTab), h = sec && $("h1", sec);
+  if (h && I18N.lang !== "en") I18N.run(h);
   t.textContent = h ? h.textContent : NAMES[curTab] || "";
   onScroll();
 }
@@ -1221,6 +1292,45 @@ function welcome() {
   setTimeout(function () { var b = $("#wgo"); if (b) b.focus(); }, 50);
 }
 
+/* ---------- LANGUAGE (v12): globe pill in the top bar and a row in More open the picker ---------- */
+var GLOBE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4"/><path d="M12 2.8a14 14 0 0 1 3.6 9.2A14 14 0 0 1 12 21.2 14 14 0 0 1 8.4 12 14 14 0 0 1 12 2.8Z"/></svg>';
+function langName(l) { var x = I18N.langs.find(function (y) { return y[0] === l; }); return x ? x[1] : l; }
+function langUi() {
+  $$(".lcode").forEach(function (e) { e.textContent = I18N.lang.toUpperCase(); });
+  $$(".lpill").forEach(function (b) { b.setAttribute("aria-label", "Language"); b.title = langName(I18N.lang); });
+}
+var LANGRET = null;
+function langPicker() {
+  langClose(true); LANGRET = document.activeElement;
+  var w = document.createElement("div");
+  w.className = "lmodal"; w.id = "langm"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-labelledby", "langt");
+  w.innerHTML = '<div class="lm"><div class="lglobe" aria-hidden="true">' + GLOBE + '</div><h2 id="langt">Select language</h2><div class="lopts">' +
+    I18N.langs.map(function (l) { return '<button class="lopt" data-setlang="' + l[0] + '" lang="' + l[0] + '" aria-pressed="' + (l[0] === I18N.lang) + '" data-noi18n>' + l[1] + '</button>'; }).join("") +
+    '</div><button class="lcancel" data-langclose>Cancel</button></div>';
+  document.body.appendChild(w);
+  w.addEventListener("click", function (e) { if (e.target === w) langClose(); });
+  w.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { e.preventDefault(); langClose(); return; }
+    if (e.key === "Tab") { var f = $$("button", w), a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+  });
+  requestAnimationFrame(function () { w.classList.add("on"); var on = $('[aria-pressed="true"]', w) || $("button", w); if (on) on.focus({ preventScroll: true }); });
+}
+function langClose(now_) {
+  var w = $("#langm"); if (!w) return;
+  w.removeAttribute("id"); w.classList.remove("on");
+  if (now_) w.remove(); else setTimeout(function () { w.remove(); }, 220);
+  if (LANGRET && LANGRET.focus && document.body.contains(LANGRET)) LANGRET.focus({ preventScroll: true }); LANGRET = null;
+}
+/* Re-render in the new language; the English originals stay in the DOM pass, so nothing else needs to change. */
+I18N.onChange(function () {
+  TODAY = devFor(now); langUi(); flipUi(); musicUi();
+  if (!curTab) return;
+  var y = scrollY, onCh = curTab === "bible" && cur.c ? cur.c : 0;
+  R[curTab](); themeColor(); navSync();
+  if (onCh) open_(cur.b, onCh); else scrollTo(0, Math.min(y, document.documentElement.scrollHeight));
+  haptic();
+});
+
 /* ---------- ROUTER ---------- */
 var R = { home: rHome, sleep: rSleep, pray: function () { rPray(); }, bible: rBible, study: rStudy, more: rMore }, curTab = null;
 function show(t, focus) {
@@ -1256,7 +1366,7 @@ document.addEventListener("click", function (e) {
   if (D.mood) { $("#feel").value = D.mood; respond(); return; }
   if (D.save) { var f = ld("favs", []); if (!f.some(function (x) { return x.r === D.save; })) { f.push({ r: D.save, t: D.text }); sv("favs", f); } haptic(); toast("Saved to your verses"); return; }
   if (D.share) {
-    var s = "\u201C" + D.text + "\u201D \u2014 " + D.share + "\nShared from The Bible Companion";
+    var s = "\u201C" + D.text + "\u201D \u2014 " + D.share + "\n" + _t("Shared from The Bible Companion");
     var c = cap();
     if (c && c.Plugins.Share) c.Plugins.Share.share({ text: s }).catch(function () {});
     else if (navigator.share) navigator.share({ text: s }).catch(function () {});
@@ -1264,16 +1374,19 @@ document.addEventListener("click", function (e) {
     return;
   }
   if (D.rm) { sv("favs", ld("favs", []).filter(function (x) { return x.r !== D.rm; })); draw(); toast("Removed"); return; }
-  if (D.dn !== undefined) { if (!confirm("Delete this journal entry?")) return; var nt = ld("notes", []); nt.splice(+D.dn, 1); sv("notes", nt); draw(); return; }
-  if (D.say) { if (b.getAttribute("aria-pressed") === "true") return stopSpeech(); playLines([D.say], { title: D.title || "Read aloud" }, b); return; }
-  if (D.speak) { if (b.getAttribute("aria-pressed") === "true") return stopSpeech(); playLines(prayerSpeech(P[+D.speak]), { gap: 1600, title: P[+D.speak].n }, b); return; }
+  if (D.dn !== undefined) { if (!confirm(_t("Delete this journal entry?"))) return; var nt = ld("notes", []); nt.splice(+D.dn, 1); sv("notes", nt); draw(); return; }
+  if (D.say) { if (b.getAttribute("aria-pressed") === "true") return stopSpeech(); playLines([D.say], { title: D.title || "Read aloud", lang: D.lang }, b); return; }
+  if (D.speak) { if (b.getAttribute("aria-pressed") === "true") return stopSpeech(); var pp = prL(+D.speak); playLines(prayerSpeech(pp), { gap: 1600, title: pp.n, lang: pp.loc ? I18N.lang : "" }, b); return; }
+  if (D.langOpen !== undefined) { langPicker(); return; }
+  if (D.setlang) { var nl = D.setlang; I18N.set(nl, function (ok) { langClose(); if (!ok) toast(navigator.onLine ? "Could not load that language. Please try again." : "You are offline. Connect once to add this language."); }); return; }
+  if (D.langclose !== undefined) { langClose(); return; }
   if (D.p) { rPray(+D.p); return; }
   if (D.pback !== undefined) { stopSpeech(); rPray(); scrollTo(0, 0); return; }
   if (D.mins !== undefined) { if (+D.mins > 15 && !PREMIUM.isPremium("sleep.long")) { PREMIUM.showPaywall("sleep.long"); return; } sleepMins = +D.mins; styleSeg(); return; }
   if (b.id === "sleepPlay") {
-    if (SP.id && b.getAttribute("aria-label") === "Stop") { stopSpeech(); return; }
-    playLines(sleepLines(), { loop: sleepMins > 0, mins: sleepMins, gap: 2200, title: "Bedtime wind-down", nobar: true });
-    b.innerHTML = ic("stop"); b.setAttribute("aria-label", "Stop"); return;
+    if (SP.id && b.dataset.on) { stopSpeech(); return; }
+    playLines(sleepLines(), { loop: sleepMins > 0, mins: sleepMins, gap: 2200, title: "Bedtime wind-down", nobar: true, lang: I18N.lang });
+    b.innerHTML = ic("stop"); b.setAttribute("aria-label", "Stop"); b.dataset.on = "1"; return;
   }
   if (D.hlc !== undefined) { var hb = $("#hlbox"); if (!hb) return; var hv = +hb.dataset.v; if (hlSet(hv, { c: D.hlc })) { haptic(); toast(D.hlc ? hlName(D.hlc) + " highlight" : "Color removed"); hlOpen(hv); var fb = $('[data-hlc="' + D.hlc + '"]', $("#hlbox")); if (fb && !fb.disabled) fb.focus({ preventScroll: true }); } return; }
   if (D.hlsave !== undefined) { var hb2 = $("#hlbox"); if (!hb2) return; var hv2 = +hb2.dataset.v, nt2 = ($("#hlnote").value || "").trim().slice(0, 500); if (hlSet(hv2, { n: nt2 })) { toast(nt2 ? "Note saved" : "Note cleared"); hlClose(true); } return; }
@@ -1307,6 +1420,8 @@ document.addEventListener("click", function (e) {
     return '<li><button data-t="' + t[0] + '">' + tic(t[0]) + '<span>' + t[1] + '</span></button></li>';
   }).join("");
   if ("speechSynthesis" in window) { try { speechSynthesis.getVoices(); } catch (e) {} }
+  $$(".lpill").forEach(function (b) { if (!$("svg", b)) b.insertAdjacentHTML("afterbegin", GLOBE); });
+  langUi();
   loadManifest();
   musicUi();
   if (window.matchMedia) { var mq = matchMedia("(prefers-color-scheme: dark)"); var f = function () { themeColor(); flipUi(); }; if (mq.addEventListener) mq.addEventListener("change", f); else if (mq.addListener) mq.addListener(f); }

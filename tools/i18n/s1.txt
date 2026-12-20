@@ -1,0 +1,593 @@
+en: Home
+es: Inicio
+pt: Início
+ru: Главная
+fr: Accueil
+
+en: Sleep
+es: Dormir
+pt: Dormir
+ru: Сон
+fr: Sommeil
+
+en: Pray
+es: Orar
+pt: Orar
+ru: Молитва
+fr: Prier
+
+en: Bible
+es: Biblia
+pt: Bíblia
+ru: Библия
+fr: Bible
+
+en: Study
+es: Estudio
+pt: Estudo
+ru: Изучение
+fr: Étude
+
+en: More
+es: Más
+pt: Mais
+ru: Ещё
+fr: Plus
+
+en: Main
+es: Principal
+pt: Principal
+ru: Основное меню
+fr: Principal
+
+en: Skip to content
+es: Ir al contenido
+pt: Ir para o conteúdo
+ru: Перейти к содержанию
+fr: Aller au contenu
+
+en: Get help now
+es: Pedir ayuda ahora
+pt: Pedir ajuda agora
+ru: Получить помощь сейчас
+fr: Obtenir de l’aide maintenant
+
+en: Switch to night mode
+es: Cambiar a modo noche
+pt: Mudar para o modo noite
+ru: Включить ночной режим
+fr: Passer en mode nuit
+
+en: Switch to day mode
+es: Cambiar a modo día
+pt: Mudar para o modo dia
+ru: Включить дневной режим
+fr: Passer en mode jour
+
+en: Turn music off
+es: Apagar la música
+pt: Desligar a música
+ru: Выключить музыку
+fr: Couper la musique
+
+en: Turn music on
+es: Encender la música
+pt: Ligar a música
+ru: Включить музыку
+fr: Activer la musique
+
+en: Stop reading
+es: Dejar de leer
+pt: Parar a leitura
+ru: Остановить чтение
+fr: Arrêter la lecture
+
+en: Now playing
+es: Reproduciendo
+pt: Tocando agora
+ru: Сейчас звучит
+fr: En cours de lecture
+
+en: Read aloud
+es: Lectura en voz alta
+pt: Leitura em voz alta
+ru: Чтение вслух
+fr: Lecture à voix haute
+
+en: Device voice
+es: Voz del dispositivo
+pt: Voz do dispositivo
+ru: Голос устройства
+fr: Voix de l’appareil
+
+en: Language
+es: Idioma
+pt: Idioma
+ru: Язык
+fr: Langue
+
+en: Select language
+es: Elige el idioma
+pt: Escolha o idioma
+ru: Выберите язык
+fr: Choisir la langue
+
+en: Cancel
+es: Cancelar
+pt: Cancelar
+ru: Отмена
+fr: Annuler
+
+en: Available in English for now
+es: Disponible en inglés por ahora
+pt: Disponível em inglês por enquanto
+ru: Пока доступно только на английском
+fr: Disponible en anglais pour le moment
+
+en: Read-aloud in this language uses your device’s voice.
+es: En este idioma, la lectura en voz alta usa la voz de tu dispositivo.
+pt: Neste idioma, a leitura em voz alta usa a voz do seu dispositivo.
+ru: На этом языке чтение вслух использует голос вашего устройства.
+fr: Dans cette langue, la lecture à voix haute utilise la voix de votre appareil.
+
+en: You are not alone today. Take a quiet moment here.
+es: Hoy no estás solo. Tómate aquí un momento de calma.
+pt: Você não está sozinho hoje. Tire um momento de calma aqui.
+ru: Сегодня вы не одни. Побудьте здесь минуту в тишине.
+fr: Vous n’êtes pas seul aujourd’hui. Prenez ici un moment de calme.
+
+en: Verse of the day
+es: Versículo del día
+pt: Versículo do dia
+ru: Стих дня
+fr: Verset du jour
+
+en: Reflection
+es: Reflexión
+pt: Reflexão
+ru: Размышление
+fr: Réflexion
+
+en: Prayer
+es: Oración
+pt: Oração
+ru: Молитва
+fr: Prière
+
+en: Ask yourself
+es: Pregúntate
+pt: Pergunte a si mesmo
+ru: Спросите себя
+fr: Demandez-vous
+
+en: Save
+es: Guardar
+pt: Salvar
+ru: Сохранить
+fr: Garder
+
+en: Share
+es: Compartir
+pt: Compartilhar
+ru: Поделиться
+fr: Partager
+
+en: Listen
+es: Escuchar
+pt: Ouvir
+ru: Слушать
+fr: Écouter
+
+en: Stop
+es: Detener
+pt: Parar
+ru: Стоп
+fr: Arrêter
+
+en: Journal
+es: Diario
+pt: Diário
+ru: Дневник
+fr: Journal
+
+en: Choose a feeling, or write in your own words.
+es: Elige un sentimiento o escríbelo con tus palabras.
+pt: Escolha um sentimento ou escreva com suas palavras.
+ru: Выберите чувство или напишите своими словами.
+fr: Choisissez un sentiment, ou écrivez avec vos mots.
+
+en: How are you feeling today?
+es: ¿Cómo te sientes hoy?
+pt: Como você está se sentindo hoje?
+ru: Как вы себя чувствуете сегодня?
+fr: Comment vous sentez-vous aujourd’hui ?
+
+en: For example: I feel anxious and overwhelmed
+es: Por ejemplo: me siento ansioso y agobiado
+pt: Por exemplo: estou ansioso e sobrecarregado
+ru: Например: мне тревожно, и я перегружен
+fr: Par exemple : je me sens anxieux et dépassé
+
+en: Find Scripture
+es: Buscar en la Escritura
+pt: Encontrar na Escritura
+ru: Найти в Писании
+fr: Trouver dans l’Écriture
+
+en: You can call or text 988 any time in the US to reach the Suicide & Crisis Lifeline.
+es: En EE. UU. puedes llamar o escribir al 988 a cualquier hora para hablar con la Línea de Prevención del Suicidio y Crisis.
+pt: Nos EUA, você pode ligar ou mandar mensagem para o 988 a qualquer hora e falar com a Linha de Prevenção ao Suicídio e Crise. No Brasil, ligue 188 (CVV).
+ru: В США можно в любое время позвонить или написать на номер 988, линию помощи при суицидальных мыслях и кризисах. В других странах обратитесь в местную службу экстренной помощи.
+fr: Aux États-Unis, vous pouvez appeler ou écrire au 988 à toute heure pour joindre la ligne d’écoute Suicide & Crise. En France, appelez le 3114.
+
+en: Call 988
+es: Llamar al 988
+pt: Ligar para 988
+ru: Позвонить 988
+fr: Appeler le 988
+
+en: Text 988
+es: Escribir al 988
+pt: Mensagem para 988
+ru: Написать на 988
+fr: Écrire au 988
+
+en: Call 911
+es: Llamar al 911
+pt: Ligar para 911
+ru: Позвонить 911
+fr: Appeler le 911
+
+en: An open Bible in morning light
+es: Una Biblia abierta con la luz de la mañana
+pt: Uma Bíblia aberta na luz da manhã
+ru: Открытая Библия в утреннем свете
+fr: Une Bible ouverte dans la lumière du matin
+
+en: Write a few words or choose a feeling above.
+es: Escribe unas palabras o elige un sentimiento arriba.
+pt: Escreva algumas palavras ou escolha um sentimento acima.
+ru: Напишите несколько слов или выберите чувство выше.
+fr: Écrivez quelques mots ou choisissez un sentiment ci-dessus.
+
+en: I hold your words gently. Here is some Scripture for a heavy day.
+es: Recibo tus palabras con cuidado. Aquí tienes algo de la Escritura para un día pesado.
+pt: Recebo suas palavras com carinho. Aqui está um pouco da Escritura para um dia pesado.
+ru: Я бережно принимаю ваши слова. Вот несколько мест из Писания для тяжёлого дня.
+fr: J’accueille vos mots avec douceur. Voici quelques passages de l’Écriture pour une journée lourde.
+
+en: For when you feel
+es: Para cuando sientes
+pt: Para quando você sente
+ru: Когда на душе
+fr: Quand vous ressentez :
+
+en: Anxiety
+es: Ansiedad
+pt: Ansiedade
+ru: Тревога
+fr: Anxiété
+
+en: Peace
+es: Paz
+pt: Paz
+ru: Покой
+fr: Paix
+
+en: Stress
+es: Estrés
+pt: Estresse
+ru: Стресс
+fr: Stress
+
+en: Fear
+es: Miedo
+pt: Medo
+ru: Страх
+fr: Peur
+
+en: Grief
+es: Duelo
+pt: Luto
+ru: Горе
+fr: Deuil
+
+en: Anger
+es: Enojo
+pt: Raiva
+ru: Гнев
+fr: Colère
+
+en: Hope
+es: Esperanza
+pt: Esperança
+ru: Надежда
+fr: Espérance
+
+en: Gratitude
+es: Gratitud
+pt: Gratidão
+ru: Благодарность
+fr: Gratitude
+
+en: Loneliness
+es: Soledad
+pt: Solidão
+ru: Одиночество
+fr: Solitude
+
+en: Peace in Chaos
+es: Paz en medio del caos
+pt: Paz no meio do caos
+ru: Мир среди хаоса
+fr: La paix dans le chaos
+
+en: Five days. Two quiet minutes each.
+es: Cinco días. Dos minutos de calma cada uno.
+pt: Cinco dias. Dois minutos de calma em cada um.
+ru: Пять дней. По две тихих минуты.
+fr: Cinq jours. Deux minutes de calme chacun.
+
+en: Calm for anxious days
+es: Calma para días de ansiedad
+pt: Calma para dias de ansiedade
+ru: Спокойствие в тревожные дни
+fr: Du calme pour les jours d’anxiété
+
+en: Seven days of gentle words for a busy mind.
+es: Siete días de palabras suaves para una mente agitada.
+pt: Sete dias de palavras suaves para uma mente agitada.
+ru: Семь дней добрых слов для беспокойного ума.
+fr: Sept jours de mots doux pour un esprit agité.
+
+en: Comfort in grief
+es: Consuelo en el duelo
+pt: Consolo no luto
+ru: Утешение в горе
+fr: Réconfort dans le deuil
+
+en: Seven days to sit gently with loss.
+es: Siete días para acompañar con calma una pérdida.
+pt: Sete dias para acolher a perda com delicadeza.
+ru: Семь дней, чтобы бережно прожить утрату.
+fr: Sept jours pour vivre la perte avec douceur.
+
+en: Hold on to hope
+es: Aférrate a la esperanza
+pt: Segure firme a esperança
+ru: Держитесь за надежду
+fr: Garder l’espérance
+
+en: Seven days of quiet hope for uncertain times.
+es: Siete días de esperanza serena para tiempos inciertos.
+pt: Sete dias de esperança serena para tempos incertos.
+ru: Семь дней тихой надежды в неспокойное время.
+fr: Sept jours d’espérance paisible pour les temps incertains.
+
+en: Journey progress
+es: Progreso del camino
+pt: Progresso da jornada
+ru: Прогресс пути
+fr: Progression du parcours
+
+en: Journal prompt
+es: Para tu diario
+pt: Para o seu diário
+ru: Вопрос для дневника
+fr: Pour votre journal
+
+en: Your answer
+es: Tu respuesta
+pt: Sua resposta
+ru: Ваш ответ
+fr: Votre réponse
+
+en: Write here. It stays on this device.
+es: Escribe aquí. Se queda en este dispositivo.
+pt: Escreva aqui. Fica neste dispositivo.
+ru: Пишите здесь. Это останется на этом устройстве.
+fr: Écrivez ici. Cela reste sur cet appareil.
+
+en: Save again
+es: Guardar de nuevo
+pt: Salvar de novo
+ru: Сохранить снова
+fr: Enregistrer à nouveau
+
+en: Go at your own pace. There is no wrong way to do this.
+es: Ve a tu ritmo. No hay una manera equivocada de hacerlo.
+pt: Vá no seu ritmo. Não existe jeito errado de fazer isso.
+ru: Двигайтесь в своём темпе. Здесь нельзя ошибиться.
+fr: Allez à votre rythme. Il n’y a pas de mauvaise façon de faire.
+
+en: Tonight
+es: Esta noche
+pt: Esta noite
+ru: Сегодня вечером
+fr: Ce soir
+
+en: Rest easy
+es: Descansa en paz
+pt: Descanse tranquilo
+ru: Отдыхайте спокойно
+fr: Reposez-vous
+
+en: Slow down, breathe, and let Scripture be the last thing you hear today.
+es: Baja el ritmo, respira y deja que la Escritura sea lo último que escuches hoy.
+pt: Desacelere, respire e deixe a Escritura ser a última coisa que você ouve hoje.
+ru: Замедлитесь, вдохните и пусть Писание будет последним, что вы услышите сегодня.
+fr: Ralentissez, respirez, et laissez l’Écriture être la dernière chose que vous entendez aujourd’hui.
+
+en: Bedtime wind-down
+es: Calma antes de dormir
+pt: Calma antes de dormir
+ru: Спокойствие перед сном
+fr: Détente du soir
+
+en: A quiet goodnight
+es: Unas buenas noches tranquilas
+pt: Um boa-noite tranquilo
+ru: Тихой ночи
+fr: Une douce nuit
+
+en: A short wind-down, then calming verses read slowly in a natural voice, with soft music underneath.
+es: Un breve momento para relajarte y luego versículos tranquilos leídos despacio en voz alta, con música suave de fondo.
+pt: Um breve momento para relaxar e depois versículos tranquilos lidos devagar em voz alta, com música suave ao fundo.
+ru: Короткое расслабление, затем успокаивающие стихи, неспешно прочитанные вслух, под тихую музыку.
+fr: Un court moment pour se détendre, puis des versets apaisants lus lentement à voix haute, sur une musique douce.
+
+en: Stop after
+es: Detener después de
+pt: Parar depois de
+ru: Остановить через
+fr: Arrêter après
+
+en: When finished
+es: Al terminar
+pt: Ao terminar
+ru: По окончании
+fr: À la fin
+
+en: Play bedtime wind-down
+es: Reproducir la calma antes de dormir
+pt: Tocar a calma antes de dormir
+ru: Включить спокойствие перед сном
+fr: Lancer la détente du soir
+
+en: Background music
+es: Música de fondo
+pt: Música de fundo
+ru: Фоновая музыка
+fr: Musique de fond
+
+en: Verses for the night
+es: Versículos para la noche
+pt: Versículos para a noite
+ru: Стихи на ночь
+fr: Versets pour la nuit
+
+en: Before you sleep
+es: Antes de dormir
+pt: Antes de dormir
+ru: Перед сном
+fr: Avant de dormir
+
+en: Set your phone down and let your shoulders drop.
+es: Deja el teléfono y relaja los hombros.
+pt: Deixe o celular de lado e solte os ombros.
+ru: Отложите телефон и расслабьте плечи.
+fr: Posez votre téléphone et relâchez vos épaules.
+
+en: Breathe in slowly. And breathe out slowly.
+es: Inhala despacio. Y exhala despacio.
+pt: Inspire devagar. E expire devagar.
+ru: Медленно вдохните. И медленно выдохните.
+fr: Inspirez lentement. Et expirez lentement.
+
+en: Whatever happened today is finished. You did what you could. Now you can rest.
+es: Lo que haya pasado hoy ya terminó. Hiciste lo que pudiste. Ahora puedes descansar.
+pt: O que quer que tenha acontecido hoje já passou. Você fez o que pôde. Agora pode descansar.
+ru: Что бы ни случилось сегодня, это уже позади. Вы сделали, что могли. Теперь можно отдохнуть.
+fr: Ce qui s’est passé aujourd’hui est terminé. Vous avez fait ce que vous pouviez. Maintenant, vous pouvez vous reposer.
+
+en: God is awake, so you do not have to be. Let Him keep watch tonight.
+es: Dios está despierto, así que tú no necesitas estarlo. Deja que Él vele esta noche.
+pt: Deus está acordado, então você não precisa estar. Deixe que Ele vigie esta noite.
+ru: Бог не спит, поэтому вам не нужно бодрствовать. Пусть Он охраняет вас этой ночью.
+fr: Dieu veille, vous n’avez donc pas besoin de veiller. Laissez-Le monter la garde cette nuit.
+
+en: Sleep well.
+es: Que duermas bien.
+pt: Durma bem.
+ru: Спокойной ночи.
+fr: Dormez bien.
+
+en: Goodnight. Rest well.
+es: Buenas noches. Descansa bien.
+pt: Boa noite. Descanse bem.
+ru: Спокойной ночи. Хорошего отдыха.
+fr: Bonne nuit. Reposez-vous bien.
+
+en: Guided prayer
+es: Oración guiada
+pt: Oração guiada
+ru: Молитва с подсказками
+fr: Prière guidée
+
+en: Two quiet minutes. Read along or listen. Your own words are always welcome.
+es: Dos minutos de calma. Lee o escucha. Tus propias palabras siempre son bienvenidas.
+pt: Dois minutos de calma. Leia junto ou ouça. Suas próprias palavras são sempre bem-vindas.
+ru: Две тихие минуты. Читайте или слушайте. Ваши собственные слова всегда уместны.
+fr: Deux minutes de calme. Lisez ou écoutez. Vos propres mots sont toujours les bienvenus.
+
+en: A quiet minute
+es: Un minuto de calma
+pt: Um minuto de calma
+ru: Тихая минута
+fr: Une minute de calme
+
+en: Breathe, read one verse, and receive peace.
+es: Respira, lee un versículo y recibe la paz.
+pt: Respire, leia um versículo e receba a paz.
+ru: Вдохните, прочитайте один стих и примите мир.
+fr: Respirez, lisez un verset et recevez la paix.
+
+en: Begin
+es: Comenzar
+pt: Começar
+ru: Начать
+fr: Commencer
+
+en: Write to God in your own words. It is saved to your journal on this device.
+es: Escríbele a Dios con tus palabras. Se guarda en tu diario en este dispositivo.
+pt: Escreva para Deus com suas palavras. Fica salvo no seu diário neste dispositivo.
+ru: Напишите Богу своими словами. Это сохранится в вашем дневнике на этом устройстве.
+fr: Écrivez à Dieu avec vos mots. C’est enregistré dans votre journal sur cet appareil.
+
+en: Your prayer
+es: Tu oración
+pt: Sua oração
+ru: Ваша молитва
+fr: Votre prière
+
+en: Dear God…
+es: Querido Dios…
+pt: Querido Deus…
+ru: Дорогой Бог…
+fr: Cher Dieu…
+
+en: Save prayer
+es: Guardar oración
+pt: Salvar oração
+ru: Сохранить молитву
+fr: Enregistrer la prière
+
+en: Write something first.
+es: Primero escribe algo.
+pt: Escreva algo primeiro.
+ru: Сначала напишите что-нибудь.
+fr: Écrivez d’abord quelque chose.
+
+en: Prayer saved to your journal
+es: Oración guardada en tu diario
+pt: Oração salva no seu diário
+ru: Молитва сохранена в дневнике
+fr: Prière enregistrée dans votre journal
+
+en: Prayers
+es: Oraciones
+pt: Orações
+ru: Молитвы
+fr: Prières
+
+en: Guided prayer · 2 min
+es: Oración guiada · 2 min
+pt: Oração guiada · 2 min
+ru: Молитва с подсказками · 2 мин
+fr: Prière guidée · 2 min
+
+en: Write in my journal
+es: Escribir en mi diario
+pt: Escrever no meu diário
+ru: Написать в дневник
+fr: Écrire dans mon journal

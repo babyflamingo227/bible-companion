@@ -1,0 +1,551 @@
+en: Read
+es: Leer
+pt: Ler
+ru: Читать
+fr: Lire
+
+en: Choose a book and chapter, or search a word.
+es: Elige un libro y un capítulo, o busca una palabra.
+pt: Escolha um livro e um capítulo, ou pesquise uma palavra.
+ru: Выберите книгу и главу или найдите слово.
+fr: Choisissez un livre et un chapitre, ou cherchez un mot.
+
+en: Study tools
+es: Herramientas de estudio
+pt: Ferramentas de estudo
+ru: Инструменты изучения
+fr: Outils d’étude
+
+en: Compare KJV and WEB, people, places, timeline, maps and topics
+es: Comparar KJV y WEB, personas, lugares, cronología, mapas y temas
+pt: Comparar KJV e WEB, pessoas, lugares, linha do tempo, mapas e temas
+ru: Сравнение KJV и WEB, люди, места, хронология, карты и темы
+fr: Comparer KJV et WEB, personnages, lieux, chronologie, cartes et thèmes
+
+en: Continue reading
+es: Seguir leyendo
+pt: Continuar lendo
+ru: Продолжить чтение
+fr: Reprendre la lecture
+
+en: Book
+es: Libro
+pt: Livro
+ru: Книга
+fr: Livre
+
+en: Version
+es: Versión
+pt: Versão
+ru: Перевод
+fr: Version
+
+en: Chapters
+es: Capítulos
+pt: Capítulos
+ru: Главы
+fr: Chapitres
+
+en: Search
+es: Buscar
+pt: Pesquisar
+ru: Поиск
+fr: Rechercher
+
+en: Search a word, a book, or a passage like John 3:16
+es: Busca una palabra, un libro o un pasaje como Juan 3:16
+pt: Pesquise uma palavra, um livro ou uma passagem como João 3:16
+ru: Найдите слово, книгу или место, например Иоанн 3:16
+fr: Cherchez un mot, un livre ou un passage comme Jean 3:16
+
+en: KJV and WEB are public domain. Chapters you have read are saved on this device for offline reading.
+es: La Reina-Valera 1909, la KJV y la WEB son de dominio público. Los capítulos que has leído se guardan en este dispositivo para leerlos sin conexión.
+pt: A Almeida 1911, a KJV e a WEB são de domínio público. Os capítulos que você leu ficam salvos neste dispositivo para leitura offline.
+ru: Синодальный перевод, KJV и WEB находятся в общественном достоянии. Прочитанные главы сохраняются на этом устройстве для чтения без интернета.
+fr: La Louis Segond 1910, la KJV et la WEB sont dans le domaine public. Les chapitres que vous avez lus sont gardés sur cet appareil pour une lecture hors ligne.
+
+en: Loading
+es: Cargando
+pt: Carregando
+ru: Загрузка
+fr: Chargement
+
+en: Previous
+es: Anterior
+pt: Anterior
+ru: Назад
+fr: Précédent
+
+en: Next
+es: Siguiente
+pt: Próximo
+ru: Далее
+fr: Suivant
+
+en: Also available on Bible.com
+es: También disponible en Bible.com
+pt: Também disponível no Bible.com
+ru: Также доступно на Bible.com
+fr: Aussi disponible sur Bible.com
+
+en: Open chapter
+es: Abrir capítulo
+pt: Abrir capítulo
+ru: Открыть главу
+fr: Ouvrir le chapitre
+
+en: Verses from this chapter in the app
+es: Versículos de este capítulo en la app
+pt: Versículos deste capítulo no app
+ru: Стихи из этой главы в приложении
+fr: Versets de ce chapitre dans l’app
+
+en: The chapter is still loading.
+es: El capítulo todavía se está cargando.
+pt: O capítulo ainda está carregando.
+ru: Глава ещё загружается.
+fr: Le chapitre est encore en chargement.
+
+en: This chapter could not load right now. Use the Bible.com link below, or try again in a moment.
+es: Este capítulo no se pudo cargar ahora. Usa el enlace de Bible.com de abajo o inténtalo de nuevo en un momento.
+pt: Não foi possível carregar este capítulo agora. Use o link do Bible.com abaixo ou tente de novo daqui a pouco.
+ru: Сейчас не удалось загрузить главу. Воспользуйтесь ссылкой на Bible.com ниже или попробуйте чуть позже.
+fr: Ce chapitre n’a pas pu se charger pour l’instant. Utilisez le lien Bible.com ci-dessous, ou réessayez dans un instant.
+
+en: You are offline. Chapters you have read before are saved on this device.
+es: Estás sin conexión. Los capítulos que ya leíste están guardados en este dispositivo.
+pt: Você está offline. Os capítulos que você já leu estão salvos neste dispositivo.
+ru: Нет подключения к интернету. Ранее прочитанные главы сохранены на этом устройстве.
+fr: Vous êtes hors ligne. Les chapitres déjà lus sont gardés sur cet appareil.
+
+en: Not available
+es: No disponible
+pt: Indisponível
+ru: Недоступно
+fr: Indisponible
+
+en: Highlight color
+es: Color de resaltado
+pt: Cor do destaque
+ru: Цвет выделения
+fr: Couleur de surlignage
+
+en: Amber highlight
+es: Resaltado ámbar
+pt: Destaque âmbar
+ru: Янтарное выделение
+fr: Surlignage ambre
+
+en: Gold highlight
+es: Resaltado dorado
+pt: Destaque dourado
+ru: Золотое выделение
+fr: Surlignage doré
+
+en: Stone highlight
+es: Resaltado piedra
+pt: Destaque pedra
+ru: Серое выделение
+fr: Surlignage pierre
+
+en: No color
+es: Sin color
+pt: Sem cor
+ru: Без цвета
+fr: Sans couleur
+
+en: Note
+es: Nota
+pt: Nota
+ru: Заметка
+fr: Note
+
+en: A short note. It stays on this device.
+es: Una nota breve. Se queda en este dispositivo.
+pt: Uma nota curta. Fica neste dispositivo.
+ru: Короткая заметка. Останется на этом устройстве.
+fr: Une courte note. Elle reste sur cet appareil.
+
+en: Save note
+es: Guardar nota
+pt: Salvar nota
+ru: Сохранить заметку
+fr: Enregistrer la note
+
+en: Delete note
+es: Borrar nota
+pt: Apagar nota
+ru: Удалить заметку
+fr: Supprimer la note
+
+en: Close
+es: Cerrar
+pt: Fechar
+ru: Закрыть
+fr: Fermer
+
+en: Note saved
+es: Nota guardada
+pt: Nota salva
+ru: Заметка сохранена
+fr: Note enregistrée
+
+en: Note cleared
+es: Nota vaciada
+pt: Nota apagada
+ru: Заметка очищена
+fr: Note effacée
+
+en: Note deleted
+es: Nota borrada
+pt: Nota excluída
+ru: Заметка удалена
+fr: Note supprimée
+
+en: Color removed
+es: Color quitado
+pt: Cor removida
+ru: Цвет убран
+fr: Couleur retirée
+
+en: Removed
+es: Quitado
+pt: Removido
+ru: Удалено
+fr: Retiré
+
+en: Remove this highlight and its note?
+es: ¿Quitar este resaltado y su nota?
+pt: Remover este destaque e a nota dele?
+ru: Удалить это выделение и заметку к нему?
+fr: Retirer ce surlignage et sa note ?
+
+en: No match yet. Try another word, a book name, or a passage like Psalm 23.
+es: Aún no hay resultados. Prueba otra palabra, el nombre de un libro o un pasaje como Salmos 23.
+pt: Nenhum resultado ainda. Tente outra palavra, o nome de um livro ou uma passagem como Salmos 23.
+ru: Пока ничего не найдено. Попробуйте другое слово, название книги или место, например Псалтирь 23.
+fr: Aucun résultat pour l’instant. Essayez un autre mot, un nom de livre ou un passage comme Psaumes 23.
+
+en: Downloading a whole translation isn’t available in this browser. Chapters you read are still saved for offline reading.
+es: Este navegador no permite descargar una traducción completa. Los capítulos que lees se siguen guardando para leer sin conexión.
+pt: Este navegador não permite baixar uma tradução inteira. Os capítulos que você lê continuam salvos para leitura offline.
+ru: В этом браузере нельзя скачать перевод целиком. Прочитанные главы всё равно сохраняются для чтения без интернета.
+fr: Ce navigateur ne permet pas de télécharger une traduction entière. Les chapitres que vous lisez restent gardés pour une lecture hors ligne.
+
+en: Remove download
+es: Quitar descarga
+pt: Remover download
+ru: Удалить загрузку
+fr: Supprimer le téléchargement
+
+en: Pause
+es: Pausar
+pt: Pausar
+ru: Пауза
+fr: Pause
+
+en: Resume
+es: Reanudar
+pt: Retomar
+ru: Продолжить
+fr: Reprendre
+
+en: Download paused
+es: Descarga en pausa
+pt: Download pausado
+ru: Загрузка приостановлена
+fr: Téléchargement en pause
+
+en: Download paused. Resume anytime.
+es: Descarga en pausa. Reanúdala cuando quieras.
+pt: Download pausado. Retome quando quiser.
+ru: Загрузка приостановлена. Продолжите в любое время.
+fr: Téléchargement en pause. Reprenez quand vous voulez.
+
+en: Save every chapter on this device to read without a connection.
+es: Guarda todos los capítulos en este dispositivo para leer sin conexión.
+pt: Salve todos os capítulos neste dispositivo para ler sem conexão.
+ru: Сохраните все главы на этом устройстве, чтобы читать без интернета.
+fr: Gardez tous les chapitres sur cet appareil pour lire sans connexion.
+
+en: This browser could not open storage for the download.
+es: Este navegador no pudo abrir el almacenamiento para la descarga.
+pt: Este navegador não conseguiu abrir o armazenamento para o download.
+ru: Браузеру не удалось открыть хранилище для загрузки.
+fr: Ce navigateur n’a pas pu ouvrir le stockage pour le téléchargement.
+
+en: You are offline. Tap Resume when you are connected.
+es: Estás sin conexión. Toca Reanudar cuando te conectes.
+pt: Você está offline. Toque em Retomar quando estiver conectado.
+ru: Нет подключения. Нажмите «Продолжить», когда появится интернет.
+fr: Vous êtes hors ligne. Touchez Reprendre une fois connecté.
+
+en: The connection dropped, so the download paused. Tap Resume to continue.
+es: Se perdió la conexión y la descarga se pausó. Toca Reanudar para continuar.
+pt: A conexão caiu e o download foi pausado. Toque em Retomar para continuar.
+ru: Связь прервалась, загрузка приостановлена. Нажмите «Продолжить».
+fr: La connexion a été coupée, le téléchargement est en pause. Touchez Reprendre pour continuer.
+
+en: This device is out of storage space. Free up some space, then tap Resume.
+es: Este dispositivo se quedó sin espacio. Libera espacio y toca Reanudar.
+pt: Este dispositivo ficou sem espaço. Libere espaço e toque em Retomar.
+ru: На устройстве закончилось место. Освободите место и нажмите «Продолжить».
+fr: Cet appareil n’a plus d’espace. Libérez de la place, puis touchez Reprendre.
+
+en: @dlLoc
+es: La descarga completa sin conexión está disponible para la KJV y la WEB. Los capítulos de la Reina-Valera 1909 que lees se guardan en este dispositivo mientras lees.
+pt: O download completo offline está disponível para a KJV e a WEB. Os capítulos da Almeida 1911 que você lê ficam salvos neste dispositivo enquanto você lê.
+ru: Полная загрузка для чтения без интернета доступна для KJV и WEB. Главы Синодального перевода сохраняются на этом устройстве по мере чтения.
+fr: Le téléchargement complet hors ligne est disponible pour la KJV et la WEB. Les chapitres de la Louis Segond que vous lisez sont gardés sur cet appareil au fil de la lecture.
+
+en: @homeNote
+es: Los versículos destacados vienen de la Reina-Valera 1909 (dominio público). Si no se pueden cargar, se muestran en inglés (King James Version). Esta app no vende la Escritura ni cobra a nadie.
+pt: Os versículos em destaque vêm da Almeida 1911 (domínio público). Se não carregarem, aparecem em inglês (King James Version). Este app não vende a Escritura nem cobra de ninguém.
+ru: Избранные стихи взяты из Синодального перевода (общественное достояние). Если загрузить их не удаётся, они показываются на английском (King James Version). Приложение не продаёт Писание и ни с кого не берёт плату.
+fr: Les versets mis en avant viennent de la Louis Segond 1910 (domaine public). S’ils ne peuvent pas se charger, ils s’affichent en anglais (King James Version). Cette app ne vend pas l’Écriture et ne fait payer personne.
+
+en: Learn
+es: Aprender
+pt: Aprender
+ru: Узнавать
+fr: Apprendre
+
+en: Compare translations, meet the people and places, and follow the story through time. Free, with no account.
+es: Compara traducciones, conoce a las personas y los lugares, y sigue la historia a través del tiempo. Gratis y sin cuenta.
+pt: Compare traduções, conheça as pessoas e os lugares e acompanhe a história ao longo do tempo. Grátis, sem conta.
+ru: Сравнивайте переводы, знакомьтесь с людьми и местами и следите за историей во времени. Бесплатно, без учётной записи.
+fr: Comparez les traductions, découvrez les personnages et les lieux, et suivez l’histoire à travers le temps. Gratuit, sans compte.
+
+en: Study sections
+es: Secciones de estudio
+pt: Seções de estudo
+ru: Разделы изучения
+fr: Sections d’étude
+
+en: Overview
+es: Resumen
+pt: Visão geral
+ru: Обзор
+fr: Aperçu
+
+en: Compare
+es: Comparar
+pt: Comparar
+ru: Сравнить
+fr: Comparer
+
+en: People
+es: Personas
+pt: Pessoas
+ru: Люди
+fr: Personnages
+
+en: Places
+es: Lugares
+pt: Lugares
+ru: Места
+fr: Lieux
+
+en: Timeline
+es: Cronología
+pt: Linha do tempo
+ru: Хронология
+fr: Chronologie
+
+en: Maps
+es: Mapas
+pt: Mapas
+ru: Карты
+fr: Cartes
+
+en: Topics
+es: Temas
+pt: Temas
+ru: Темы
+fr: Thèmes
+
+en: KJV and WEB side by side, verse by verse
+es: KJV y WEB lado a lado, versículo por versículo
+pt: KJV e WEB lado a lado, versículo por versículo
+ru: KJV и WEB рядом, стих за стихом
+fr: KJV et WEB côte à côte, verset par verset
+
+en: The story in order, with approximate dates
+es: La historia en orden, con fechas aproximadas
+pt: A história em ordem, com datas aproximadas
+ru: История по порядку, с приблизительными датами
+fr: L’histoire dans l’ordre, avec des dates approximatives
+
+en: The Exodus, Israel in Jesus’ time, Paul’s journeys
+es: El Éxodo, Israel en tiempos de Jesús, los viajes de Pablo
+pt: O Êxodo, Israel no tempo de Jesus, as viagens de Paulo
+ru: Исход, Израиль во времена Иисуса, путешествия Павла
+fr: L’Exode, Israël au temps de Jésus, les voyages de Paul
+
+en: Descriptions are short summaries with Scripture references, so you can read each passage yourself. Dates are approximate and some are traditional or debated. Verse text is the King James Version and the World English Bible, both public domain.
+es: Las descripciones son resúmenes breves con referencias bíblicas, para que puedas leer cada pasaje por tu cuenta. Las fechas son aproximadas y algunas son tradicionales o debatidas. El texto de los versículos es de la King James Version y la World English Bible, ambas de dominio público.
+pt: As descrições são resumos curtos com referências bíblicas, para você ler cada passagem por conta própria. As datas são aproximadas e algumas são tradicionais ou discutidas. O texto dos versículos é da King James Version e da World English Bible, ambas de domínio público.
+ru: Описания — это краткие пересказы со ссылками на Писание, чтобы вы могли прочитать каждый отрывок сами. Даты приблизительные, некоторые основаны на предании или спорны. Тексты стихов взяты из King James Version и World English Bible, обе в общественном достоянии.
+fr: Les descriptions sont de courts résumés avec des références bibliques, pour que vous puissiez lire chaque passage vous-même. Les dates sont approximatives, et certaines sont traditionnelles ou débattues. Le texte des versets est celui de la King James Version et de la World English Bible, toutes deux dans le domaine public.
+
+en: Chapter
+es: Capítulo
+pt: Capítulo
+ru: Глава
+fr: Chapitre
+
+en: Verse
+es: Versículo
+pt: Versículo
+ru: Стих
+fr: Verset
+
+en: All
+es: Todos
+pt: Todos
+ru: Все
+fr: Tous
+
+en: King James Version (1611, revised 1769) and World English Bible (a modern public-domain update of the 1901 American Standard Version).
+es: King James Version (1611, revisada en 1769) y World English Bible (una actualización moderna y de dominio público de la American Standard Version de 1901). Ambas en inglés.
+pt: King James Version (1611, revisada em 1769) e World English Bible (uma atualização moderna e de domínio público da American Standard Version de 1901). Ambas em inglês.
+ru: King James Version (1611, редакция 1769 года) и World English Bible (современная обновлённая версия American Standard Version 1901 года, общественное достояние). Обе на английском.
+fr: King James Version (1611, révisée en 1769) et World English Bible (une mise à jour moderne, dans le domaine public, de l’American Standard Version de 1901). Toutes deux en anglais.
+
+en: This chapter could not load right now. Please try again in a moment.
+es: Este capítulo no se pudo cargar ahora. Inténtalo de nuevo en un momento.
+pt: Não foi possível carregar este capítulo agora. Tente de novo daqui a pouco.
+ru: Сейчас не удалось загрузить главу. Попробуйте чуть позже.
+fr: Ce chapitre n’a pas pu se charger pour l’instant. Réessayez dans un instant.
+
+en: You are offline. Translations you have downloaded in the Bible tab, and chapters you have compared before, work offline.
+es: Estás sin conexión. Las traducciones que descargaste en la pestaña Biblia y los capítulos que ya comparaste funcionan sin conexión.
+pt: Você está offline. As traduções que você baixou na aba Bíblia e os capítulos que já comparou funcionam offline.
+ru: Нет подключения. Переводы, скачанные во вкладке «Библия», и уже сравнённые главы доступны без интернета.
+fr: Vous êtes hors ligne. Les traductions téléchargées dans l’onglet Bible et les chapitres déjà comparés fonctionnent hors ligne.
+
+en: Not in this translation’s text.
+es: No está en el texto de esta traducción.
+pt: Não está no texto desta tradução.
+ru: Нет в тексте этого перевода.
+fr: Absent du texte de cette traduction.
+
+en: Open in reader
+es: Abrir en el lector
+pt: Abrir no leitor
+ru: Открыть в читалке
+fr: Ouvrir dans le lecteur
+
+en: King James Version and World English Bible, both public domain.
+es: King James Version y World English Bible, ambas de dominio público.
+pt: King James Version e World English Bible, ambas de domínio público.
+ru: King James Version и World English Bible, обе в общественном достоянии.
+fr: King James Version et World English Bible, toutes deux dans le domaine public.
+
+en: Find a person
+es: Buscar una persona
+pt: Encontrar uma pessoa
+ru: Найти человека
+fr: Trouver un personnage
+
+en: Name or word, like shepherd
+es: Nombre o palabra, como shepherd (pastor)
+pt: Nome ou palavra, como shepherd (pastor)
+ru: Имя или слово, например shepherd (пастух)
+fr: Nom ou mot, comme shepherd (berger)
+
+en: Testament
+es: Testamento
+pt: Testamento
+ru: Завет
+fr: Testament
+
+en: Old Testament
+es: Antiguo Testamento
+pt: Antigo Testamento
+ru: Ветхий Завет
+fr: Ancien Testament
+
+en: New Testament
+es: Nuevo Testamento
+pt: Novo Testamento
+ru: Новый Завет
+fr: Nouveau Testament
+
+en: 1 person
+es: 1 persona
+pt: 1 pessoa
+ru: 1 человек
+fr: 1 personnage
+
+en: Key verses
+es: Versículos clave
+pt: Versículos-chave
+ru: Ключевые стихи
+fr: Versets clés
+
+en: No one matches yet. Try another name or word.
+es: Nadie coincide todavía. Prueba otro nombre o palabra.
+pt: Ninguém corresponde ainda. Tente outro nome ou palavra.
+ru: Пока никого не найдено. Попробуйте другое имя или слово.
+fr: Personne ne correspond pour l’instant. Essayez un autre nom ou mot.
+
+en: Tap a reference to read it, or see the place on a map.
+es: Toca una referencia para leerla o ver el lugar en un mapa.
+pt: Toque em uma referência para ler ou ver o lugar no mapa.
+ru: Нажмите на ссылку, чтобы прочитать её или увидеть место на карте.
+fr: Touchez une référence pour la lire, ou voir le lieu sur une carte.
+
+en: Dates are approximate. Many early dates are traditional, and scholars differ on some (such as the Exodus). The order follows the biblical story.
+es: Las fechas son aproximadas. Muchas fechas antiguas son tradicionales y los expertos difieren en algunas (como el Éxodo). El orden sigue la historia bíblica.
+pt: As datas são aproximadas. Muitas datas antigas são tradicionais e os estudiosos divergem em algumas (como o Êxodo). A ordem segue a narrativa bíblica.
+ru: Даты приблизительные. Многие ранние даты основаны на предании, а по некоторым (например, Исходу) учёные расходятся. Порядок следует библейскому повествованию.
+fr: Les dates sont approximatives. Beaucoup de dates anciennes sont traditionnelles, et les spécialistes divergent sur certaines (comme l’Exode). L’ordre suit le récit biblique.
+
+en: Choose a map
+es: Elige un mapa
+pt: Escolha um mapa
+ru: Выберите карту
+fr: Choisir une carte
+
+en: Exodus
+es: Éxodo
+pt: Êxodo
+ru: Исход
+fr: Exode
+
+en: Jesus’ time
+es: Tiempo de Jesús
+pt: Tempo de Jesus
+ru: Время Иисуса
+fr: Temps de Jésus
+
+en: Paul
+es: Pablo
+pt: Paulo
+ru: Павел
+fr: Paul
+
+en: Swipe the map sideways to see all of it. Tap a place for details.
+es: Desliza el mapa de lado para verlo entero. Toca un lugar para ver detalles.
+pt: Deslize o mapa para o lado para ver tudo. Toque em um lugar para ver detalhes.
+ru: Прокрутите карту в сторону, чтобы увидеть её целиком. Нажмите на место, чтобы узнать подробности.
+fr: Faites glisser la carte sur le côté pour tout voir. Touchez un lieu pour les détails.
+
+en: Places on this map
+es: Lugares en este mapa
+pt: Lugares neste mapa
+ru: Места на этой карте
+fr: Lieux sur cette carte
+
+en: Choose a topic to see what Scripture says about it, with each passage ready to read in context.
+es: Elige un tema para ver lo que dice la Escritura, con cada pasaje listo para leer en su contexto.
+pt: Escolha um tema para ver o que a Escritura diz, com cada passagem pronta para ler no contexto.
+ru: Выберите тему, чтобы увидеть, что говорит о ней Писание; каждый отрывок можно прочитать в контексте.
+fr: Choisissez un thème pour voir ce qu’en dit l’Écriture, avec chaque passage prêt à lire dans son contexte.
+
+en: In context
+es: En contexto
+pt: No contexto
+ru: В контексте
+fr: En contexte

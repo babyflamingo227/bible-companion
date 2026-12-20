@@ -1,12 +1,12 @@
 /* The Bible Companion service worker. Bump V on every release. */
-const V = "bc-v11b-2026-12-19";
+const V = "bc-v12-2026-12-19";
 /* Media cache survives app updates: voice clips and music are cached the first time they play. */
 const MEDIA = "bc-media-v1";
 /* Whole translations downloaded from the Bible tab live in their own cache, written by the page; it also survives updates. */
 const BIBLE = "bc-bible-v1";
 const FILES = [
   "/", "/index.html", "/privacy.html", "/about.html", "/404.html", "/manifest.json",
-  "/css/app.css?v=11", "/js/theme.js?v=11", "/js/data.js?v=11", "/js/devotionals.js?v=11", "/js/lines.js?v=11", "/js/premium.js?v=11", "/js/study.js?v=11", "/js/app.js?v=11", "/css/about.css?v=11",
+  "/css/app.css?v=12", "/js/theme.js?v=12", "/js/data.js?v=12", "/js/devotionals.js?v=12", "/js/lines.js?v=12", "/js/premium.js?v=12", "/js/study.js?v=12", "/js/app.js?v=12", "/js/i18n.js?v=12", "/js/lang/es.js?v=12", "/js/lang/pt.js?v=12", "/js/lang/ru.js?v=12", "/js/lang/fr.js?v=12", "/css/about.css?v=12",
   "/fonts/playfair.woff2", "/fonts/playfair-italic.woff2", "/fonts/jost.woff2", "/fonts/roboto.woff2",
   "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-512.png", "/icons/apple-touch-icon.png",
   "/img/hero-sunrise.webp", "/img/bible-light.webp", "/img/calm-water.webp", "/img/forest-path.webp",

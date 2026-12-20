@@ -1,0 +1,519 @@
+{
+ "refs": [
+  "Philippians 4:6",
+  "1 Peter 5:7",
+  "Matthew 6:34",
+  "Psalms 94:19",
+  "John 14:27",
+  "Isaiah 26:3",
+  "Psalms 4:8",
+  "Psalms 46:10",
+  "Matthew 11:28",
+  "Psalms 55:22",
+  "Isaiah 40:31",
+  "Isaiah 41:10",
+  "Psalms 23:4",
+  "2 Timothy 1:7",
+  "Psalms 56:3",
+  "Psalms 34:18",
+  "Matthew 5:4",
+  "Psalms 147:3",
+  "Revelation 21:4",
+  "James 1:19",
+  "Proverbs 15:1",
+  "Ephesians 4:26",
+  "Psalms 37:8",
+  "Jeremiah 29:11",
+  "Romans 15:13",
+  "Lamentations 3:22-23",
+  "Psalms 42:11",
+  "1 Thessalonians 5:18",
+  "Psalms 107:1",
+  "Psalms 100:4",
+  "Psalms 118:24",
+  "Deuteronomy 31:6",
+  "Hebrews 13:5",
+  "Psalms 68:6",
+  "Matthew 28:20",
+  "Psalm 4:8",
+  "Psalm 3:5",
+  "Proverbs 3:24",
+  "Psalm 121:3-4",
+  "Psalm 63:6",
+  "Psalm 127:2",
+  "Psalm 91:1",
+  "Psalm 34:18",
+  "Psalm 107:1"
+ ],
+ "BK": [
+  {
+   "n": "Genesis",
+   "c": "GEN",
+   "ch": 50
+  },
+  {
+   "n": "Exodus",
+   "c": "EXO",
+   "ch": 40
+  },
+  {
+   "n": "Leviticus",
+   "c": "LEV",
+   "ch": 27
+  },
+  {
+   "n": "Numbers",
+   "c": "NUM",
+   "ch": 36
+  },
+  {
+   "n": "Deuteronomy",
+   "c": "DEU",
+   "ch": 34
+  },
+  {
+   "n": "Joshua",
+   "c": "JOS",
+   "ch": 24
+  },
+  {
+   "n": "Judges",
+   "c": "JDG",
+   "ch": 21
+  },
+  {
+   "n": "Ruth",
+   "c": "RUT",
+   "ch": 4
+  },
+  {
+   "n": "1 Samuel",
+   "c": "1SA",
+   "ch": 31
+  },
+  {
+   "n": "2 Samuel",
+   "c": "2SA",
+   "ch": 24
+  },
+  {
+   "n": "1 Kings",
+   "c": "1KI",
+   "ch": 22
+  },
+  {
+   "n": "2 Kings",
+   "c": "2KI",
+   "ch": 25
+  },
+  {
+   "n": "1 Chronicles",
+   "c": "1CH",
+   "ch": 29
+  },
+  {
+   "n": "2 Chronicles",
+   "c": "2CH",
+   "ch": 36
+  },
+  {
+   "n": "Ezra",
+   "c": "EZR",
+   "ch": 10
+  },
+  {
+   "n": "Nehemiah",
+   "c": "NEH",
+   "ch": 13
+  },
+  {
+   "n": "Esther",
+   "c": "EST",
+   "ch": 10
+  },
+  {
+   "n": "Job",
+   "c": "JOB",
+   "ch": 42
+  },
+  {
+   "n": "Psalms",
+   "c": "PSA",
+   "ch": 150
+  },
+  {
+   "n": "Proverbs",
+   "c": "PRO",
+   "ch": 31
+  },
+  {
+   "n": "Ecclesiastes",
+   "c": "ECC",
+   "ch": 12
+  },
+  {
+   "n": "Song of Solomon",
+   "c": "SNG",
+   "ch": 8
+  },
+  {
+   "n": "Isaiah",
+   "c": "ISA",
+   "ch": 66
+  },
+  {
+   "n": "Jeremiah",
+   "c": "JER",
+   "ch": 52
+  },
+  {
+   "n": "Lamentations",
+   "c": "LAM",
+   "ch": 5
+  },
+  {
+   "n": "Ezekiel",
+   "c": "EZK",
+   "ch": 48
+  },
+  {
+   "n": "Daniel",
+   "c": "DAN",
+   "ch": 12
+  },
+  {
+   "n": "Hosea",
+   "c": "HOS",
+   "ch": 14
+  },
+  {
+   "n": "Joel",
+   "c": "JOL",
+   "ch": 3
+  },
+  {
+   "n": "Amos",
+   "c": "AMO",
+   "ch": 9
+  },
+  {
+   "n": "Obadiah",
+   "c": "OBA",
+   "ch": 1
+  },
+  {
+   "n": "Jonah",
+   "c": "JON",
+   "ch": 4
+  },
+  {
+   "n": "Micah",
+   "c": "MIC",
+   "ch": 7
+  },
+  {
+   "n": "Nahum",
+   "c": "NAM",
+   "ch": 3
+  },
+  {
+   "n": "Habakkuk",
+   "c": "HAB",
+   "ch": 3
+  },
+  {
+   "n": "Zephaniah",
+   "c": "ZEP",
+   "ch": 3
+  },
+  {
+   "n": "Haggai",
+   "c": "HAG",
+   "ch": 2
+  },
+  {
+   "n": "Zechariah",
+   "c": "ZEC",
+   "ch": 14
+  },
+  {
+   "n": "Malachi",
+   "c": "MAL",
+   "ch": 4
+  },
+  {
+   "n": "Matthew",
+   "c": "MAT",
+   "ch": 28
+  },
+  {
+   "n": "Mark",
+   "c": "MRK",
+   "ch": 16
+  },
+  {
+   "n": "Luke",
+   "c": "LUK",
+   "ch": 24
+  },
+  {
+   "n": "John",
+   "c": "JHN",
+   "ch": 21
+  },
+  {
+   "n": "Acts",
+   "c": "ACT",
+   "ch": 28
+  },
+  {
+   "n": "Romans",
+   "c": "ROM",
+   "ch": 16
+  },
+  {
+   "n": "1 Corinthians",
+   "c": "1CO",
+   "ch": 16
+  },
+  {
+   "n": "2 Corinthians",
+   "c": "2CO",
+   "ch": 13
+  },
+  {
+   "n": "Galatians",
+   "c": "GAL",
+   "ch": 6
+  },
+  {
+   "n": "Ephesians",
+   "c": "EPH",
+   "ch": 6
+  },
+  {
+   "n": "Philippians",
+   "c": "PHP",
+   "ch": 4
+  },
+  {
+   "n": "Colossians",
+   "c": "COL",
+   "ch": 4
+  },
+  {
+   "n": "1 Thessalonians",
+   "c": "1TH",
+   "ch": 5
+  },
+  {
+   "n": "2 Thessalonians",
+   "c": "2TH",
+   "ch": 3
+  },
+  {
+   "n": "1 Timothy",
+   "c": "1TI",
+   "ch": 6
+  },
+  {
+   "n": "2 Timothy",
+   "c": "2TI",
+   "ch": 4
+  },
+  {
+   "n": "Titus",
+   "c": "TIT",
+   "ch": 3
+  },
+  {
+   "n": "Philemon",
+   "c": "PHM",
+   "ch": 1
+  },
+  {
+   "n": "Hebrews",
+   "c": "HEB",
+   "ch": 13
+  },
+  {
+   "n": "James",
+   "c": "JAS",
+   "ch": 5
+  },
+  {
+   "n": "1 Peter",
+   "c": "1PE",
+   "ch": 5
+  },
+  {
+   "n": "2 Peter",
+   "c": "2PE",
+   "ch": 3
+  },
+  {
+   "n": "1 John",
+   "c": "1JN",
+   "ch": 5
+  },
+  {
+   "n": "2 John",
+   "c": "2JN",
+   "ch": 1
+  },
+  {
+   "n": "3 John",
+   "c": "3JN",
+   "ch": 1
+  },
+  {
+   "n": "Jude",
+   "c": "JUD",
+   "ch": 1
+  },
+  {
+   "n": "Revelation",
+   "c": "REV",
+   "ch": 22
+  }
+ ],
+ "E": {
+  "Anxiety": {
+   "r": "Anxiety makes tomorrow feel urgent today. Scripture does not scold the worried heart; it invites you to hand over what you were never meant to carry alone. You can set down one worry at a time, and let today be enough.",
+   "e": "You are cared for, even in this moment. Take one slow breath and give God just the next hour."
+  },
+  "Peace": {
+   "r": "Peace in Scripture is a gift given, not a feeling you must earn. It can sit beside a noisy day. Rest here for a moment and let these words be quiet company.",
+   "e": "Peace is already being offered to you. You only need to receive it."
+  },
+  "Stress": {
+   "r": "Being weary is not failure. The invitation here is to rest, not to try harder. Whatever is on your list, you are allowed to pause and be held for a while.",
+   "e": "You do not have to carry all of it today. Rest is part of faithfulness."
+  },
+  "Fear": {
+   "r": "Fear is honest, and Scripture meets it with presence rather than pressure. Notice the promise is not that the valley disappears, but that you do not walk it alone.",
+   "e": "You are not alone in this. Courage can be as small as the next step."
+  },
+  "Grief": {
+   "r": "Grief is love with nowhere to go. You do not need to hurry through it. These verses do not hurry you; they sit close to the brokenhearted and promise comfort in time.",
+   "e": "Your tears are seen and held. Be gentle with yourself today."
+  },
+  "Anger": {
+   "r": "Anger often guards a place where you were hurt. Scripture does not say the feeling is wrong; it asks you to bring it into the open and not let it steer. Honest prayer is a safe place for it.",
+   "e": "Your feelings matter. Take a breath before you answer, and let God hold the rest."
+  },
+  "Hope": {
+   "r": "Hope in Scripture is rarely loud. It is often the quiet decision to wait for morning. Mercy arrives new each day, whatever yesterday held.",
+   "e": "This is not the end of your story. Morning mercies are coming."
+  },
+  "Gratitude": {
+   "r": "Gratitude turns our eyes toward what is already given. It does not ignore hardship; it simply notices goodness alongside it. Let a few small things come to mind and give thanks for them.",
+   "e": "What a gift to notice goodness. Let it settle in your heart."
+  },
+  "Loneliness": {
+   "r": "Loneliness can make a full room feel empty. These verses say you are not forgotten, and that God places the solitary among people. Perhaps one kind message to someone today would be a first step.",
+   "e": "You are seen and you belong. Someone is with you right now."
+  }
+ },
+ "P": [
+  {
+   "k": "anx",
+   "n": "For anxiety",
+   "d": "When your mind will not slow down",
+   "img": "img/calm-water.webp",
+   "r": "1 Peter 5:7",
+   "v": "Casting all your care upon him; for he careth for you.",
+   "s": [
+    "Find a comfortable place to sit. Breathe in slowly, hold for a moment, and breathe out.",
+    "Read slowly: “Casting all your care upon him; for he careth for you.”",
+    "Name one worry, out loud or silently. Picture setting it down in front of God.",
+    "Pray: Lord, my mind is busy and my heart feels tight. I cannot hold all of this, and I do not have to. Carry what I cannot. Give me enough peace for this next hour, and help me notice that You are near. Amen."
+   ],
+   "vr": "First Peter, chapter five, verse seven."
+  },
+  {
+   "k": "grf",
+   "n": "For grief",
+   "d": "When you miss someone",
+   "img": "img/grief-tree.webp",
+   "r": "Psalm 34:18",
+   "v": "The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.",
+   "s": [
+    "Breathe in slowly, and let your body be still.",
+    "Read slowly: “The LORD is nigh unto them that are of a broken heart.”",
+    "Think of the one you miss. You do not need words. Just stay with them for a moment.",
+    "Pray: God, I miss them. Some moments I have words, and some moments I only have tears. Thank You for staying close to the brokenhearted. Hold me in what hurts, and hold the memories I love. Let comfort come in its own time. Amen."
+   ],
+   "vr": "Psalm thirty-four, verse eighteen."
+  },
+  {
+   "k": "gra",
+   "n": "For gratitude",
+   "d": "Noticing what is good",
+   "img": "img/hope-field.webp",
+   "r": "Psalm 107:1",
+   "v": "O give thanks unto the LORD, for he is good: for his mercy endureth for ever.",
+   "s": [
+    "Breathe in slowly, and relax your shoulders.",
+    "Read slowly: “O give thanks unto the LORD, for he is good: for his mercy endureth for ever.”",
+    "Name three small good things from today. A meal, a kind word, a moment of quiet.",
+    "Pray: Father, thank You for the gifts I noticed today, and for the many I did not. Thank You for breath, for small kindnesses, and for the ways You have carried me. Let thankfulness make room for joy. Amen."
+   ],
+   "vr": "Psalm one hundred seven, verse one."
+  },
+  {
+   "k": "str",
+   "n": "For strength",
+   "d": "When you feel worn out",
+   "img": "img/forest-path.webp",
+   "r": "Isaiah 40:31",
+   "v": "But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint.",
+   "s": [
+    "Breathe in slowly. Breathe out whatever you are carrying.",
+    "Read slowly: “They that wait upon the LORD shall renew their strength.”",
+    "Ask yourself where you most need strength today. Just the next step, not the whole road.",
+    "Pray: Lord, I am tired, and the road ahead feels long. I do not need strength for every day at once, only for the next step. Renew me as I wait on You, and be my strength where I feel weak. Amen."
+   ],
+   "vr": "Isaiah forty, verse thirty-one."
+  },
+  {
+   "k": "pea",
+   "n": "For peace",
+   "d": "When everything feels unsettled",
+   "img": "img/peace-shore.webp",
+   "r": "John 14:27",
+   "v": "Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid.",
+   "s": [
+    "Breathe in for four counts, and out for six.",
+    "Read slowly: “Peace I leave with you, my peace I give unto you.”",
+    "Notice one place in your body that feels tense. Let it soften a little.",
+    "Pray: Jesus, You said, Peace I leave with you. I receive it now, even while things are unsettled. Quiet the noise in me, and let my heart rest in You. Amen."
+   ],
+   "vr": "John, chapter fourteen, verse twenty-seven."
+  }
+ ],
+ "WIND": [
+  "Set your phone down and let your shoulders drop.",
+  "Breathe in slowly. And breathe out slowly.",
+  "Whatever happened today is finished. You did what you could. Now you can rest.",
+  "God is awake, so you do not have to be. Let Him keep watch tonight."
+ ],
+ "J": {
+  "pic": {
+   "n": "Peace in Chaos",
+   "s": "Five days. Two quiet minutes each."
+  },
+  "anx": {
+   "n": "Calm for anxious days",
+   "s": "Seven days of gentle words for a busy mind."
+  },
+  "grf": {
+   "n": "Comfort in grief",
+   "s": "Seven days to sit gently with loss."
+  },
+  "hop": {
+   "n": "Hold on to hope",
+   "s": "Seven days of quiet hope for uncertain times."
+  }
+ }
+}

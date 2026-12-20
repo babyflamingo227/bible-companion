@@ -1,0 +1,77 @@
+en: Could not load that language. Please try again.
+es: No se pudo cargar ese idioma. Inténtalo de nuevo.
+pt: Não foi possível carregar esse idioma. Tente de novo.
+ru: Не удалось загрузить этот язык. Попробуйте ещё раз.
+fr: Impossible de charger cette langue. Réessayez.
+
+en: You are offline. Connect once to add this language.
+es: Estás sin conexión. Conéctate una vez para añadir este idioma.
+pt: Você está offline. Conecte-se uma vez para adicionar este idioma.
+ru: Нет подключения. Подключитесь один раз, чтобы добавить этот язык.
+fr: Vous êtes hors ligne. Connectez-vous une fois pour ajouter cette langue.
+
+en: Public domain. Text via api.getbible.net.
+es: Dominio público. Texto vía api.getbible.net.
+pt: Domínio público. Texto via api.getbible.net.
+ru: Общественное достояние. Текст через api.getbible.net.
+fr: Domaine public. Texte via api.getbible.net.
+
+en: Forgiveness
+es: Perdón
+pt: Perdão
+ru: Прощение
+fr: Pardon
+
+en: Faith
+es: Fe
+pt: Fé
+ru: Вера
+fr: Foi
+
+en: Love
+es: Amor
+pt: Amor
+ru: Любовь
+fr: Amour
+
+en: Strength
+es: Fortaleza
+pt: Força
+ru: Сила
+fr: Force
+
+en: Courage
+es: Valor
+pt: Coragem
+ru: Мужество
+fr: Courage
+
+en: Comfort
+es: Consuelo
+pt: Consolo
+ru: Утешение
+fr: Réconfort
+
+en: Patience
+es: Paciencia
+pt: Paciência
+ru: Терпение
+fr: Patience
+
+en: Wisdom
+es: Sabiduría
+pt: Sabedoria
+ru: Мудрость
+fr: Sagesse
+
+en: Joy
+es: Alegría
+pt: Alegria
+ru: Радость
+fr: Joie
+
+en: Rest
+es: Descanso
+pt: Descanso
+ru: Отдых
+fr: Repos
